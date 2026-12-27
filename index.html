@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 네컷</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1b1b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="나만의 네컷">
+<!-- 글꼴: 나눔손글씨 펜(제목·사진 글씨), 고운바탕(버튼·안내문). 인터넷이 없으면 기본 글꼴로 표시됩니다 -->
+<!-- 글꼴 (대화창 미리보기에서도 열리는 jsDelivr 주소) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-pen-script@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-brush-script@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gaegu@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gamja-flower@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hi-melody@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/do-hyeon@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-dodum@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-myeongjo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/song-myung@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Gowun Batang","AppleMyungjo","Batang",serif;font-size:16px;word-break:keep-all;background:#fff;color:#222;min-height:100vh;padding:20px}
+  main{max-width:880px;margin:0 auto}
+  h1{text-align:center;margin-bottom:6px;font-size:28px}
+  .sub{text-align:center;color:#777;margin-bottom:20px;font-size:14px}
+  .screen{display:none}.screen.on{display:block}
+  .card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px #0000000d}
+  h2{font-size:16px;margin-bottom:10px}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  button,.btn{font:inherit;border:2px solid #ddd;background:#fff;color:#222;border-radius:999px;padding:10px 18px;cursor:pointer}
+  button.sel{border-color:#222;background:#222;color:#fff}
+  button.main{background:#141414;border-color:#141414;color:#fff;font-weight:700;font-size:18px;padding:14px 32px}
+  button:disabled{opacity:.4;cursor:default}
+  .center{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+  /* 시작 화면 */
+  .home{text-align:center;min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  .home h1{font-size:clamp(44px,11vw,76px);letter-spacing:-2px;margin:0}
+  .home h1 em{font-style:normal;color:#141414}
+  .home p{color:#777;font-size:18px}
+  .home .main{font-size:22px;padding:18px 56px;margin-top:10px}
+  .strip{background:#222;padding:10px 10px 30px;border-radius:8px;transform:rotate(-6deg);display:grid;gap:8px;box-shadow:0 12px 30px #0003}
+  .strip i{font-style:normal;font-size:34px;width:92px;height:62px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:#ffd9e1}
+  .strip i:nth-child(2){background:#d7ecff}.strip i:nth-child(3){background:#fff0b8}.strip i:nth-child(4){background:#dcf3d0}
+  /* 단계별 선택 */
+  .step{display:none;text-align:center;padding:36px 18px}.step.on{display:block}
+  .step h2{font-size:24px;margin-bottom:24px}
+  .choices{justify-content:center;gap:12px}
+  .choices button{border-radius:16px;font-size:20px;font-weight:700;padding:26px 22px;min-width:150px}
+  .fieldLabel{display:block;margin:28px 0 8px;font-weight:700}
+  .step input{max-width:420px;text-align:center}
+  #dots,.dots{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+  #dots span,.dots span{width:10px;height:10px;border-radius:5px;background:#dcdde1;transition:.2s}
+  #dots span.on,.dots span.on{width:28px;background:#141414}
+  [hidden]{display:none!important}
+  /* 촬영 화면 */
+  .stage{position:relative;margin:0 auto;overflow:hidden;border-radius:16px;background:#000}
+  .stage video{width:100%;height:100%;object-fit:cover}
+  .mirror{transform:scaleX(-1)}
+  #count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:800;color:#fff;text-shadow:0 4px 20px #000a}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+  #flash.go{animation:f .45s}
+  @keyframes f{from{opacity:1}to{opacity:0}}
+  #progress{text-align:center;font-size:20px;font-weight:700;margin:12px 0}
+  #mission{text-align:center;font-size:24px;font-weight:800;color:#141414;min-height:36px;margin-bottom:8px}
+  #optSticker{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:10px}
+  #optSticker button{padding:4px;border-radius:12px;background:#f3f4f6;height:66px}
+  #optSticker button.sel{border-color:#141414;background:#eef0f3}
+  #optSticker canvas{width:100%;height:100%;object-fit:contain;display:block}
+  .slider{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+  .slider input{flex:1}
+  #result{touch-action:manipulation;align-self:flex-start;position:sticky;top:12px}
+  #replay{max-width:100%;max-height:360px;border-radius:12px}
+  .help{font-size:13px;color:#777;margin-top:8px}
+  /* 꾸미기 화면 */
+  .edit{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+  #result{width:300px;max-width:100%;margin:0 auto;box-shadow:0 6px 24px #0003}
+  .panel{flex:1;min-width:280px}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .thumb{position:relative;cursor:pointer;border:3px solid transparent;border-radius:10px;overflow:hidden}
+  .thumb canvas{width:100%;display:block}
+  .thumb.sel{border-color:#141414}
+  .thumb b{position:absolute;top:4px;left:4px;background:#141414;color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+  input[type=text]{font:inherit;width:100%;padding:10px 12px;border:2px solid #ddd;border-radius:10px}
+  .swatch{width:42px;height:42px;padding:0;border-radius:50%}
+  .swatch.sel{outline:3px solid #141414;outline-offset:2px}
+  #printArea{display:none}
+  @media print{
+    body{background:#fff;padding:0}
+    main{display:none}
+    #printArea{display:flex;width:100mm;height:148mm;overflow:hidden}
+    #printArea img{height:148mm;object-fit:contain;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @page{size:100mm 148mm;margin:0}
+  /* 세련된 흑백 스타일 */
+  h1,h2,b,button.main{font-weight:700}
+  h1{font-size:34px}h2{font-size:21px}
+  .sub{font-size:16px;color:#8a8d93}
+  .card{border:1px solid #ececef;box-shadow:0 8px 30px #1418200a;border-radius:20px}
+  button,.btn{border-width:1.5px;border-color:#dcdde1;font-weight:700}
+  button.main{box-shadow:0 8px 20px #14141426;letter-spacing:.5px}
+  .help,.slider{font-size:16px}
+  .swatch{border-width:1px}
+  .home h1{font-size:clamp(56px,14vw,100px)}
+  .home h1 em{color:#141414;background:linear-gradient(transparent 58%,#dfe7ff 58%,#dfe7ff 82%,transparent 82%);padding:0 6px}
+  .home p{font-size:22px;color:#8a8d93}
+  .home .main{font-size:26px}
+  .strip{background:#141414}
+  .strip i{font-size:30px;font-weight:700;color:#141414;background:linear-gradient(135deg,#f3f5fa,#cfd8ee)}
+  .strip i:nth-child(2){background:linear-gradient(135deg,#f6f2fb,#dcd2f0)}
+  .strip i:nth-child(3){background:linear-gradient(135deg,#eef7f8,#c8e2e8)}
+  .strip i:nth-child(4){background:linear-gradient(135deg,#f9f3f5,#ead3dc)}
+  .choices button{font-size:24px}
+  #mission{font-size:30px}
+  /* 작은 글씨를 또렷하게 */
+  .sub,.help,.home p{color:#60646c}
+  /* 결과 사진이 화면 높이를 넘지 않게 */
+  #result{width:auto;height:auto;max-width:300px;max-height:calc(100vh - 150px)}
+  @media (max-width:660px){ #result{position:static} }
+  .estep{display:none}.estep.on{display:block}
+  .panel .center{margin-top:4px}
+  @media (max-width:660px){ #result{max-height:55vh} }
+  /* 서정적인 손글씨 제목 */
+  h1,h2,#mission,#count,.strip i,#progress{font-family:"Nanum Pen Script",cursive;font-weight:400;font-synthesis:none;letter-spacing:0}
+  h1{font-size:44px}h2,.step h2{font-size:30px}
+  .home h1{font-size:clamp(68px,17vw,124px);letter-spacing:0}
+  .home p{font-size:19px;letter-spacing:.5px}
+  .home .main{font-size:20px}
+  .strip i{font-size:34px}
+  .sub,.help,.slider{font-size:14px}
+  .choices button{font-size:19px}
+  #mission{font-size:40px}
+  #progress{font-size:30px}
+  .color{width:38px;height:38px;padding:0;border-radius:50%;border-width:1px}
+  .color.sel{outline:3px solid #141414;outline-offset:2px}
+  /* 글쓰기·그리기 단계에서는 사진을 크게 보여 주기 */
+  #result.big{max-width:420px;width:100%;max-height:none;position:static}
+  .edit.big .panel{position:sticky;top:12px}
+  @media (max-width:660px){ .edit.big .panel{position:static} #result.big{max-height:none} }
+  /* 아이패드에서 길게 눌러도 선택창이 뜨지 않게 */
+  #result{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  /* 꾸미기 탭 */
+  .tabs{display:flex;gap:6px;background:#f3f4f6;padding:6px;border-radius:999px;margin-bottom:12px}
+  .tabs button{flex:1;border-color:transparent;background:transparent;padding:10px 6px}
+  .tabs button.sel{background:#141414;border-color:#141414;color:#fff}
+  .tool{display:none}.tool.on{display:block}
+  /* 템플릿 */
+  .fgroup{display:none}.fgroup.on{display:block}
+  #ftabs{flex-wrap:wrap;border-radius:18px}
+  #ftabs button{padding:8px 4px;font-size:14px}
+  .tplGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+  .tplGrid button{border-radius:14px;padding:10px 4px;line-height:1.35;font-size:13px}
+  .tplGrid button b{display:block;font-size:18px}
+  .tplGrid button.swatch{width:auto;height:auto;border-radius:14px}
+  .tplGrid button.face i{display:block;width:48px;height:48px;margin:0 auto 4px;border-radius:50%}
+  #optSticker button.dark{background:#5d6472}
+  #optSticker button.dark.sel{border-width:3px;border-color:#141414;background:#5d6472}
+  .tplGrid b.mb{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:3px;font-weight:600}
+  .tplGrid small{display:block;font-size:11px;opacity:.85;border-top:1px solid currentColor;margin:0 14px;padding-top:4px}
+  .tplGrid canvas{display:block;width:100%;border-radius:8px;margin-bottom:4px}
+  .tplGrid button[hidden]{display:none}
+  #optAmount,#filterCats{margin:10px 0 0} #optAmount button,#filterCats button{padding:7px 13px;font-size:14px}
+  #optFilter{margin-top:12px}
+  @media (max-width:660px){
+    body.filtering #result{position:sticky;top:4px;z-index:5;max-height:44vh}
+    #optFilter{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;padding-bottom:8px}
+  }
+  .fontList button{padding:6px 12px;font-size:17px;font-weight:400}
+  .lab{display:block;margin:14px 0 6px;font-weight:700;font-size:14px}
+  .chips button{padding:6px 12px;font-size:14px}
+  .pick{display:flex;align-items:center;gap:6px;font-size:14px}
+  .pick input{width:46px;height:36px;border:1px solid #dcdde1;border-radius:10px;background:#fff;padding:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="appTitle">나만의 네컷</h1>
+  <p class="sub">사진은 이 기기 안에서만 처리되며 어디에도 전송·저장되지 않습니다. <small>(버전 12.27-6)</small></p>
+
+  <!-- 0. 시작 화면 -->
+  <section class="screen on" id="s0">
+    <div class="home">
+      <div class="strip" aria-hidden="true"><i>하나</i><i>두울</i><i>세엣</i><i>네엣!</i></div>
+      <h1>나만의 <em>네컷</em></h1>
+      <p>오늘의 순간을 네 장에 담아요</p>
+      <button class="main" id="btnHome">시작하기</button>
+      <small style="opacity:.5">버전 12.27-6</small>
+      <button id="btnInstall" hidden>앱으로 설치하기</button>
+      <p class="help" id="offlineState"></p>
+    </div>
+  </section>
+
+  <!-- 1. 설정 화면 (한 페이지에 하나씩) -->
+  <section class="screen" id="s1">
+    <div id="dots"></div>
+    <div class="step card">
+      <h2>누구와 찍나요?</h2><div class="row choices" id="optMode"></div>
+      <label class="fieldLabel" for="baseCaption">사진 아래 문구 (행사 이름 등)</label>
+      <input type="text" id="baseCaption" maxlength="20">
+    </div>
+    <div class="step card"><h2>어떤 모양으로 만들까요?</h2><div class="row choices" id="optLayout"></div></div>
+    <div class="step card"><h2>몇 장 찍을까요?</h2><div class="row choices" id="optShots"></div></div>
+    <div class="step card"><h2>타이머는 몇 초로 할까요?</h2><div class="row choices" id="optTimer"></div></div>
+    <div class="step card"><h2>포즈 미션을 받을까요?</h2><div class="row choices" id="optMission"></div></div>
+    <div class="step card"><h2>촬영 과정 빨리감기 영상 (소리 없음)</h2><div class="row choices" id="optVideo"></div></div>
+    <div class="center">
+      <button id="btnPrev">← 이전</button>
+      <button class="main" id="btnNext">다음 →</button>
+      <button class="main" id="btnStart">촬영하러 가기</button>
+      <label class="btn" id="fileLabel">사진 불러오기<input type="file" id="file" accept="image/*" multiple hidden></label>
+    </div>
+  </section>
+
+  <!-- 2. 촬영 화면 -->
+  <section class="screen" id="s2">
+    <div id="mission"></div>
+    <div class="stage" id="stage">
+      <video id="video" autoplay playsinline muted class="mirror"></video>
+      <div id="count"></div><div id="flash"></div>
+    </div>
+    <div id="progress"></div>
+    <div class="center">
+      <button class="main" id="btnShoot">촬영 시작</button>
+      <button id="btnBack">처음으로</button>
+    </div>
+  </section>
+
+  <!-- 3. 꾸미기 화면 -->
+  <section class="screen" id="s3">
+    <div id="edots" class="dots"></div>
+    <div class="edit">
+      <canvas id="result"></canvas>
+      <div class="panel">
+        <div class="estep">
+        <div class="card"><h2>사진 고르기 (누른 순서대로 들어가요)</h2><div class="thumbs" id="thumbs"></div></div>
+        </div>
+        <div class="estep">
+        <div class="card"><h2>프레임 · 템플릿</h2>
+          <div id="ftabs" class="tabs"></div>
+          <div class="fgroup"><div class="row" id="optFrame"></div></div>
+          <div class="fgroup"><div class="tplGrid" id="optSeason"></div></div>
+          <div class="fgroup"><div class="tplGrid" id="optFriend"></div></div>
+          <div class="fgroup"><div class="tplGrid" id="optFruit"></div></div>
+          <div class="fgroup"><div class="tplGrid" id="optVeg"></div></div>
+          <div class="fgroup"><div class="tplGrid" id="optTheme"></div></div>
+          <div class="fgroup"><div class="tplGrid" id="optMbti"></div><p class="help">성격유형 템플릿은 재미로 즐기는 테마예요. 지금 끌리는 유형을 골라도 좋아요.</p></div>
+        </div>
+        <div class="card"><h2>색과 장식 꾸미기</h2>
+          <div id="titleBox">
+            <label class="lab" for="tplTitle">제목</label><input type="text" id="tplTitle" maxlength="18">
+            <label class="lab" for="tplDesc">한 줄 소개</label><input type="text" id="tplDesc" maxlength="28">
+          </div>
+          <span class="lab">글꼴</span><div class="row fontList" id="optFont"></div>
+          <span class="lab">색 조합</span><div class="row" id="optPalette"></div>
+          <div class="row" style="margin-top:10px">
+            <label class="pick">바탕색<input type="color" id="cBg"></label>
+            <label class="pick">글자색<input type="color" id="cText"></label>
+            <label class="pick">장식색<input type="color" id="cAccent"></label>
+          </div>
+          <span class="lab">무늬</span><div class="row chips" id="optPattern"></div>
+          <span class="lab">장식 요소 (여러 분류에서 섞어 고를 수 있어요)</span><div class="row chips" id="optElemGroup" style="margin-bottom:10px"></div>
+          <div class="row chips" id="optElem"></div>
+          <label class="slider">개수 <input type="range" id="elemCount" min="0" max="18" value="8"></label>
+          <label class="slider">크기 <input type="range" id="elemSize" min="60" max="180" value="100"></label>
+          <div class="row" style="margin-top:10px"><button id="btnShuffle">장식 자리 바꾸기</button><button id="btnReset">처음 모습으로</button></div>
+        </div>
+        <div class="card"><h2>내 프레임 이미지</h2>
+          <div class="row">
+            <label class="btn">이미지 넣기<input type="file" id="frameFile" accept="image/*" hidden></label>
+            <button id="btnNoFrame">이미지 빼기</button>
+            <button id="btnTemplate">도안 받기</button>
+          </div>
+          <p class="help" id="frameStatus" style="font-weight:700;color:#141414"></p>
+          <button id="btnPunch" hidden style="margin-top:8px">사진 칸 뚫기</button>
+          <p class="help">'도안 받기'로 받은 그림 위를 꾸민 뒤 다시 넣으세요. 장식이 사진 위에 걸치려면 사진 칸이 투명해야 합니다.</p>
+        </div>
+        </div>
+        <div class="estep">
+        <div class="card"><h2>필터</h2>
+          <label class="slider">효과 강도 <input type="range" id="amount" min="0" max="100" value="70"><b id="amountText">70%</b></label>
+          <div class="row" id="optAmount"></div>
+          <div class="row" id="filterCats"></div>
+          <div id="optFilter" class="tplGrid"></div></div>
+        </div>
+        <div class="estep">
+          <div id="tabs" class="tabs" role="tablist"></div>
+          <div class="tool">
+          <div class="card"><h2>스티커</h2>
+          <p class="help" style="margin:0 0 8px">고른 뒤 사진을 누르면 붙고, 붙인 스티커는 끌어서 옮길 수 있어요.</p>
+          <div class="row" id="optCat"></div>
+          <span class="lab">스티커 색 (장식·말풍선·낙서·문구·테이프·빈티지·성격유형에 적용돼요)</span><div class="row" id="optStickerColor" style="margin-bottom:6px"></div>
+          <div id="optSticker"></div>
+
+        </div>
+          </div>
+          <div class="tool">
+          <div class="card"><h2>글꼴</h2><div class="row fontList" id="optFont2"></div></div>
+          <div class="card"><h2>사진 위에 글 쓰기</h2>
+            <p class="help" style="margin:0 0 8px">글을 적고 사진에서 넣고 싶은 곳을 누르세요. 넣은 글은 끌어서 옮길 수 있어요.</p>
+            <input type="text" id="photoText" maxlength="30" placeholder="예: 너와 함께한 겨울">
+            <div class="row" id="optTextColor" style="margin-top:10px"></div>
+          </div>
+          <div class="card"><h2>사진 아래 문구</h2><input type="text" id="caption" maxlength="20"></div>
+          </div>
+          <div class="tool">
+          <div class="card"><h2>손글씨로 덧그리기</h2>
+            <p class="help" style="margin:0 0 8px">사진 위에 손가락, 애플펜슬, 마우스로 바로 그려 보세요.</p>
+            <div class="row" id="optPen"></div>
+            <div class="row" id="optPenColor" style="margin-top:10px"></div>
+            <label class="slider">굵기 <input type="range" id="penSize" min="3" max="30" value="9"></label>
+            <div class="row" style="margin-top:10px"><button id="btnStrokeUndo">한 획 지우기</button><button id="btnStrokeClear">그림 모두 지우기</button></div>
+          </div>
+          </div>
+          <div class="card" id="adjust" hidden>
+          <label class="slider">크기 <input type="range" id="size" min="50" max="220" value="100"></label>
+          <label class="slider">각도 <input type="range" id="angle" min="-180" max="180" value="0"></label>
+          <div class="row" style="margin-top:10px"><button id="btnUndo">선택 지우기</button><button id="btnClear">모두 지우기</button></div>
+        </div>
+        </div>
+        <div class="estep">
+          <div class="card" style="text-align:center">
+            <h2>완성!</h2>
+            <div class="center">
+              <button class="main" id="btnSave">저장하기</button>
+              <button id="btnPrint">인쇄하기</button>
+            </div>
+          </div>
+        <div class="card" id="videoCard" style="text-align:center" hidden>
+      <h2>촬영하던 모습</h2>
+      <p id="making" class="help"></p>
+      <video id="replay" controls playsinline muted autoplay loop></video>
+      <div class="center"><button id="btnVideo">동영상 저장</button></div>
+    </div>
+        </div>
+        <div class="center">
+          <button id="btnEPrev">← 이전</button>
+          <button class="main" id="btnENext">다음 →</button>
+          <button id="btnRetry">다시 찍기 · 다음 팀</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="printArea"></div>
+
+<script>
+/* =========================================================
+   ★ 여기만 고치면 됩니다 (설정 데이터)
+   ========================================================= */
+const CONFIG = {
+  showDate: true                   // 날짜 표시 여부
+};
+
+// 포즈 미션 (자유롭게 더하거나 고치세요)
+const COMMON_MISSIONS = [
+  "볼에 손가락 콕!", "꽃받침 하기", "머리 위로 큰 하트", "손가락 하트 발사", "브이를 눈 옆에",
+  "턱 괴고 생각에 잠기기", "깜짝 놀란 표정", "세상에서 제일 웃긴 얼굴", "볼에 바람 가득", "윙크 날리기",
+  "엄지 척 두 개", "양손으로 안경 만들기", "쌍안경으로 멀리 보기", "전화 받는 척", "졸다가 화들짝 깨기",
+  "레몬 한 입 먹은 표정", "첫눈 본 사람의 얼굴", "영화 포스터 주인공처럼", "증명사진처럼 진지하게", "웃음 참는 얼굴",
+  "슈퍼히어로 출동 자세", "마법 주문 외우기", "1초 동상 되기", "슬로모션 달리기", "바람 맞는 광고 모델",
+  "우승 트로피 번쩍", "마이크 잡고 열창", "지휘자가 되어 보기", "사진작가처럼 찰칵", "화살 쏘는 사냥꾼",
+  "로봇처럼 뚝딱뚝딱", "태엽 풀린 인형", "마네킹 흉내", "탐정의 날카로운 눈빛", "유령처럼 스르륵",
+  "왕과 왕비의 인사", "요리사의 맛보기 표정", "우주에서 둥둥", "닌자의 은신술", "마술사의 짜잔!",
+  "고양이 세수", "토끼 귀 쫑긋", "펭귄 걸음 자세", "사자처럼 어흥", "다람쥐 볼 빵빵",
+  "부엉이 눈 뜨기", "공룡의 작은 앞발", "원숭이 긁적긁적", "문어처럼 흐물흐물", "나비처럼 날갯짓",
+  "선풍기 바람 맞기", "뜨거운 라면 후후", "매운 떡볶이 먹은 얼굴", "아이스크림 먹고 머리 띵", "엄청 무거운 상자 들기",
+  "투명한 벽 짚기", "숨은그림처럼 빼꼼", "꽃처럼 활짝 피어나기", "씨앗에서 새싹 되기", "오늘 내 기분을 표정으로"
+];
+const HOME_MISSIONS = [
+  "둘이서 큰 하트 만들기", "서로 볼 콕 찌르기", "서로의 표정 똑같이 따라 하기", "거울 놀이: 반대로 따라 하기", "등 맞대고 멋진 척",
+  "이마 콩 맞대기", "손바닥 짝 마주치기", "서로 안아 주기", "어깨에 살짝 기대기", "손가락 하트 합치기",
+  "아이가 어른처럼, 어른이 아이처럼", "서로의 얼굴에 꽃받침", "둘이서 별 모양 만들기", "간지럼 태우는 척", "몰래 뒤에서 뿔 달기",
+  "가위바위보 이긴 사람 표정", "서로 칭찬하고 쑥스러워하기", "아침에 깨우는 장면", "맛있는 반찬 뺏는 장면", "숙제 다 했을 때의 환호",
+  "자기 전 인사", "생일 축하 노래 부르기", "놀이공원 롤러코스터 타기", "우산 같이 쓰는 척", "보물 지도 함께 보기",
+  "낚시로 서로 낚기", "말 타기 흉내 (앉아서)", "가족 로고 몸으로 만들기", "10년 뒤 우리 모습", "지금 서로에게 하고 싶은 말을 몸짓으로"
+];
+const SCHOOL_MISSIONS = [
+  "다 같이 손하트", "만화 주인공처럼 놀라기", "시상식 수상 소감 표정", "옆 사람과 같은 자세", "졸업사진처럼 근엄하게",
+  "단체로 별 모양 만들기", "시험 끝난 날의 표정", "급식 메뉴가 최고인 날", "수업 끝 종이 울린 순간", "발표 시간에 손 번쩍",
+  "선생님 흉내 내기", "뉴스 앵커의 속보 전달", "아이돌 엔딩 요정", "단체 사진 속 혼자 딴 곳 보기", "V자 대형으로 서기",
+  "손으로 글자 하나 만들기", "친구를 소개하는 손짓", "파이팅 외치기", "서로 응원하는 관중", "비밀 작전 회의",
+  "속담 '등잔 밑이 어둡다' 몸으로", "속담 '누워서 떡 먹기' 몸으로", "속담 '티끌 모아 태산' 몸으로", "관용어 '눈이 번쩍 뜨이다'", "관용어 '발이 넓다' 몸으로",
+  "'설상가상'을 표정으로", "의인법: 바람에 춤추는 나무", "좋아하는 책의 한 장면", "시 속 화자가 되어 먼 곳 보기", "오늘의 우리를 한 단어로, 몸으로"
+];
+
+// 모드: caption=사진 아래 기본 문구, missions=컷마다 무작위로 보여 줄 포즈
+const MODES = [
+  { name:"집 놀이", caption:"우리 가족 오늘", missions:[...COMMON_MISSIONS, ...HOME_MISSIONS] },
+  { name:"학교 행사", caption:"2026 우리 학교 축제", missions:[...COMMON_MISSIONS, ...SCHOOL_MISSIONS] }
+];
+
+// 스티커: type=모양, c=색, text=글자 (줄을 복사해 글자·색만 바꾸면 새 스티커가 됩니다)
+const STICKERS = [
+  // 장식: kind=모양, c=대표 색, face=1 이면 얼굴을 그립니다
+  { cat:"장식", type:"cute", kind:"heart", c:"#ff8fab", name:"통통 하트", face:1 },
+  { cat:"장식", type:"cute", kind:"heart", c:"#b9a4ff", name:"보라 하트", face:1 },
+  { cat:"장식", type:"cute", kind:"heart", c:"#8fd8c4", name:"민트 하트", face:1 },
+  { cat:"장식", type:"cute", kind:"hearts", c:"#ff6f8d", name:"짝꿍 하트", face:0 },
+  { cat:"장식", type:"cute", kind:"star", c:"#ffd54a", name:"방긋 별", face:1 },
+  { cat:"장식", type:"cute", kind:"star", c:"#9fd4ff", name:"하늘 별", face:1 },
+  { cat:"장식", type:"cute", kind:"cloud", c:"#d9efff", name:"몽실 구름", face:1 },
+  { cat:"장식", type:"cute", kind:"sun", c:"#ffc94a", name:"해님", face:1 },
+  { cat:"장식", type:"cute", kind:"moon", c:"#ffe27a", name:"잠든 달", face:1 },
+  { cat:"장식", type:"cute", kind:"drop", c:"#8fd0ff", name:"물방울", face:1 },
+  { cat:"장식", type:"cute", kind:"daisy", c:"#ffffff", name:"데이지", face:1 },
+  { cat:"장식", type:"cute", kind:"daisy", c:"#ffb3c9", name:"분홍 꽃", face:1 },
+  { cat:"장식", type:"cute", kind:"clover", c:"#86cf7a", name:"네잎클로버", face:1 },
+  { cat:"장식", type:"cute", kind:"rainbow", c:"#ff8fab", name:"무지개", face:0 },
+  { cat:"장식", type:"cute", kind:"cherry", c:"#ff5468", name:"체리", face:1 },
+  { cat:"장식", type:"cute", kind:"peach", c:"#ffb1a0", name:"복숭아", face:1 },
+  { cat:"장식", type:"cute", kind:"strawberry", c:"#ff6076", name:"딸기", face:1 },
+  { cat:"장식", type:"cute", kind:"lemon", c:"#ffe04f", name:"레몬", face:1 },
+  { cat:"장식", type:"cute", kind:"toast", c:"#f6d59a", name:"식빵", face:1 },
+  { cat:"장식", type:"cute", kind:"pudding", c:"#ffe08a", name:"푸딩", face:1 },
+  { cat:"장식", type:"cute", kind:"cupcake", c:"#ffa9c4", name:"컵케이크", face:0 },
+  { cat:"장식", type:"cute", kind:"donut", c:"#ff9fbc", name:"도넛", face:0 },
+  { cat:"장식", type:"cute", kind:"macaron", c:"#c9b6ff", name:"마카롱", face:1 },
+  { cat:"장식", type:"cute", kind:"boba", c:"#e9c39b", name:"버블티", face:1 },
+  { cat:"장식", type:"cute", kind:"milk", c:"#a9dcff", name:"우유", face:1 },
+  { cat:"장식", type:"cute", kind:"icecream", c:"#ffc2d4", name:"아이스크림", face:1 },
+  { cat:"장식", type:"cute", kind:"lolli", c:"#ff8fab", name:"막대사탕", face:0 },
+  { cat:"장식", type:"cute", kind:"candy", c:"#8fd8c4", name:"사탕", face:1 },
+  { cat:"장식", type:"cute", kind:"bear", c:"#d3a374", name:"곰 얼굴", face:1 },
+  { cat:"장식", type:"cute", kind:"bunny", c:"#fff6f4", name:"토끼 얼굴", face:1 },
+  { cat:"장식", type:"cute", kind:"cat", c:"#ffd9a0", name:"고양이 얼굴", face:1 },
+  { cat:"장식", type:"cute", kind:"chick", c:"#ffe35c", name:"병아리", face:1 },
+  { cat:"장식", type:"cute", kind:"paw", c:"#ffb7c8", name:"젤리 발바닥", face:0 },
+  { cat:"장식", type:"cute", kind:"bow", c:"#ff8fab", name:"분홍 리본", face:0 },
+  { cat:"장식", type:"cute", kind:"bow", c:"#a9d4ff", name:"하늘 리본", face:0 },
+  { cat:"장식", type:"cute", kind:"bow", c:"#2f2b33", name:"검정 리본", face:0 },
+  { cat:"장식", type:"cute", kind:"crown", c:"#ffd54a", name:"보석 왕관", face:0 },
+  { cat:"장식", type:"cute", kind:"tiara", c:"#d9e4f5", name:"티아라", face:0 },
+  { cat:"장식", type:"cute", kind:"hglasses", c:"#ff6f8d", name:"하트 안경", face:0 },
+  { cat:"장식", type:"cute", kind:"sglasses", c:"#ffc94a", name:"별 안경", face:0 },
+  { cat:"장식", type:"cute", kind:"rglasses", c:"#8a5a44", name:"동글 안경", face:0 },
+  { cat:"장식", type:"cute", kind:"shades", c:"#2f2b33", name:"선글라스", face:0 },
+  { cat:"장식", type:"cute", kind:"blush", c:"#ff7f9d", name:"볼터치", face:0 },
+  { cat:"장식", type:"cute", kind:"hblush", c:"#ff6f8d", name:"하트 볼", face:0 },
+  { cat:"장식", type:"cute", kind:"bunnyband", c:"#fff6f4", name:"토끼 머리띠", face:0 },
+  { cat:"장식", type:"cute", kind:"catband", c:"#5a5058", name:"고양이 머리띠", face:0 },
+  { cat:"장식", type:"cute", kind:"wreath", c:"#ff9fbc", name:"화관", face:0 },
+  { cat:"장식", type:"cute", kind:"partyhat", c:"#8fa8ff", name:"고깔모자", face:0 },
+  { cat:"장식", type:"cute", kind:"wand", c:"#ffd54a", name:"요술봉", face:0 },
+  { cat:"장식", type:"cute", kind:"camera", c:"#ffb3c9", name:"카메라", face:0 },
+  { cat:"장식", type:"cute", kind:"gem", c:"#8fe0ee", name:"보석", face:0 },
+  { cat:"장식", type:"cute", kind:"note", c:"#b9a4ff", name:"음표", face:0 },
+  { cat:"장식", type:"cute", kind:"balloon", c:"#ff8fab", name:"하트 풍선", face:0 },
+  { cat:"장식", type:"cute", kind:"gift", c:"#ffd1dc", name:"선물 상자", face:0 },
+  { cat:"말풍선", type:"talk", shape:"cloud", c:"#ffffff", text:"행복해" },
+  { cat:"말풍선", type:"talk", shape:"heart", c:"#ffe0e9", text:"좋아해" },
+  { cat:"말풍선", type:"talk", shape:"oval", c:"#fff3b0", text:"최고야!" },
+  { cat:"말풍선", type:"talk", shape:"spiky", c:"#ffd54a", text:"대박!" },
+  { cat:"말풍선", type:"talk", shape:"oval", c:"#dff4e4", text:"같이 놀자" },
+  { cat:"말풍선", type:"talk", shape:"cloud", c:"#e8ddff", text:"꿈만 같아" },
+  { cat:"말풍선", type:"talk", shape:"square", c:"#d9f1ff", text:"ㅋㅋㅋ" },
+  { cat:"말풍선", type:"talk", shape:"heart", c:"#ffd1dc", text:"고마워" },
+  { cat:"말풍선", type:"talk", shape:"spiky", c:"#ffb3a7", text:"두근두근" },
+  { cat:"말풍선", type:"talk", shape:"square", c:"#ffffff", text:"오늘부터 단짝" },
+  { cat:"말풍선", type:"talk", shape:"cloud", c:"#fff1d6", text:"배고파" },
+  { cat:"말풍선", type:"talk", shape:"oval", c:"#ffffff", text:"잠깐만!" },
+  { cat:"이름표", type:"label", c:"#ff8fab", text:"귀염둥이" },
+  { cat:"이름표", type:"label", c:"#8a6fd6", text:"분위기 메이커" },
+  { cat:"이름표", type:"label", c:"#2f8f8f", text:"웃음 담당" },
+  { cat:"이름표", type:"label", c:"#e07a2f", text:"먹방 요정" },
+  { cat:"이름표", type:"label", c:"#3b6fe0", text:"믿음직한 반장" },
+  { cat:"이름표", type:"label", c:"#d6467a", text:"오늘의 MVP" },
+  { cat:"이름표", type:"stamp", c:"#2f8f5b", text:"우정 인증" },
+  { cat:"이름표", type:"stamp", c:"#d6467a", text:"귀여움 합격" },
+  { cat:"이름표", type:"stamp", c:"#7a4ad6", text:"최고의 하루" },
+  { cat:"낙서", type:"doodle", kind:"flower", c:"#ffffff", name:"낙서 꽃" },
+  { cat:"낙서", type:"doodle", kind:"star", c:"#ffd23f", name:"낙서 별" },
+  { cat:"낙서", type:"doodle", kind:"smile", c:"#ffd23f", name:"스마일" },
+  { cat:"낙서", type:"doodle", kind:"bolt", c:"#ffd23f", name:"번개" },
+  { cat:"낙서", type:"doodle", kind:"bang", c:"#ff5c7a", name:"느낌표" },
+  { cat:"낙서", type:"doodle", kind:"zzz", c:"#ffffff", name:"쿨쿨" },
+  { cat:"낙서", type:"doodle", kind:"loveline", c:"#ff6f91", name:"하트 선" },
+  { cat:"낙서", type:"doodle", kind:"sun", c:"#ff9f43", name:"낙서 해" },
+  { cat:"낙서", type:"doodle", kind:"note", c:"#ffffff", name:"낙서 음표" },
+  { cat:"낙서", type:"doodle", kind:"leaf", c:"#4fbf73", name:"낙서 잎" },
+  { cat:"문구", type:"word", text:"넌 나의 햇살", c:"#ff9f43" },
+  { cat:"문구", type:"word", text:"반짝이는 우리", c:"#9b6cf0" },
+  { cat:"문구", type:"word", text:"오늘의 주인공은 나", c:"#141414" },
+  { cat:"문구", type:"word", text:"기분 최고", c:"#ff5c7a" },
+  { cat:"문구", type:"word", text:"추억 한 조각", c:"#ffffff" },
+  { cat:"문구", type:"word", text:"참 예쁜 날", c:"#ffffff" },
+  { cat:"문구", type:"word", text:"우리 가족 만세", c:"#4fbf73" },
+  { cat:"문구", type:"word", text:"열다섯의 겨울", c:"#ffffff" },
+  { cat:"테이프", type:"washi", kind:"hearts", c:"#ffc2d4", name:"하트 테이프" },
+  { cat:"테이프", type:"washi", kind:"stars", c:"#3d4a7a", name:"별 테이프" },
+  { cat:"테이프", type:"washi", kind:"dots", c:"#f2cf6b", name:"노란 물방울" },
+  { cat:"테이프", type:"washi", kind:"check", c:"#f0a3a3", name:"분홍 체크" },
+  { cat:"테이프", type:"washi", kind:"stripe", c:"#b9a4e0", name:"보라 줄무늬" },
+  { cat:"테이프", type:"memo", text:"비밀이야", c:"#e3d9ff" },
+  { cat:"테이프", type:"memo", text:"칭찬 쿠폰", c:"#d9f5ea" },
+  { cat:"빈티지", type:"seal", text:"♪", c:"#4b3f72", name:"실링 왁스" },
+  { cat:"빈티지", type:"seal", text:"☾", c:"#27447a", name:"실링 왁스" },
+  { cat:"빈티지", type:"tag", text:"HAPPY", c:"#c8452f" },
+  { cat:"빈티지", type:"tag", text:"LOVE", c:"#d6467a" },
+  { cat:"빈티지", type:"tag", text:"FOREVER", c:"#27447a" },
+  { cat:"홀로그램", type:"holo", kind:"cloud", name:"홀로 구름" },
+  { cat:"홀로그램", type:"holo", kind:"ribbon", name:"홀로 리본" },
+  { cat:"홀로그램", type:"holo", kind:"crown", name:"홀로 왕관" },
+  { cat:"홀로그램", type:"holo", kind:"bolt", name:"홀로 번개" },
+  { cat:"홀로그램", type:"holo", kind:"drop", name:"홀로 물방울" },
+  { cat:"홀로그램", type:"holo", kind:"clover", name:"홀로 클로버" },
+  // 낙서: kind=모양 (색은 화면에서 바꿀 수 있습니다)
+  { cat:"낙서", type:"doodle", kind:"heart", c:"#ffffff", name:"낙서 하트" },
+  { cat:"낙서", type:"doodle", kind:"hearts", c:"#ff6f91", name:"겹하트" },
+  { cat:"낙서", type:"doodle", kind:"crown", c:"#ffd23f", name:"낙서 왕관" },
+  { cat:"낙서", type:"doodle", kind:"halo", c:"#ffd23f", name:"천사 고리" },
+  { cat:"낙서", type:"doodle", kind:"ears", c:"#ffffff", name:"토끼 귀" },
+  { cat:"낙서", type:"doodle", kind:"catears", c:"#141414", name:"고양이 귀" },
+  { cat:"낙서", type:"doodle", kind:"whisker", c:"#141414", name:"수염" },
+  { cat:"낙서", type:"doodle", kind:"circle", c:"#ff5c7a", name:"동그라미" },
+  { cat:"낙서", type:"doodle", kind:"arrow", c:"#ffffff", name:"화살표" },
+  { cat:"낙서", type:"doodle", kind:"shine", c:"#ffffff", name:"반짝 선" },
+  { cat:"낙서", type:"doodle", kind:"sparkles", c:"#ffffff", name:"별빛" },
+  { cat:"낙서", type:"doodle", kind:"underline", c:"#ffd23f", name:"밑줄" },
+  { cat:"낙서", type:"doodle", kind:"swirl", c:"#ffffff", name:"빙글" },
+  { cat:"낙서", type:"doodle", kind:"wings", c:"#ffffff", name:"날개" },
+  // 감성 문구
+  { cat:"문구", type:"word", text:"오늘도 반짝", c:"#ffffff" },
+  { cat:"문구", type:"word", text:"우리의 계절", c:"#ffffff" },
+  { cat:"문구", type:"word", text:"이 순간, 저장", c:"#141414" },
+  { cat:"문구", type:"word", text:"너라서 좋아", c:"#ff5c7a" },
+  { cat:"문구", type:"word", text:"웃음 맑음", c:"#3b82f6" },
+  { cat:"문구", type:"word", text:"함께라서", c:"#ffffff" },
+  { cat:"문구", type:"word", text:"수고했어, 우리", c:"#141414" },
+  { cat:"문구", type:"word", text:"꽃길만 걷자", c:"#ff5c7a" },
+  { cat:"테이프", type:"washi", kind:"plain", c:"#d9c7a7", name:"크라프트 테이프" },
+  { cat:"테이프", type:"washi", kind:"stripe", c:"#9db8d9", name:"줄무늬 테이프" },
+  { cat:"테이프", type:"washi", kind:"dots", c:"#e9a6b4", name:"물방울 테이프" },
+  { cat:"테이프", type:"washi", kind:"check", c:"#9cbf9a", name:"체크 테이프" },
+  { cat:"테이프", type:"washi", kind:"flower", c:"#b9a4e0", name:"꽃 테이프" },
+  { cat:"테이프", type:"memo", text:"기억할 것", c:"#fff3a8" },
+  { cat:"테이프", type:"memo", text:"오늘의 한 줄", c:"#ffdbe5" },
+  { cat:"테이프", type:"memo", text:"참 좋은 날", c:"#d8ecff" },
+  { cat:"빈티지", type:"seal", text:"♥", c:"#9e2b3a", name:"실링 왁스" },
+  { cat:"빈티지", type:"seal", text:"✿", c:"#2f5d50", name:"실링 왁스" },
+  { cat:"빈티지", type:"seal", text:"★", c:"#b08434", name:"실링 왁스" },
+  { cat:"빈티지", type:"tag", text:"BEST DAY", c:"#161616" },
+  { cat:"빈티지", type:"tag", text:"OUR STORY", c:"#161616" },
+  { cat:"빈티지", type:"tag", text:"MEMORY", c:"#161616" },
+  { cat:"빈티지", type:"date", c:"#c8452f", name:"날짜 도장" },
+  { cat:"빈티지", type:"date", c:"#27447a", name:"날짜 도장" },
+  { cat:"빈티지", type:"post", c:"#d9584a", name:"우표" },
+  { cat:"빈티지", type:"sprig", c:"#6f8f6a", name:"나뭇가지" },
+  { cat:"빈티지", type:"sprig", c:"#b08434", name:"금빛 가지" },
+  { cat:"홀로그램", type:"holo", kind:"heart", name:"홀로 하트" },
+  { cat:"홀로그램", type:"holo", kind:"star", name:"홀로 별" },
+  { cat:"홀로그램", type:"holo", kind:"sparkle", name:"홀로 반짝" },
+  { cat:"홀로그램", type:"holo", kind:"flower", name:"홀로 꽃" },
+  { cat:"홀로그램", type:"holo", kind:"moon", name:"홀로 달" },
+  { cat:"홀로그램", type:"holo", kind:"butterfly", name:"홀로 나비" },
+  { cat:"말풍선", type:"talk", shape:"oval", c:"#ffffff", text:"좋아!" },
+  { cat:"말풍선", type:"talk", shape:"spiky", c:"#fff1a8", text:"찰칵" },
+  { cat:"말풍선", type:"talk", shape:"cloud", c:"#d9f1ff", text:"헉!" },
+  { cat:"말풍선", type:"talk", shape:"heart", c:"#ffe0e9", text:"사랑해" },
+  { cat:"이름표", type:"label", c:"#222222", text:"오늘의 주인공" },
+  { cat:"이름표", type:"label", c:"#ff5c7a", text:"최고의 짝꿍" },
+  { cat:"이름표", type:"label", c:"#3b6fe0", text:"우리 반 최고" },
+  { cat:"이름표", type:"label", c:"#2f8f5b", text:"가족사진" },
+  { cat:"이름표", type:"stamp", c:"#d63b3b", text:"참 잘했어요" },
+  { cat:"이름표", type:"stamp", c:"#3b4fc4", text:"추억 저장" }
+];
+
+// 프레임: bg=바탕색(두 개면 그러데이션), text=글자색, pattern=무늬, c=무늬색
+const FRAMES = [
+  { name:"백색",     bg:"#ffffff", text:"#222222" },
+  { name:"아이보리", bg:"#f4efe4", text:"#4a3f30" },
+  { name:"먹색",     bg:"#161616", text:"#ffffff" },
+  { name:"모눈종이", bg:"#fdfcf7", text:"#333333", pattern:"grid",   c:"#7aa7c755" },
+  { name:"줄무늬",   bg:"#ffffff", text:"#173a73", pattern:"stripe", c:"#8fb8ff66" },
+  { name:"초록 체크", bg:"#f1f8e8", text:"#2f5a1d", pattern:"check",  c:"#7fbf5a55" },
+  { name:"분홍 체크", bg:"#ffe4ec", text:"#7a2740", pattern:"check",  c:"#ff8fab55" },
+  { name:"물방울",   bg:"#fff6d8", text:"#6b4b00", pattern:"dots",   c:"#ffb703aa" },
+  { name:"바다",     bg:["#bfeaff","#6f9ee8"], text:"#10305e" },
+  { name:"오로라",   bg:["#d7fbe8","#d9d4ff"], text:"#2d2a5e" },
+  { name:"노을",     bg:["#ffb38a","#c58bd9"], text:"#3c1d4a" },
+  { name:"숲",       bg:"#23443a", text:"#eaf5e4" },
+  { name:"와인",     bg:"#5b1f2e", text:"#ffe9d6" },
+  { name:"필름",     bg:"#111111", text:"#f5c542", pattern:"film",   c:"#eeeeee" },
+  { name:"밤하늘",   bg:["#141a45","#3b2a6b"], text:"#ffe98a", pattern:"stars",   c:"#fff6c2" },
+  { name:"하트",     bg:"#ff9eb5", text:"#ffffff", pattern:"hearts",  c:"#ffffff88" },
+  { name:"꽃밭",     bg:"#cfe8c2", text:"#2f4a22", pattern:"flowers", c:"#ffffffcc" },
+  { name:"색종이",   bg:"#2b2b33", text:"#ffffff", pattern:"confetti" },
+  // 계절 프레임: cast=칸마다 놓는 계절 소품(obj), deco=모서리 장식
+  { name:"크리스마스", bg:"#9f2336", text:"#fff6e6", pattern:"stars", c:"#ffffffcc", deco:"lights",
+    cast:[{obj:"gift"},{obj:"stocking"},{obj:"bell"},{obj:"candy"}] },
+  { name:"트리", bg:"#1f4a3a", text:"#fff3c4", pattern:"stars", c:"#fff6c2bb", deco:"tree",
+    cast:[{obj:"tree"},{obj:"ornament"},{obj:"gift"},{obj:"candy"}] },
+  { name:"겨울 눈사람", bg:["#2c3e73","#6d86c4"], text:"#ffffff", pattern:"stars", c:"#ffffffcc", deco:"snow",
+    cast:[{obj:"snowman"},{obj:"mitten"},{obj:"cocoa"},{obj:"bungeo"}] },
+  { name:"새해", bg:"#fbf0e0", text:"#9f2336", pattern:"dots", c:"#d9a44155", deco:"lantern",
+    cast:[{obj:"sunrise"},{obj:"pouch"},{obj:"kite"},{obj:"soup"}] },
+  { name:"졸업", bg:"#1c2748", text:"#ffe9a8", pattern:"confetti", deco:"garland",
+    cast:[{obj:"gradcap"},{obj:"bouquet"},{obj:"diploma"},{obj:"balloons"}] },
+  { name:"봄 벚꽃", bg:"#ffeef3", text:"#8a3050", pattern:"flowers", c:"#ffc4d6aa", deco:"blossom",
+    cast:[{obj:"branch"},{obj:"tulip"},{obj:"picnic"},{obj:"sprout"}] },
+  { name:"장마", bg:["#d6e6f2","#a9bfe0"], text:"#1f3a66", pattern:"dots", c:"#ffffff77", deco:"rain",
+    cast:[{obj:"umbrella"},{obj:"boots"},{obj:"raincloud"},{obj:"hydrangea"}] },
+  { name:"여름 바다", bg:["#bff0ff","#4bb3e6"], text:"#0d3b66", deco:"summer",
+    cast:[{obj:"melon"},{obj:"parasol"},{obj:"popsicle"},{obj:"tube"}] },
+  { name:"추석", bg:["#1f2a56","#4a3f78"], text:"#ffe9a8", pattern:"stars", c:"#fff6c277", deco:"moon",
+    cast:[{obj:"moon"},{obj:"songpyeon"},{obj:"persimmon"},{obj:"rice"}] },
+  { name:"가을 단풍", bg:"#f6e3c5", text:"#7a3415", deco:"maple",
+    cast:[{obj:"maple"},{obj:"acorn"},{obj:"persimmon"},{obj:"books"}] },
+  { name:"새 학기", bg:"#eaf4ff", text:"#1f4470", pattern:"grid", c:"#7aa7c755", deco:"o:pencil",
+    cast:[{obj:"backpack"},{obj:"pencil"},{obj:"books"},{obj:"letter"}] },
+  { name:"딸기 봄", bg:"#ffe9ee", text:"#9a2740", pattern:"dots", c:"#ff8fab44", deco:"o:strawberry",
+    cast:[{obj:"strawberry"},{obj:"watering"},{obj:"rainbow"},{obj:"sprout"}] },
+  { name:"어린이날", bg:["#c9efff","#fff3b8"], text:"#1f4470", deco:"o:balloons",
+    cast:[{obj:"pinwheel"},{obj:"balloons"},{obj:"rainbow"},{obj:"gift"}] },
+  { name:"감사의 달", bg:"#fdf1e7", text:"#8a2f3f", pattern:"hearts", c:"#ff8fab33", deco:"o:carnation",
+    cast:[{obj:"carnation"},{obj:"letter"},{obj:"cake"},{obj:"bouquet"}] },
+  { name:"여름방학", bg:["#fff1b8","#9fe0f5"], text:"#0d3b66", deco:"o:sunflower",
+    cast:[{obj:"sunflower"},{obj:"beachball"},{obj:"shell"},{obj:"fan"}] },
+  { name:"빙수 가게", bg:"#e4f7ff", text:"#17575c", pattern:"stripe", c:"#8fd0ee55", deco:"o:popsicle",
+    cast:[{obj:"bingsu"},{obj:"popsicle"},{obj:"melon"},{obj:"strawberry"}] },
+  { name:"핼러윈", bg:"#2e2147", text:"#ffd9a0", pattern:"stars", c:"#ffffff66", deco:"o:ghost",
+    cast:[{obj:"pumpkin"},{obj:"ghost"},{obj:"mushroom"},{obj:"moon"}] },
+  { name:"한글날", bg:"#fffaf0", text:"#8a2f1f", pattern:"manuscript", c:"#c8503c55", deco:"o:brush",
+    cast:[{obj:"hangul"},{obj:"brush"},{obj:"books"},{obj:"letter"}] },
+  { name:"은행잎 길", bg:"#fff3c2", text:"#6b4b00", deco:"o:ginkgo",
+    cast:[{obj:"ginkgo"},{obj:"mushroom"},{obj:"acorn"},{obj:"persimmon"}] },
+  { name:"수능 응원", bg:"#24365e", text:"#fff0b8", pattern:"confetti", deco:"o:medal",
+    cast:[{obj:"ricecake"},{obj:"pencil"},{obj:"medal"},{obj:"cocoa"}] },
+  { name:"겨울 간식", bg:"#f3e3d0", text:"#6e3b1c", pattern:"check", c:"#d9a06633", deco:"o:tangerine",
+    cast:[{obj:"bungeo"},{obj:"hotteok"},{obj:"tangerine"},{obj:"cocoa"}] },
+  { name:"첫눈", bg:["#aebfe0","#e8eefb"], text:"#24365e", pattern:"stars", c:"#ffffff", deco:"o:snowflake",
+    cast:[{obj:"snowflake"},{obj:"beanie"},{obj:"mitten"},{obj:"snowman"}] },
+  { name:"생일 케이크", bg:"#fff0f6", text:"#8a2a5c", pattern:"confetti", deco:"o:cake",
+    cast:[{obj:"cake"},{obj:"balloons"},{obj:"gift"},{obj:"letter"}] },
+  // 캐릭터 프레임: friend=직접 그리는 캐릭터
+  { name:"토끼",     bg:"#ffe3ea", text:"#7a2740", friend:"bunny" },
+  { name:"곰돌이",   bg:"#e9dcc9", text:"#5a3d28", friend:"bear" },
+  { name:"병아리",   bg:"#fff3b8", text:"#6b4b00", friend:"chick" },
+  { name:"펭귄",     bg:"#cfe8ff", text:"#173a73", friend:"penguin" },
+  { name:"원고지",   bg:"#fffaf0", text:"#8a2f1f", pattern:"manuscript", c:"#c8503c66" },
+  { name:"고양이",   bg:"#ece7f8", text:"#43336b", friend:"cat" },
+  { name:"강아지",   bg:"#fbeedd", text:"#6b4423", friend:"dog" },
+  { name:"여우",     bg:"#ffe2c7", text:"#7a3415", friend:"fox" },
+  { name:"판다",     bg:"#e3f0dc", text:"#24421f", friend:"panda" },
+  { name:"개구리",   bg:"#dff5e8", text:"#1f5a3a", friend:"frog" },
+  { name:"코알라",   bg:"#e4ebf2", text:"#2f4358", friend:"koala" },
+  { name:"돼지",     bg:"#fde4ee", text:"#8a2f55", friend:"pig" },
+  { name:"햄스터",   bg:"#fff1cf", text:"#6e4a12", friend:"hamster" },
+  { name:"호랑이",   bg:"#2f4a3c", text:"#fff0c2", friend:"tiger" },
+  { name:"사자",     bg:"#f7d9a0", text:"#6a3b0c", friend:"lion" },
+  { name:"아기 공룡", bg:"#cfeef0", text:"#17575c", friend:"dino" },
+  { name:"부엉이",   bg:"#252b52", text:"#ffe9a8", friend:"owl" },
+  // 모둠 캐릭터 프레임: 칸마다 다른 친구 (buddy:true 이면 '캐릭터' 탭에 들어갑니다)
+  { name:"동물 친구들", buddy:true, bg:"#fdf6e3", text:"#4a3b22", pattern:"dots", c:"#f2b01e44",
+    cast:[{t:"cat",item:"heart"},{t:"dog",item:"ball"},{t:"panda",item:"flower"},{t:"frog",item:"star"}] },
+  { name:"책벌레 모임", buddy:true, bg:"#3c2f4f", text:"#fbeaff", pattern:"stars", c:"#ffffff77",
+    cast:[{t:"owl",hat:"grad",item:"book"},{t:"cat",item:"book"},{t:"fox",item:"book"},{t:"koala",item:"book"}] },
+  { name:"동물 음악대", buddy:true, bg:"#ffdde0", text:"#7a2030", pattern:"confetti",
+    cast:[{t:"dog",hat:"party",item:"note"},{t:"cat",hat:"party",item:"note"},{t:"pig",hat:"party",item:"note"},{t:"chick",hat:"party",item:"note"}] },
+  { name:"운동회",    buddy:true, bg:["#bfe6ff","#d8f3c4"], text:"#17406b",
+    cast:[{t:"tiger",hat:"band",item:"ball"},{t:"bunny",hat:"band",item:"ball"},{t:"lion",hat:"band",item:"star"},{t:"fox",hat:"band",item:"star"}] },
+  { name:"생일 파티", buddy:true, bg:"#fff0f6", text:"#8a2a5c", pattern:"confetti",
+    cast:[{t:"hamster",hat:"party",item:"gift"},{t:"bear",hat:"party",item:"balloon"},{t:"pig",hat:"party",item:"heart"},{t:"bunny",hat:"party",item:"gift"}] },
+  { name:"꽃놀이",    buddy:true, bg:"#e8f6dc", text:"#355a22", pattern:"flowers", c:"#ffffffcc",
+    cast:[{t:"frog",hat:"wreath",item:"flower"},{t:"koala",hat:"wreath",item:"flower"},{t:"cat",hat:"wreath",item:"flower"},{t:"dino",hat:"wreath",item:"flower"}] }
+];
+
+/* ---------- 템플릿 (줄을 복사해 고치면 새 템플릿이 됩니다) ----------
+   [유형, 별명, 키워드, 바탕색, 글자색, 장식색, 장식 요소, 무늬] */
+[
+  ["ISTJ","꼼꼼 기록가","#약속 #정리왕 #믿음직","#e9e6df","#2f3640","#6b7b8c",["book","star"],"none"],
+  ["ISFJ","다정한 지킴이","#배려 #챙김 #따뜻","#f3e9e4","#5c4240","#b88a80",["heart","flower"],"none"],
+  ["INFJ","마음 등대지기","#공감 #상상 #진심","#2e2f45","#eee8dc","#b9a77c",["moon","sparkle"],"none"],
+  ["INTJ","큰 그림 설계자","#계획 #몰입 #아이디어","#1b1f27","#e6e9ef","#8fa3b8",["bulb","star"],"none"],
+  ["ISTP","만능 뚝딱이","#손재주 #침착 #관찰","#d9d8d2","#2b2d2a","#8a6e52",["bolt","dot"],"none"],
+  ["ISFP","감성 산책가","#취향 #여유 #다정","#e7ecdf","#3f4a38","#8e9f7a",["leaf","flower"],"none"],
+  ["INFP","몽글 이야기꾼","#상상 #감성 #꿈","#ece7f1","#4b4263","#9d8cb5",["cloud","moon","sparkle"],"none"],
+  ["INTP","호기심 탐구가","#왜 #분석 #발견","#dfe8ea","#22434b","#5f8f99",["bulb","sparkle"],"none"],
+  ["ESTP","번개 도전가","#행동 #순발력 #모험","#e8c766","#2a2418","#7a4b1f",["bolt","star"],"none"],
+  ["ESFP","반짝 분위기꾼","#웃음 #흥 #무대","#c97b84","#fff8f3","#ffe6b8",["note","sparkle","balloon"],"none"],
+  ["ENFP","아이디어 폭죽","#호기심 #에너지 #새로움","#e7a57a","#3d2115","#fff3dd",["sparkle","heart","balloon"],"none"],
+  ["ENTP","발상 뒤집개","#토론 #재치 #도전","#4a4f8c","#f4f2ea","#d8c37a",["bulb","bolt"],"none"],
+  ["ESTJ","척척 반장님","#추진력 #정리 #책임","#24463f","#f0ede2","#c2a45f",["star","book"],"none"],
+  ["ESFJ","따뜻한 연결자","#친화력 #응원 #함께","#f1ddd6","#6e2f3c","#b86b70",["heart","ribbon"],"none"],
+  ["ENFJ","응원 대장","#격려 #이끎 #공감","#d9e4ee","#26425f","#b57f60",["heart","balloon","star"],"none"],
+  ["ENTJ","당찬 지휘자","#목표 #결단 #리더","#4a1f2a","#f3e6d3","#c9a26a",["crown","star"],"none"]
+].forEach(([name,nick,desc,bg,text,accent,elems,pattern])=>
+  FRAMES.push({ group:"mbti", name, nick, title:`${name} · ${nick}`, desc, bg, text, accent, elems, pattern, c:accent+"44", count:0 }));
+
+// 색다른 템플릿: theme=모양
+[
+  { theme:"manu", name:"원고지", title:"우리의 이야기", desc:"네 컷으로 쓰는 일기", bg:"#fbf7ee", text:"#3a2c20", accent:"#c0564a", elems:[] },
+  { theme:"dict", name:"낱말 사전", title:"우리", desc:"함께 있으면 자꾸 웃게 되는 사이", bg:"#fdfcf8", text:"#222222", accent:"#2f6f5e", elems:[] },
+  { theme:"chalk", name:"칠판", title:"오늘의 수업: 웃기", desc:"준비물은 환한 얼굴", bg:"#2f5442", text:"#fdfdf5", accent:"#ffe08a", elems:[] },
+  { theme:"poem",    name:"시집 표지",   title:"우리의 첫 시집", desc:"네 편의 순간", bg:"#e9e1d2", text:"#3d2f22", accent:"#8a6a45", elems:["leaf"], count:5 },
+  { theme:"museum", name:"전시회", title:"빛나는 순간", desc:"작가: 우리 · 재료: 웃음과 시간", bg:"#efede7", text:"#2b2a27", accent:"#a8874a", elems:[] },
+  { theme:"library", name:"도서 대출 카드", title:"추억 대출 카드", desc:"반납 기한: 평생", bg:"#f1e4c3", text:"#3f3222", accent:"#b5452f", elems:[] },
+  { theme:"species", name:"희귀종 도감", title:"희귀종 발견!", desc:"특징: 눈만 마주쳐도 웃음", bg:"#e8efda", text:"#263a22", accent:"#6b8f3a", elems:[] },
+  { theme:"weather", name:"웃음 일기예보", title:"오늘의 웃음 예보", desc:"맑음, 곳에 따라 폭소", bg:"#dcf0fd", text:"#14436b", accent:"#ffb627", elems:[] },
+  { theme:"map", name:"보물 지도", title:"보물을 찾았다!", desc:"보물의 정체는 바로 우리", bg:"#ead6a6", text:"#4a2e16", accent:"#a2542a", elems:[] },
+  { theme:"diary",   name:"교환 일기",   title:"비밀 교환 일기", desc:"다음 차례는 너!", bg:"#fff4f7", text:"#6a2c48", accent:"#ff8fb1", elems:["heart","ribbon"], count:6 },
+  { theme:"stamp",   name:"기념 우표",   title:"오늘을 부칩니다", desc:"받는 사람: 미래의 나", bg:"#d9584a", text:"#fff8ea", accent:"#ffe2a8", elems:["sparkle"], count:5 },
+  { theme:"ticket",  name:"추억 탑승권", title:"추억행 탑승권", desc:"출발: 오늘 → 도착: 웃음", bg:"#dcefff", text:"#123a66", accent:"#ff7a59", elems:["cloud"], count:5 },
+  { theme:"receipt", name:"추억 영수증", title:"추억 영수증", desc:"웃음 4개 · 합계: 행복", bg:"#fbfbf7", text:"#222222", accent:"#555555", elems:[] },
+  { theme:"news",    name:"우리 신문",   title:"우리 신문 호외", desc:"오늘의 특종: 웃음 폭발", bg:"#f1ecdf", text:"#1c1c1c", accent:"#8a2f1f", elems:[] },
+  { theme:"wanted", name:"칭찬 수배서", title:"칭찬 수배", desc:"죄목: 너무 사랑스러움", bg:"#e5c99a", text:"#3b2414", accent:"#9c2f22", elems:[] },
+  { theme:"player", name:"음악 재생 화면", title:"우리의 주제곡", desc:"노래: 우리 · 앨범: 오늘", bg:"#17181c", text:"#f4f4f6", accent:"#6fe7b7", elems:[] },
+  { theme:"game",    name:"게임 화면",   title:"LEVEL UP!",   desc:"우리 팀 호흡 +100",  bg:"#1d1b3a", text:"#ffffff", accent:"#5cf2a5", elems:["star"], count:4 }
+].forEach(f=>FRAMES.push({ group:"theme", pattern:"none", c:f.accent+"44", ...f }));
+
+// 귀여운 그림의 얼굴 위치 [가로, 세로, 크기]
+const FACES = { apple:[0,8,1], tangerine:[0,10,1], watermelon:[0,8,.8], grape:[0,8,.75], banana:[2,22,.75], pineapple:[0,16,.85], kiwi:[0,3,.75], blueberry:[-22,10,.75],
+  pear:[0,20,.95], chamoe:[0,8,.9], persimmon:[0,10,1], avocado:[0,-8,.75], carrot:[0,-6,.85], tomato:[0,10,1], eggplant:[-8,24,.85], corn:[0,2,.8], broccoli:[0,0,.85],
+  pumpkin:[0,12,1], cabbage:[0,10,.9], chili:[-12,2,.65], paprika:[0,8,.95], radish:[0,10,.9], onion:[0,14,1], potato:[0,4,1], sweetpotato:[0,4,.85], mushroom:[0,26,.75], peas:[0,3,.55], cucumber:[-2,8,.7], sun:[0,0,1], moon:[-24,8,.75], drop:[0,18,.9], cloud:[0,6,1], daisy:[0,0,.7], clover:[0,-4,.7], cherry:[-24,24,.65], peach:[0,12,1],
+  strawberry:[0,8,.9], toast:[0,8,.95], pudding:[0,16,.9], macaron:[0,-16,.85], boba:[0,4,.9], milk:[0,4,.85], icecream:[0,-12,.9], candy:[0,0,.85],
+  lemon:[-2,4,1], bear:[0,6,1], bunny:[0,10,1], cat:[0,8,1], chick:[0,6,1], heart:[0,2,1], star:[0,8,.85] };
+
+/* ---------- 과일·채소: [그림이름, 이름, 색, 바탕색, 글자색] ---------- */
+const FRUITS = [
+  ["apple","사과","#ff5a5a","#fff0ee","#8a1f2b"],
+  ["strawberry","딸기","#ff6076","#ffe8ee","#9a2740"],
+  ["cherry","체리","#e8344f","#fdeef0","#7a1830"],
+  ["peach","복숭아","#ffb1a0","#fff1ea","#9a4632"],
+  ["lemon","레몬","#ffe04f","#fffbe0","#6b5200"],
+  ["tangerine","귤","#ff9f2e","#fff2df","#8a4a00"],
+  ["watermelon","수박","#ff6b74","#e8f7e4","#1f6a3a"],
+  ["grape","포도","#9b7be0","#f1ebfd","#4a2f80"],
+  ["banana","바나나","#ffdb4d","#fff8d6","#6b4b00"],
+  ["pineapple","파인애플","#ffc23d","#e6f6ee","#22604a"],
+  ["kiwi","키위","#a9d65c","#f3f9e6","#47621a"],
+  ["blueberry","블루베리","#6f86d9","#e9eeff","#26367a"],
+  ["pear","배","#d9e26a","#f8f7df","#57601a"],
+  ["chamoe","참외","#ffd83d","#f0f8d8","#5c5a00"],
+  ["persimmon","감","#ff8c32","#fcefe0","#83400c"],
+  ["avocado","아보카도","#5f8f3f","#eef4df","#33501f"],
+];
+const VEGGIES = [
+  ["carrot","당근","#ff8c33","#fff1e3","#8a3f00"],
+  ["tomato","토마토","#f4533d","#ffece7","#8f2415"],
+  ["eggplant","가지","#7e57b8","#f0eafa","#44246e"],
+  ["corn","옥수수","#ffd23f","#f4f8dc","#5d5a00"],
+  ["broccoli","브로콜리","#5fae55","#edf8e9","#235a22"],
+  ["pumpkin","호박","#ff9a2e","#fdf0dc","#7a4300"],
+  ["cabbage","양배추","#a8d58a","#f2f9ec","#39602a"],
+  ["chili","고추","#e53935","#fdeceb","#8a1b18"],
+  ["paprika","파프리카","#ffb624","#fff6dc","#7a5200"],
+  ["radish","무","#fdfdf6","#e5f3df","#2f5d2f"],
+  ["onion","양파","#e7b56a","#fbf2e4","#6e4614"],
+  ["potato","감자","#d9ab6f","#f6ecdd","#63421a"],
+  ["sweetpotato","고구마","#a8506a","#f8e9e6","#6c2740"],
+  ["mushroom","버섯","#d9775a","#f7ede4","#6a331f"],
+  ["peas","완두콩","#8fd05c","#f0fae6","#2f6420"],
+  ["cucumber","오이","#6cc06a","#e9f7ec","#1f5c38"],
+];
+[["fruit",FRUITS],["veg",VEGGIES]].forEach(([fam,list])=>{
+  list.forEach(([kind,name,c,bg,text])=>{
+    FRAMES.push({ name, fam, bg, text, tile:kind, tileColor:c, cast:[0,1,2,3].map(()=>({cute:kind, c, face:1})) });
+    STICKERS.push({ cat: fam==="fruit"?"과일":"채소", type:"cute", kind, c, name, face:1 });
+  });
+});
+// 여러 가지가 함께 나오는 템플릿
+[ ["과일 바구니","fruit","#fff6e8","#7a3b12",["apple","banana","grape","pear"]],
+  ["여름 화채","fruit","#e2f5ff","#14507a",["watermelon","peach","blueberry","chamoe"]],
+  ["상큼 비타민","fruit","#fffbd6","#5d5200",["lemon","tangerine","kiwi","pineapple"]],
+  ["빨강 과일","fruit","#ffe9ec","#8a1f33",["strawberry","cherry","apple","watermelon"]],
+  ["텃밭 친구들","veg","#eef7e2","#2f5a1d",["carrot","tomato","cabbage","peas"]],
+  ["샐러드 볼","veg","#f4fbf0","#27563a",["cucumber","paprika","broccoli","tomato"]],
+  ["가을 수확","veg","#f8ead2","#6e4310",["pumpkin","sweetpotato","corn","mushroom"]],
+  ["매콤 삼총사","veg","#fff0e6","#8a2a10",["chili","onion","radish","eggplant"]]
+].forEach(([name,fam,bg,text,list])=>{
+  const all = [...FRUITS,...VEGGIES];
+  FRAMES.push({ name, fam, bg, text, pattern:"dots", c:text+"18", cast:list.map(k=>({cute:k, c:all.find(a=>a[0]===k)[2], face:1})) });
+});
+
+const ELEMS = [ ["heart","하트"],["star","별"],["sparkle","반짝이"],["flower","꽃"],["clover","클로버"],["leaf","나뭇잎"],
+  ["ribbon","리본"],["crown","왕관"],["balloon","풍선"],["cloud","구름"],["moon","달"],["bolt","번개"],
+  ["note","음표"],["bulb","전구"],["book","책"],["paw","발자국"],["dot","동그라미"] ];
+// 계절 소품: [이름표(버튼), 분류, 그림이름 목록]
+const THINGS = [
+  ["봄",   [["branch","벚꽃 가지"],["tulip","튤립"],["sprout","새싹"],["picnic","소풍 바구니"],["strawberry","딸기"],["rainbow","무지개"],["watering","물뿌리개"],["pinwheel","바람개비"]]],
+  ["여름", [["melon","수박"],["popsicle","아이스바"],["bingsu","빙수"],["parasol","파라솔"],["tube","튜브"],["beachball","비치볼"],["shell","조개"],["sunflower","해바라기"],["fan","부채"],["umbrella","우산"],["boots","장화"],["raincloud","비구름"],["hydrangea","수국"]]],
+  ["가을", [["maple","단풍잎"],["ginkgo","은행잎"],["acorn","도토리"],["persimmon","감"],["mushroom","버섯"],["pumpkin","호박"],["ghost","꼬마 유령"],["moon","보름달"],["songpyeon","송편"],["rice","벼 이삭"],["books","책 더미"]]],
+  ["겨울", [["snowman","눈사람"],["snowflake","눈송이"],["mitten","벙어리장갑"],["beanie","털모자"],["cocoa","코코아"],["bungeo","붕어빵"],["hotteok","호떡"],["tangerine","귤"],["tree","트리"],["ornament","오너먼트"],["gift","선물"],["stocking","양말"],["bell","종"],["candy","지팡이 사탕"]]],
+  ["기념일", [["cake","케이크"],["balloons","풍선"],["carnation","카네이션"],["letter","편지"],["bouquet","꽃다발"],["gradcap","학사모"],["diploma","졸업장"],["medal","메달"],["backpack","책가방"],["pencil","연필"],["brush","붓"],["hangul","한글"],["ricecake","찹쌀떡"],["sunrise","해돋이"],["pouch","복주머니"],["kite","연"],["soup","떡국"]]]
+];
+/* ---------- 성격유형 스티커: 16유형 배지 + 한 글자 8개 ---------- */
+FRAMES.filter(f=>f.group==="mbti").forEach(f=>
+  STICKERS.push({ cat:"성격유형", type:"mbti", c:f.bg, ink:f.text, line:f.accent, text:f.name, nick:f.nick, name:f.name+" "+f.nick }));
+[["E","#c0664a","EXTRAVERT"],["I","#3f4a73","INTROVERT"],["S","#5f7a5a","SENSING"],["N","#76649a","INTUITION"],
+ ["T","#35606f","THINKING"],["F","#b0647a","FEELING"],["J","#24463f","JUDGING"],["P","#b9893a","PERCEIVING"]]
+  .forEach(([text,c,word])=>STICKERS.push({ cat:"성격유형", type:"letter", c, text, word, name:text }));
+// 배지 글꼴을 미리 불러 둡니다
+document.fonts.load('600 40px "Cormorant Garamond"');
+document.fonts.load('700 20px "Gowun Batang"', FRAMES.filter(f=>f.group==="mbti").map(f=>f.nick).join(""));
+THINGS.forEach(([group,list])=>list.forEach(([id,name])=>STICKERS.push({ cat:group, type:"obj", obj:id, name })));
+const PATTERNS = [ ["none","없음"],["check","체크"],["dots","물방울"],["stripe","줄무늬"],["grid","모눈"],["hearts","하트"],["stars","별"],["confetti","색종이"] ];
+// 색 조합: [이름, 바탕, 글자, 장식]
+const PALETTES = [ ["먹과 금","#1a1a1d","#fff4d6","#e9b44c"], ["딸기우유","#ffe3ea","#7a2740","#ff6f91"], ["민트초코","#d9f5ea","#3b2a22","#4fbf9a"],
+  ["라벤더","#eee8ff","#3d2f73","#9b7bf0"], ["레몬","#fff3a8","#3f3200","#ff8a3d"], ["밤바다","#10264a","#eaf4ff","#5cc8ff"] ];
+const custom = {};   // 사용자가 바꾼 값 (프레임 번호별)
+const curFrame = ()=> ({ elems:[], count:8, esize:100, seed:3, ...FRAMES[state.frame], ...custom[state.frame] });
+
+// 글씨·그림에 쓰는 색
+const COLORS = ["#ffffff","#141414","#ff5c7a","#ff9f43","#ffd23f","#4fbf73","#3b82f6","#9b6cf0"];
+const PENS = [ {name:"펜", v:"pen"}, {name:"형광펜", v:"marker"}, {name:"지우개", v:"eraser"} ];
+
+// 필터: 픽셀 색(r,g,b)을 바꾸는 함수
+// 필터: fn=색 바꾸기, glow=뽀얀 빛, vig=가장자리 어둡게, grain=필름 입자
+const duo = (v,d,l)=>d.map((c,i)=>c+(l[i]-c)*v/255);
+const FILTERS = [
+  { name:"원본" },
+  { cat:"뽀얀", name:"화사", fn:(r,g,b)=>[r*1.08+10, g*1.08+10, b*1.08+12] },
+  { cat:"뽀얀", name:"뽀샤시", fn:(r,g,b)=>[r*1.04+16, g*1.03+13, b*1.04+14], glow:.5 },
+  { cat:"뽀얀", name:"맑은 피부", fn:(r,g,b)=>[r*1.07+12, g*1.04+9, b*1.04+10], glow:.22 },
+  { cat:"뽀얀", name:"복숭아", fn:(r,g,b)=>[r*1.08+16, g*.99+9, b*.95+8] },
+  { cat:"뽀얀", name:"벚꽃", fn:(r,g,b)=>[r*1.04+18, g*.95+8, b*1.02+16], glow:.2 },
+  { cat:"뽀얀", name:"크림", fn:(r,g,b)=>[r*.92+30, g*.91+27, b*.84+24] },
+  { cat:"뽀얀", name:"파스텔", fn:(r,g,b)=>[r*.74+66, g*.74+64, b*.76+66] },
+  { cat:"색감", name:"라벤더", fn:(r,g,b)=>[r*.98+10, g*.94+6, b*1.08+16] },
+  { cat:"색감", name:"민트", fn:(r,g,b)=>[r*.91+4, g*1.05+10, b*1.02+10] },
+  { cat:"색감", name:"시원", fn:(r,g,b)=>[r*.93, g, b*1.12] },
+  { cat:"색감", name:"새벽", fn:(r,g,b)=>[r*.82+8, g*.9+14, b*1.06+34] },
+  { cat:"분위기", name:"노을", fn:(r,g,b)=>[r*1.16+10, g*.95+4, b*.8], vig:.25 },
+  { cat:"분위기", name:"햇살", fn:(r,g,b)=>[r*1.1+14, g*1.05+9, b*.9], glow:.3 },
+  { cat:"색감", name:"숲", fn:(r,g,b)=>[r*.9, g*1.04+4, b*.9+6] },
+  { cat:"색감", name:"선명", fn:(r,g,b)=>[(r-128)*1.25+128, (g-128)*1.25+128, (b-128)*1.25+128] },
+  { cat:"색감", name:"팝", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return [v+(r-v)*1.6+6, v+(g-v)*1.6+6, v+(b-v)*1.6+6];} },
+  { cat:"분위기", name:"차분", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return [v+(r-v)*.6, v+(g-v)*.6, v+(b-v)*.6];} },
+  { cat:"분위기", name:"필름", fn:(r,g,b)=>[r*.93+22, g*.93+17, b*.86+22], grain:22, vig:.3 },
+  { cat:"분위기", name:"레트로", fn:(r,g,b)=>[r*1.05+14, g*.92+16, b*.72+30], grain:16 },
+  { cat:"분위기", name:"시네마", fn:(r,g,b)=>[(r-128)*1.12+132, (g-128)*1.08+128, b*.86+24], vig:.45 },
+  { cat:"분위기", name:"추억", fn:(r,g,b)=>[r*.39+g*.77+b*.19, r*.35+g*.69+b*.17, r*.27+g*.53+b*.13] },
+  { cat:"흑백", mono:true, name:"흑백", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return [v,v,v];} },
+  { cat:"흑백", mono:true, name:"누아르", fn:(r,g,b)=>{const w=(r*.3+g*.59+b*.11-128)*1.4+122; return [w,w,w];}, vig:.55, grain:14 },
+  { cat:"색감", name:"청사진", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return [v*.72+18, v*.86+30, v*1.02+52];} },
+  { cat:"흑백", mono:true, name:"진한 흑백", fn:(r,g,b)=>{const v=(r*.5+g*.4+b*.1-128)*1.7+134; return [v,v,v];} },
+  { cat:"흑백", mono:true, name:"빛바랜 흑백", fn:(r,g,b)=>{const v=(r*.3+g*.59+b*.11)*.62+78; return [v+4,v,v-6];} },
+  { cat:"흑백", mono:true, name:"빨강만 남김", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return r>g*1.45 && r>b*1.35 ? [r*1.1,g*.8,b*.8] : [v,v,v];} },
+  { cat:"특수", mono:true, name:"핑크 두 톤", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return duo(v,[92,20,86],[255,214,220]);} },
+  { cat:"특수", mono:true, name:"파랑 두 톤", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return duo(v,[16,32,92],[206,240,255]);} },
+  { cat:"특수", mono:true, name:"초록 두 톤", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return duo(v,[14,56,44],[244,248,190]);} },
+  { cat:"특수", mono:true, name:"네온", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; return duo(v,[36,8,110],[60,255,220]);} },
+  { cat:"특수", mono:true, name:"만화", fn:(r,g,b)=>{const v=r*.3+g*.59+b*.11; const q=c=>Math.round((v+(c-v)*1.5)/72)*72+8; return [q(r),q(g),q(b)];} },
+  { cat:"특수", mono:true, name:"색연필 스케치", sketch:true, fn:(r,g,b)=>[r,g,b] },
+  { cat:"특수", mono:true, name:"모자이크", mosaic:true, fn:(r,g,b)=>[r,g,b] },
+  { cat:"특수", name:"빛 번짐", leak:true, fn:(r,g,b)=>[r*1.02+8,g+4,b] },
+];
+
+// 모양: 캔버스 크기와 사진 칸 배치 (단위: 픽셀)
+const LAYOUTS = [
+  { name:"세로 한 줄 (1×4)", w:600,  h:1800, pw:540, ph:380, pad:30, gap:18, cols:1, strip:true },
+  { name:"네모 배열 (2×2)",  w:1200, h:1800, pw:546, ph:760, pad:40, gap:28, cols:2, strip:false }
+];
+const SHOTS  = [ {name:"4장 찍기", v:4}, {name:"6장 찍고 4장 고르기", v:6} ];
+const SPEEDS = [ {name:"2배속", v:2}, {name:"4배속", v:4}, {name:"8배속", v:8}, {name:"안 남기기", v:0} ];
+const TIMERS = [ {name:"3초", v:3}, {name:"5초", v:5}, {name:"10초", v:10} ];
+
+/* =========================================================
+   여기부터는 동작 코드
+   ========================================================= */
+// 사진에 쓰는 글꼴: [버튼 이름, 글꼴, 크기 보정]  (줄을 더하면 글꼴이 늘어납니다. 위의 link 에도 추가하세요)
+const FONTS = [
+  ["펜글씨","Nanum Pen Script",1], ["붓글씨","Nanum Brush Script",1], ["개구쟁이","Gaegu",.9], ["감자꽃","Gamja Flower",.9], ["멜로디","Hi Melody",.95],
+  ["동글","Jua",.78], ["도톰","Do Hyeon",.8], ["굵은 제목","Black Han Sans",.74], ["고운돋움","Gowun Dodum",.74], ["명조","Nanum Myeongjo",.74], ["송명","Song Myung",.76]
+];
+let fontNo = 0;
+const family = i=> `"${FONTS[i][1]}","Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+const fnt = (size,i=fontNo)=> `400 ${Math.round(size*FONTS[i][2])}px ${family(i)}`;
+const $ = id => document.getElementById(id);
+const state = { layout:0, shots:6, timer:5, frame:0, filter:0, photos:[], picked:[], stream:null, run:0,
+                mode:0, mission:true, stickers:[], sticker:STICKERS[0], active:null, strokes:[], textColor:COLORS[0], pen:"pen", penColor:COLORS[2],
+                speed:4, video:null, frameImg:null, amount:.7 };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id===id));
+  // 시작 화면에서는 위쪽 제목 숨기기
+  $("appTitle").hidden = id==="s0";
+  document.querySelector(".sub").hidden = id==="s0";
+  window.scrollTo(0,0);
+}
+
+// 꾸미기 단계 이동 (0 사진, 1 프레임, 2 필터, 3 스티커, 4 문구, 5 완성)
+let estep = 0;
+const DECO_STEP = 3;                 // 꾸미기 단계
+const TOOLS = [ {name:"스티커", v:"sticker"}, {name:"글자", v:"text"}, {name:"손글씨", v:"draw"} ];
+let tool = "sticker";
+const drawing = ()=> estep===DECO_STEP && tool==="draw";
+const canMove = ()=> estep===DECO_STEP && tool!=="draw";
+
+// 꾸미기 도구 바꾸기 (붙인 것은 그대로 남습니다)
+function setTool(v){
+  tool = v; state.active = null; drag = null; stroke = null;
+  document.querySelectorAll(".tool").forEach((el,i)=>el.classList.toggle("on",TOOLS[i].v===v));
+  [...$("tabs").children].forEach((b,i)=>b.classList.toggle("sel",TOOLS[i].v===v));
+  $("adjust").hidden = !canMove();
+  // 꾸미는 동안에만 끌기 동작을 허용 (다른 단계에서는 화면 스크롤 가능)
+  const deco = estep===DECO_STEP;
+  $("result").style.touchAction = deco ? "none" : "auto";
+  $("result").style.cursor = drawing() ? "crosshair" : deco ? "pointer" : "default";
+  paint();
+}
+function goEdit(n){
+  estep = n;
+  const list = document.querySelectorAll(".estep");
+  list.forEach((el,i)=>el.classList.toggle("on",i===n));
+  $("edots").innerHTML = [...list].map((_,i)=>`<span class="${i===n?"on":""}"></span>`).join("");
+  $("btnEPrev").hidden = n===0;
+  $("btnENext").hidden = n===list.length-1;
+  $("btnRetry").hidden = !(n===0 || n===list.length-1);
+  $("btnRetry").textContent = n===0 ? "다시 찍기" : "처음으로 · 다음 팀";
+  const big = n===DECO_STEP;
+  $("result").classList.toggle("big",big);
+  document.querySelector(".edit").classList.toggle("big",big);
+  setTool("sticker");
+  if(n===2) filterPreviews();
+  document.body.classList.toggle("filtering", n===2);
+  window.scrollTo(0,0);
+}
+
+// 설정 단계 이동
+let step = 0;
+const steps = document.querySelectorAll(".step");
+function goStep(n){
+  step = n;
+  steps.forEach((el,i)=>el.classList.toggle("on",i===n));
+  $("dots").innerHTML = [...steps].map((_,i)=>`<span class="${i===n?"on":""}"></span>`).join("");
+  const last = n===steps.length-1;
+  $("btnNext").hidden = last;
+  $("btnStart").hidden = $("fileLabel").hidden = !last;
+  window.scrollTo(0,0);
+}
+$("btnHome").onclick = ()=>{ show("s1"); goStep(0); };
+$("btnPrev").onclick = ()=> step ? goStep(step-1) : show("s0");
+$("btnNext").onclick = ()=> goStep(step+1);
+show("s0");
+
+// 선택 버튼 묶음 만들기
+function options(box, list, current, onPick){
+  $(box).innerHTML = "";
+  list.forEach((item,i)=>{
+    const b = document.createElement("button");
+    b.textContent = item.name;
+    if(i===current) b.className="sel";
+    b.onclick = ()=>{ onPick(i); [...$(box).children].forEach((c,j)=>c.classList.toggle("sel",i===j)); };
+    $(box).appendChild(b);
+  });
+}
+function setMode(i){ state.mode=i; $("baseCaption").value = MODES[i].caption; }
+options("optMode", MODES, 0, setMode);
+setMode(0);
+options("optMission", [{name:"켜기"},{name:"끄기"}], 0, i=>state.mission=(i===0));
+options("optVideo", SPEEDS, 1, i=>state.speed=SPEEDS[i].v);
+const CATS = [...new Set(STICKERS.map(k=>k.cat))].map(name=>({name}));
+function stickerList(i){
+  const box = $("optSticker"); box.innerHTML = "";
+  STICKERS.filter(k=>k.cat===CATS[i].name).forEach(k=>{
+    const b = document.createElement("button"), c = document.createElement("canvas");
+    c.width = 240; c.height = 180;
+    drawSticker(c.getContext("2d"), {s:k, x:120, y:90, size: ["label","stamp","word","tag","memo","washi","talk"].includes(k.type) ? .85 : k.type==="mbti" ? 1.05 : 1.15, angle:0});
+    if(["#ffffff","#ffd23f"].includes(k.c)) b.classList.add("dark");
+    b.appendChild(c); b.setAttribute("aria-label", k.name || k.text || k.type); b.title = k.name || "";
+    b.classList.toggle("sel", k===state.sticker);
+    b.onclick = ()=>{ state.sticker=k; [...box.children].forEach(o=>o.classList.toggle("sel",o===b)); };
+    box.appendChild(b);
+  });
+  state.sticker = STICKERS.find(k=>k.cat===CATS[i].name);
+  box.firstChild.classList.add("sel");
+}
+
+// 누른 위치를 캔버스 좌표로 변환
+function point(e){
+  const c = $("result"), r = c.getBoundingClientRect();
+  return { x:(e.clientX-r.left)*c.width/r.width, y:(e.clientY-r.top)*c.height/r.height };
+}
+let drag = null;
+function select(k){
+  state.active = k;
+  if(k){ $("size").value = Math.round(k.size/baseSize()*100); $("angle").value = k.angle; }
+}
+const baseSize = ()=> LAYOUTS[state.layout].strip ? 1 : 1.6;
+$("btnEPrev").onclick = ()=> goEdit(estep-1);
+$("btnENext").onclick = ()=> goEdit(estep+1);
+let stroke = null;
+// 누른 곳에 있는 스티커·글 찾기 (기울어진 각도까지 계산)
+function hit(k,p){
+  const a = -k.angle*Math.PI/180, dx = p.x-k.x, dy = p.y-k.y;
+  const x = (dx*Math.cos(a)-dy*Math.sin(a))/k.size, y = (dx*Math.sin(a)+dy*Math.cos(a))/k.size;
+  return Math.abs(x) < (k.hw||60) && Math.abs(y) < (k.hh||60);
+}
+$("result").onpointerdown = e=>{
+  if(drag || stroke) return;          // 한 번에 한 손가락만
+  const p = point(e);
+  if(drawing()){
+    stroke = { id:e.pointerId, mode:state.pen, c:state.penColor,
+               w:$("penSize").value*(LAYOUTS[state.layout].strip?1:1.6), pts:[p] };
+    state.strokes.push(stroke);
+  } else if(canMove()){
+    let k = [...state.stickers].reverse().find(k=>hit(k,p));
+    if(!k){
+      let item = state.sticker;
+      if(tool==="text"){
+        const text = $("photoText").value.trim();
+        if(!text){ $("photoText").focus(); return; }
+        item = { type:"text", c:state.textColor, text, font:fontNo };
+      }
+      if(tool==="sticker" && stickerColor && TINTABLE.includes(item.type)) item = {...item, c:stickerColor, orig:item.c};
+      k = { s:item, x:p.x, y:p.y, size:baseSize(), angle:0 };
+      state.stickers.push(k);
+    }
+    select(k); drag = { id:e.pointerId, k, dx:k.x-p.x, dy:k.y-p.y };
+  } else return;
+  e.preventDefault();
+  $("result").setPointerCapture(e.pointerId); paint();
+};
+$("result").onpointermove = e=>{
+  const p = point(e);
+  if(stroke && stroke.id===e.pointerId) stroke.pts.push(p);
+  else if(drag && drag.id===e.pointerId){ drag.k.x = p.x+drag.dx; drag.k.y = p.y+drag.dy; }
+  else return;
+  paint();
+};
+$("result").onpointerup = $("result").onpointercancel = e=>{
+  if(stroke && stroke.id===e.pointerId) stroke = null;
+  if(drag && drag.id===e.pointerId) drag = null;
+};
+
+// 색 고르기 버튼
+function colors(box, current, onPick){
+  COLORS.forEach(c=>{
+    const b = document.createElement("button");
+    b.className = "color"+(c===current?" sel":""); b.style.background = c; b.setAttribute("aria-label","색 "+c);
+    b.onclick = ()=>{ onPick(c); [...$(box).children].forEach(o=>o.classList.toggle("sel",o===b)); };
+    $(box).appendChild(b);
+  });
+}
+colors("optTextColor", state.textColor, c=>{
+  state.textColor = c;
+  const k = state.active;      // 선택한 글이 있으면 그 글의 색도 바꾸기
+  if(k && k.s.type==="text"){ k.s = {...k.s, c}; paint(); }
+});
+colors("optPenColor", state.penColor, c=>state.penColor=c);
+
+// 스티커 색 바꾸기 ('원래 색'을 누르면 처음 색)
+const TINTABLE = ["doodle","word","washi","memo","seal","tag","date","post","sprig","cute","talk","mbti","letter"];
+let stickerColor = null;
+function tint(c){
+  stickerColor = c;
+  [...$("optStickerColor").children].forEach(b=>b.classList.toggle("sel", b.dataset.c===(c||"")));
+  const k = state.active;
+  if(k && TINTABLE.includes(k.s.type)){ k.s = {...k.s, c: c || (k.s.orig ?? k.s.c), orig: k.s.orig ?? k.s.c}; paint(); }
+}
+["", ...COLORS].forEach(c=>{
+  const b = document.createElement("button"); b.dataset.c = c;
+  if(c){ b.className = "color"; b.style.background = c; b.setAttribute("aria-label","색 "+c); }
+  else { b.textContent = "원래 색"; b.className = "sel"; b.style.cssText = "padding:6px 12px;font-size:14px"; }
+  b.onclick = ()=>tint(c||null); $("optStickerColor").appendChild(b);
+});
+options("optPen", PENS, 0, i=>state.pen=PENS[i].v);
+$("btnStrokeUndo").onclick = ()=>{ state.strokes.pop(); paint(); };
+$("btnStrokeClear").onclick = ()=>{ state.strokes=[]; paint(); };
+
+// 템플릿 버튼 (글자 카드 모양)
+FRAMES.forEach((f,i)=>{
+  if(!f.group) return;
+  const b = document.createElement("button");
+  b.className = "swatch"; b.style.background = f.bg; b.style.color = f.text; b.style.borderColor = f.accent;
+  b.innerHTML = f.group==="mbti" ? `<b class="mb">${f.name}</b><small>${f.nick}</small>` : f.name;
+  if(f.group==="mbti") b.style.borderColor = "transparent";
+  b.onclick = ()=>pickFrame(i,b);
+  $(f.group==="mbti" ? "optMbti" : "optTheme").appendChild(b);
+});
+const FTABS = ["기본","계절","캐릭터","과일","채소","색다른","성격유형"];
+options("ftabs", FTABS.map(name=>({name})), 0, showGroup);
+function showGroup(n){ document.querySelectorAll(".fgroup").forEach((g,i)=>g.classList.toggle("on",i===n)); }
+showGroup(0);
+
+function pickFrame(i,b){
+  state.frame = i;
+  document.querySelectorAll(".swatch").forEach(c=>c.classList.toggle("sel",c===b));
+  syncCustom(); draw();
+}
+// 고른 프레임의 값을 꾸미기 칸에 보여 주기
+const hex = c=> (Array.isArray(c) ? c[0] : c || "#888888").slice(0,7);
+function syncCustom(){
+  const F = curFrame();
+  $("titleBox").hidden = F.title===undefined;
+  $("tplTitle").value = F.title || ""; $("tplDesc").value = F.desc || "";
+  $("cBg").value = hex(F.bg); $("cText").value = hex(F.text); $("cAccent").value = hex(F.accent || F.c || F.text);
+  $("elemCount").value = F.count; $("elemSize").value = F.esize;
+  [...$("optPattern").children].forEach((b,i)=>b.classList.toggle("sel",PATTERNS[i][0]===(F.pattern||"none")));
+  [...$("optElem").children].forEach((b,i)=>b.classList.toggle("sel",F.elems.includes(ELEMS[i][0])));
+}
+function change(values){ custom[state.frame] = {...custom[state.frame], ...values}; syncCustom(); draw(); }
+const setAccent = a=>({ accent:a, c:a+"66" });
+$("tplTitle").oninput = e=>{ custom[state.frame] = {...custom[state.frame], title:e.target.value}; draw(); };
+$("tplDesc").oninput = e=>{ custom[state.frame] = {...custom[state.frame], desc:e.target.value}; draw(); };
+$("cBg").oninput = e=>change({bg:e.target.value});
+$("cText").oninput = e=>change({text:e.target.value});
+$("cAccent").oninput = e=>change(setAccent(e.target.value));
+$("elemCount").oninput = e=>change({count:+e.target.value});
+$("elemSize").oninput = e=>change({esize:+e.target.value});
+$("btnShuffle").onclick = ()=>change({seed:Math.floor(Math.random()*100000)});
+$("btnReset").onclick = ()=>{ delete custom[state.frame]; syncCustom(); draw(); };
+function chip(box,label,onclick){
+  const b = document.createElement("button"); b.textContent = label; b.onclick = onclick; $(box).appendChild(b); return b;
+}
+PALETTES.forEach(([name,bg,text,a])=>{
+  const b = chip("optPalette",name,()=>change({bg,text,...setAccent(a)}));
+  b.style.background = bg; b.style.color = text; b.style.borderColor = a; b.style.fontSize = "14px";
+});
+PATTERNS.forEach(([v,name])=>chip("optPattern",name,()=>change({pattern:v, ...setAccent($("cAccent").value)})));
+THINGS.forEach(([group,list])=>list.forEach(([id,name])=>ELEMS.push(["s:"+id,name,group])));
+[["과일",FRUITS],["채소",VEGGIES]].forEach(([group,list])=>list.forEach(([k,name])=>ELEMS.push(["c:"+k,name,group])));
+ELEMS.forEach(([v,name,group])=>chip("optElem",name,()=>{
+  const F = curFrame(), on = F.elems.includes(v);
+  change({ elems: on ? F.elems.filter(e=>e!==v) : [...F.elems,v], count: F.count || 8 });
+}).dataset.g = group || "모양");
+const EGROUPS = ["모양", ...THINGS.map(t=>t[0]), "과일", "채소"].map(name=>({name}));
+function elemGroup(n){ [...$("optElem").children].forEach(b=>b.hidden = b.dataset.g!==EGROUPS[n].name); }
+options("optElemGroup", EGROUPS, 0, elemGroup);
+elemGroup(0);
+syncCustom();
+
+$("size").oninput = e=>{ if(state.active){ state.active.size = baseSize()*e.target.value/100; paint(); } };
+$("angle").oninput = e=>{ if(state.active){ state.active.angle = +e.target.value; paint(); } };
+$("btnUndo").onclick = ()=>{
+  const i = state.stickers.indexOf(state.active);
+  if(i>=0) state.stickers.splice(i,1); else state.stickers.pop();
+  state.active = null; paint();
+};
+$("btnClear").onclick = ()=>{
+  // 스티커 탭에서는 스티커만, 글자 탭에서는 글만 지우기
+  state.stickers = state.stickers.filter(k=>(k.s.type==="text") !== (tool==="text"));
+  state.active=null; paint();
+};
+options("optLayout", LAYOUTS, state.layout, i=>state.layout=i);
+options("optShots", SHOTS, 1, i=>state.shots=SHOTS[i].v);
+options("optTimer", TIMERS, 1, i=>state.timer=TIMERS[i].v);
+FILTERS.forEach((f,i)=>{
+  const b = document.createElement("button"), c = document.createElement("canvas");
+  c.width = 120; c.height = 90; b.append(c, f.name); b.classList.toggle("sel",i===0);
+  b.onclick = ()=>{ state.filter=i; [...$("optFilter").children].forEach(o=>o.classList.toggle("sel",o===b)); draw(); };
+  $("optFilter").appendChild(b);
+});
+// 내 사진으로 필터 미리보기 만들기
+function filterPreviews(){
+  const p = state.photos[state.picked[0]]; if(!p) return;
+  [...$("optFilter").children].forEach((b,i)=>{
+    const x = b.querySelector("canvas").getContext("2d",{willReadFrequently:true});
+    cover(x,p,0,0,120,90); applyFilter(x,0,0,120,90,FILTERS[i],.7);
+  });
+}
+let waiting = 0;
+function setAmount(v){
+  state.amount = v/100; $("amount").value = v; $("amountText").textContent = v+"%";
+  // '원본'은 바꿀 것이 없으므로 강도를 만지면 '화사'를 골라 줍니다
+  if(!state.filter) $("optFilter").children[1].click();
+  else { cancelAnimationFrame(waiting); waiting = requestAnimationFrame(draw); }
+}
+$("amount").oninput = e=>setAmount(+e.target.value);
+[["약하게",30],["보통",70],["진하게",100]].forEach(([n,v])=>{
+  const b = document.createElement("button"); b.textContent = n; b.onclick = ()=>setAmount(v); $("optAmount").appendChild(b);
+});
+// 분류 버튼
+["전체","뽀얀","색감","분위기","모노","특수"].forEach((cat,i)=>{
+  const b = document.createElement("button"); b.textContent = cat; if(!i) b.className="sel";
+  b.onclick = ()=>{
+    [...$("filterCats").children].forEach(o=>o.classList.toggle("sel",o===b));
+    [...$("optFilter").children].forEach((o,j)=>o.hidden = cat!=="전체" && j>0 && FILTERS[j].cat!==(cat==="모노"?"흑백":cat));
+    $("optFilter").scrollLeft = 0;
+  };
+  $("filterCats").appendChild(b);
+});
+
+FRAMES.forEach((f,i)=>{
+  if(f.group) return;
+  const b = document.createElement("button");
+  b.className = "swatch" + (i===0?" sel":"");
+  b.style.background = f.friend||f.cast ? friendSwatch(f) : swatch(f); b.title = f.name; b.setAttribute("aria-label", f.name);
+  b.onclick = ()=>{ state.frame=i; document.querySelectorAll(".swatch").forEach(c=>c.classList.toggle("sel",c===b)); draw(); };
+  // 계절·캐릭터 버튼은 그림 아래에 이름 표시
+  if(f.cast||f.friend){
+    const face = document.createElement("i"); face.style.background = b.style.background;
+    b.style.background = ""; b.classList.add("face"); b.append(face, f.name);
+  }
+  $(f.fam==="fruit" ? "optFruit" : f.fam==="veg" ? "optVeg" : f.buddy||f.friend ? "optFriend" : f.cast ? "optSeason" : "optFrame").appendChild(b);
+});
+// 글꼴 고르기 (프레임 단계와 글자 탭 두 곳에서 같이 바뀝니다)
+function setFont(i){
+  fontNo = i;
+  document.querySelectorAll(".fontList").forEach(l=>[...l.children].forEach((b,j)=>b.classList.toggle("sel",i===j)));
+  const k = state.active;
+  if(k && k.s.type==="text") k.s = {...k.s, font:i};
+  const all = $("caption").value + $("photoText").value + FRAMES.map(f=>(f.title||"")+(f.desc||"")).join("") + "0123456789. · ";
+  draw(); loadFont(all).then(redraw);
+}
+["optFont","optFont2"].forEach(id=>FONTS.forEach(([name,fam],i)=>{
+  const b = document.createElement("button"); b.textContent = name; b.style.fontFamily = `"${fam}"`;
+  if(!i) b.className = "sel";
+  b.onclick = ()=>setFont(i); $(id).appendChild(b);
+}));
+$("photoText").oninput = ()=> loadFont($("photoText").value);
+$("caption").oninput = ()=>{ draw(); loadFont($("caption").value).then(redraw); };
+
+/* ---------- 카메라 ---------- */
+// 카메라가 안 켜지는 원인별 안내
+function cameraHelp(e){
+  const ua = navigator.userAgent;
+  let why;
+  if(/KAKAOTALK|NAVER|Instagram|FBAN|Line\//i.test(ua))
+    why = "앱 안의 브라우저에서는 카메라가 안 켜질 수 있어요.\n주소를 복사해 Chrome이나 삼성 인터넷에서 열어 주세요.";
+  else if(location.protocol!=="https:" && !["localhost","127.0.0.1"].includes(location.hostname))
+    why = "지금은 파일을 직접 연 상태예요.\n태블릿에서는 https 주소로 접속해야 합니다.";
+  else if(e.name==="NotAllowedError")
+    why = "카메라 권한이 차단돼 있어요.\n주소창 왼쪽 아이콘 → 권한 → 카메라 '허용' 후 새로고침해 주세요.\n그래도 안 되면 태블릿 설정에서 브라우저 앱의 카메라 권한을 켜 주세요.";
+  else if(e.name==="NotReadableError")
+    why = "다른 앱이 카메라를 쓰고 있어요.\n카메라·화상회의 앱을 끄고 다시 시도해 주세요.";
+  else why = "카메라를 찾거나 켤 수 없어요.";
+  return why + "\n\n('사진 불러오기'로도 만들 수 있습니다.)\n오류 코드: " + e.name;
+}
+async function startCamera(){
+  const L = LAYOUTS[state.layout];
+  // 촬영 화면 비율을 사진 칸 비율과 똑같이 맞춤 (찍힌 모습 = 결과 모습)
+  const ratio = L.pw / L.ph;
+  const width = Math.min(window.innerWidth-40, 880, window.innerHeight*0.65*ratio);
+  $("stage").style.width = width+"px";
+  $("stage").style.height = width/ratio+"px";
+  try{
+    state.stream = await navigator.mediaDevices.getUserMedia({
+      video:{ facingMode:"user", width:{ideal:1280}, height:{ideal:960} }, audio:false });
+    $("video").srcObject = state.stream;
+    await $("video").play();
+    return true;
+  }catch(e){
+    alert(cameraHelp(e));
+    return false;
+  }
+}
+function stopCamera(){
+  state.run++;   // 진행 중인 카운트다운 취소
+  stopRecording();
+  if(state.stream) state.stream.getTracks().forEach(t=>t.stop());
+  state.stream = null; $("count").textContent = ""; $("mission").textContent = "";
+}
+
+$("btnStart").onclick = async ()=>{
+  show("s2");
+  $("progress").textContent = "자세를 잡고 '촬영 시작'을 누르세요";
+  $("btnShoot").disabled = true;
+  if(await startCamera()) $("btnShoot").disabled = false;
+  else show("s1");
+};
+$("btnBack").onclick = ()=>{ stopCamera(); show("s0"); };
+
+// 현재 화면을 좌우 반전(거울처럼)해서 한 장 저장
+function capture(){
+  const v = $("video"), c = document.createElement("canvas");
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  const x = c.getContext("2d");
+  x.translate(c.width,0); x.scale(-1,1); x.drawImage(v,0,0);
+  return c;
+}
+
+/* ---------- 촬영 과정 빨리감기 영상 ---------- */
+// 촬영 중에는 일정 간격으로 장면만 모아 두고, 촬영이 끝난 뒤 빠르게 이어 붙입니다.
+const FPS = 20;                 // 완성 영상의 1초당 장면 수
+let rec = null, videoJob = 0;
+
+function startRecording(){
+  if(!state.speed || !window.MediaRecorder) return;
+  const L = LAYOUTS[state.layout], v = $("video");
+  const c = document.createElement("canvas");
+  c.width = 720; c.height = Math.round(720*L.ph/L.pw/2)*2;
+  const x = c.getContext("2d");
+  const paint = ()=>{
+    // 거울처럼 좌우 반전 + 사진 칸 비율로 자르기
+    const s = Math.max(c.width/v.videoWidth, c.height/v.videoHeight);
+    const sw = c.width/s, sh = c.height/s;
+    x.save(); x.translate(c.width,0); x.scale(-1,1);
+    x.drawImage(v, (v.videoWidth-sw)/2, (v.videoHeight-sh)/2, sw, sh, 0,0,c.width,c.height);
+    x.restore();
+    // 미션과 카운트다운 글자
+    x.textAlign="center"; x.textBaseline="middle"; x.fillStyle="#fff";
+    x.strokeStyle="#000a"; x.lineWidth=8; x.lineJoin="round";
+    [[$("mission").textContent, 40, 44],[$("count").textContent, 140, c.height/2]].forEach(([t,size,y])=>{
+      x.font = fnt(Math.round(size*1.15));
+      x.strokeText(t, c.width/2, y, c.width-30); x.fillText(t, c.width/2, y, c.width-30);
+    });
+  };
+  const frames = [];
+  const grab = ()=>{ paint(); frames.push(new Promise(res=>c.toBlob(res,"image/jpeg",0.8))); };
+  grab();
+  rec = { frames, w:c.width, h:c.height, timer:setInterval(grab, state.speed*1000/FPS) };
+}
+function stopRecording(){
+  if(!rec) return null;
+  const r = rec; rec = null;
+  clearInterval(r.timer);
+  return r;
+}
+
+// 모아 둔 장면으로 영상 만들기 (사진 꾸미는 동안 뒤에서 진행)
+async function makeVideo(shot){
+  setVideo();
+  if(!shot) return;
+  const job = videoJob;
+  $("videoCard").hidden = false; $("replay").hidden = true; $("btnVideo").disabled = true;
+  try{
+    const blobs = (await Promise.all(shot.frames)).filter(Boolean);
+    const c = document.createElement("canvas"); c.width = shot.w; c.height = shot.h;
+    const x = c.getContext("2d");
+    const show1 = async b=>{ const bmp = await createImageBitmap(b); x.drawImage(bmp,0,0); bmp.close(); };
+    await show1(blobs[0]);
+    const type = ["video/mp4","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+    const media = new MediaRecorder(c.captureStream(FPS), type ? {mimeType:type} : {});
+    const chunks = [];
+    media.ondataavailable = e=>chunks.push(e.data);
+    const done = new Promise(res=> media.onstop = res);
+    media.start();
+    const start = performance.now();
+    for(let i=0;i<blobs.length;i++){
+      if(job!==videoJob){ media.stop(); return; }   // '다음 팀'을 누르면 중단
+      await show1(blobs[i]);
+      $("making").textContent = `영상 만드는 중… ${Math.round((i+1)/blobs.length*100)}%`;
+      await wait(Math.max(0, start+(i+1)*1000/FPS - performance.now()));
+    }
+    media.stop(); await done;
+    if(job!==videoJob) return;
+    const blob = new Blob(chunks,{type:media.mimeType});
+    state.video = { blob, url:URL.createObjectURL(blob), ext:blob.type.includes("mp4")?"mp4":"webm" };
+    $("replay").src = state.video.url; $("replay").hidden = false;
+    $("btnVideo").disabled = false; $("making").textContent = "";
+  }catch(e){
+    if(job===videoJob) $("making").textContent = "이 기기에서는 영상을 만들 수 없습니다. 사진은 정상적으로 저장됩니다.";
+  }
+}
+function setVideo(){
+  videoJob++;   // 만들고 있던 영상 취소
+  if(state.video) URL.revokeObjectURL(state.video.url);
+  state.video = null;
+  $("videoCard").hidden = true; $("making").textContent = "";
+  $("replay").removeAttribute("src");
+}
+$("btnVideo").onclick = ()=> save(state.video.blob, `네컷영상_${Date.now()}.${state.video.ext}`);
+// 아이패드·아이폰은 공유 창을 열어 '사진' 앱에 저장할 수 있게 하고, PC는 바로 내려받습니다.
+const isIOS = /iPad|iPhone/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1);
+async function save(blob,name){
+  const file = new File([blob], name, {type:blob.type.split(";")[0]});
+  if(isIOS && navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file]}); return; }
+    catch(e){ if(e.name==="AbortError") return; }   // 사용자가 닫은 경우
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+// 캔버스를 바로 파일 데이터로 바꾸기 (공유 창은 버튼을 누른 직후에 열어야 함)
+function canvasBlob(c){
+  const bin = atob(c.toDataURL("image/png").split(",")[1]);
+  return new Blob([Uint8Array.from(bin, ch=>ch.charCodeAt(0))], {type:"image/png"});
+}
+
+// 미션 뽑기: 모두 한 번씩 나올 때까지 겹치지 않게 (다음 팀에게도 새 미션)
+const decks = [];
+function nextMission(){
+  let d = decks[state.mode];
+  if(!d || !d.length){
+    d = decks[state.mode] = [...MODES[state.mode].missions];
+    for(let i=d.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [d[i],d[j]] = [d[j],d[i]]; }
+  }
+  return d.pop();
+}
+
+$("btnShoot").onclick = async ()=>{
+  $("btnShoot").disabled = true;
+  const run = ++state.run, photos = [];
+  startRecording();
+  for(let i=0;i<state.shots;i++){
+    $("progress").textContent = `${i+1} / ${state.shots}`;
+    $("mission").textContent = state.mission ? nextMission() : "";
+    for(let t=state.timer;t>0;t--){
+      $("count").textContent = t; await wait(1000);
+      if(run!==state.run) return;
+    }
+    $("count").textContent = "";
+    photos.push(capture());
+    $("flash").classList.remove("go"); void $("flash").offsetWidth; $("flash").classList.add("go");
+    await wait(900);
+    if(run!==state.run) return;
+  }
+  const shot = stopRecording();
+  stopCamera(); finish(photos); makeVideo(shot);
+};
+
+/* ---------- 사진 불러오기 ---------- */
+$("file").onchange = async e=>{
+  const files = [...e.target.files].slice(0,6);
+  e.target.value = "";
+  if(files.length<4){ alert("사진을 4장 이상 골라 주세요."); return; }
+  const photos = await Promise.all(files.map(file => new Promise(res=>{
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = ()=>{
+      const s = Math.min(1, 1600/Math.max(img.width,img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width*s; c.height = img.height*s;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c);
+    };
+    img.onerror = ()=>res(null);
+    img.src = url;
+  })));
+  const ok = photos.filter(Boolean);
+  if(ok.length<4){ alert("열 수 없는 사진이 있습니다. JPG나 PNG를 사용해 주세요."); return; }
+  setVideo(); finish(ok);
+};
+
+/* ---------- 꾸미기 ---------- */
+function finish(photos){
+  state.photos = photos; state.picked = [0,1,2,3];
+  state.stickers = []; state.strokes = []; state.active = null; $("photoText").value = ""; $("caption").value = $("baseCaption").value;
+  Object.keys(custom).forEach(k=>delete custom[k]); syncCustom();
+  show("s3"); drawThumbs(); draw(); frameStatus(); goEdit(0);
+  loadFont($("caption").value).then(redraw);
+}
+
+function drawThumbs(){
+  $("thumbs").innerHTML = "";
+  state.photos.forEach((p,i)=>{
+    const d = document.createElement("div"), c = document.createElement("canvas");
+    const order = state.picked.indexOf(i);
+    d.className = "thumb" + (order>=0?" sel":"");
+    c.width = 240; c.height = 180; cover(c.getContext("2d"), p, 0,0,240,180);
+    d.appendChild(c);
+    if(order>=0) d.insertAdjacentHTML("beforeend", `<b>${order+1}</b>`);
+    d.onclick = ()=>{
+      if(order>=0) state.picked.splice(order,1);
+      else if(state.picked.length<4) state.picked.push(i);
+      drawThumbs(); draw();
+    };
+    $("thumbs").appendChild(d);
+  });
+}
+
+// 비율을 유지하며 가운데를 잘라 칸에 꽉 채우기
+function cover(ctx, img, x,y,w,h){
+  const s = Math.max(w/img.width, h/img.height);
+  const sw = w/s, sh = h/s;
+  ctx.drawImage(img, (img.width-sw)/2, (img.height-sh)/2, sw, sh, x,y,w,h);
+}
+
+// 필터 적용 (아이폰·아이패드에서도 동작하도록 픽셀을 직접 계산)
+function applyFilter(ctx,x,y,w,h, F=FILTERS[state.filter], amt=state.amount){
+  if(!F.fn || !amt) return;
+  // 색 필터는 100%에서 1.6배까지 진해지고, 흑백·특수는 100%를 넘지 않습니다
+  const k = F.mono ? Math.min(1,amt*1.4) : amt*1.6;
+  const data = ctx.getImageData(x,y,w,h), d = data.data, rand = random(5);
+  const src = F.sketch ? d.slice() : null, off = Math.max(1,Math.round(w/260))*4;
+  for(let i=0,p=0;i<d.length;i+=4,p++){
+    const R=d[i], G=d[i+1], B=d[i+2];
+    let [r,g,b] = F.fn(R,G,B);
+    if(src){                                   // 옆·아래 점과 다른 곳을 선으로
+      const lum = j=> src[j]*.3+src[j+1]*.59+src[j+2]*.11, v = lum(i);
+      const edge = Math.abs(v-lum(Math.min(i+off,d.length-4))) + Math.abs(v-lum(Math.min(i+off*w,d.length-4)));
+      const line = Math.min(1,edge/45);
+      [r,g,b] = [R,G,B].map(c=>(255-(255-c)*.4)*(1-line)+60*line);
+    }
+    if(F.leak){ const u=(p%w)/w, v=Math.floor(p/w)/h, t=Math.max(0,1-Math.hypot(u,v)*1.15), q=Math.max(0,1-Math.hypot(1-u,1-v)*1.5);
+      r+=t*170+q*90; g+=t*80+q*30; b+=t*20+q*110; }
+    if(F.vig){ const u=(p%w)/w-.5, v=Math.floor(p/w)/h-.5, q=1-F.vig*Math.min(1,(u*u+v*v)*2.2); r*=q; g*=q; b*=q; }
+    if(F.grain){ const n=(rand()-.5)*F.grain*2; r+=n; g+=n; b+=n; }
+    d[i]=R+(r-R)*k; d[i+1]=G+(g-G)*k; d[i+2]=B+(b-B)*k;
+  }
+  ctx.putImageData(data,x,y);
+  if(F.mosaic){                     // 작게 줄였다가 각지게 키움 (강도 = 조각 크기)
+    const n = Math.round(90-66*amt), t = document.createElement("canvas");
+    t.width = n; t.height = Math.max(1,Math.round(n*h/w));
+    t.getContext("2d").drawImage(ctx.canvas,x,y,w,h,0,0,t.width,t.height);
+    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(t,x,y,w,h); ctx.restore();
+  }
+  if(F.glow){                       // 작게 줄였다가 다시 키워 겹치면 뽀얗게 번집니다
+    const t = document.createElement("canvas"); t.width = Math.max(1,w>>3); t.height = Math.max(1,h>>3);
+    t.getContext("2d").drawImage(ctx.canvas,x,y,w,h,0,0,t.width,t.height);
+    ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+    ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = Math.min(1,F.glow*amt*1.4); ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(t,x,y,w,h); ctx.restore();
+  }
+}
+
+// 바탕(사진·프레임)은 따로 그려 두어, 스티커를 끌 때 빠르게 움직이게 합니다.
+const base = document.createElement("canvas");
+function draw(){
+  const L = LAYOUTS[state.layout], F = curFrame();
+  const ctx = base.getContext("2d",{willReadFrequently:true});
+  base.width = L.w; base.height = L.h;
+  drawFrame(ctx,F,L.w,L.h); drawTile(ctx,F,L);
+  // 모양이 바뀌면 이전 프레임 이미지는 사용하지 않음
+  const fi = state.frameImg && state.frameImg.layout===state.layout ? state.frameImg : null;
+  if(fi && fi.back) ctx.drawImage(fi.img,0,0);
+
+  for(let i=0;i<4;i++){
+    const x = L.pad + (i%L.cols)*(L.pw+L.gap);
+    const y = L.pad + Math.floor(i/L.cols)*(L.ph+L.gap);
+    const p = state.photos[state.picked[i]];
+    if(p){ cover(ctx,p,x,y,L.pw,L.ph); applyFilter(ctx,x,y,L.pw,L.ph); }
+    else { ctx.fillStyle="#999"; ctx.fillRect(x,y,L.pw,L.ph); }
+  }
+  if(fi && !fi.back) ctx.drawImage(fi.img,0,0);
+  if(!fi) drawCharacters(ctx,F,L);
+  if(!fi) drawTheme(ctx,F,L);
+  drawElements(ctx,F,L);
+  if(F.title!==undefined){ drawTitle(ctx,F,L,fi); finishDraw(); return; }
+
+  // 아래쪽 문구와 날짜
+  const rows = 4/L.cols;
+  const top = L.pad + rows*L.ph + (rows-1)*L.gap;
+  const mid = top + (L.h-top)/2 + ((F.friend||F.cast) && !fi ? 30 : 0);   // 캐릭터와 겹치지 않게
+  ctx.fillStyle = F.text; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  // 무늬 위에서도 글자가 잘 보이도록 뒤에 판을 깔기
+  if(F.pattern && !fi){
+    ctx.fillStyle = Array.isArray(F.bg) ? F.bg[1] : F.bg;
+    ctx.font = fnt(L.strip?70:96);
+    const pw = Math.min(L.w-2*L.pad, Math.max(260, ctx.measureText($("caption").value).width+56));
+    round(ctx, (L.w-pw)/2, mid-66, pw, 132, 28); ctx.fill();
+    ctx.fillStyle = F.text;
+  }
+  ctx.font = fnt(L.strip?70:96);
+  ctx.fillText($("caption").value, L.w/2, CONFIG.showDate ? mid-28 : mid, L.w-60);
+  if(CONFIG.showDate){
+    const n = new Date();
+    ctx.font = fnt(L.strip?50:66);
+    ctx.fillText(`${n.getFullYear()}. ${n.getMonth()+1}. ${n.getDate()}.`, L.w/2, mid+38);
+  }
+  finishDraw();
+}
+function finishDraw(){
+  const full = state.picked.length===4;
+  $("btnSave").disabled = $("btnPrint").disabled = $("btnENext").disabled = !full;
+  paint();
+}
+// 바탕 + 스티커. guide=false 이면 선택 표시 없이 (저장·인쇄용)
+function paint(guide=true){
+  const c = $("result"), ctx = c.getContext("2d");
+  if(c.width!==base.width || c.height!==base.height){ c.width=base.width; c.height=base.height; }
+  ctx.drawImage(base,0,0);
+  state.stickers.forEach(k=>drawSticker(ctx,k));
+  drawStrokes(ctx);
+  const k = state.active;
+  if(guide && k && canMove()){
+    ctx.save(); ctx.translate(k.x,k.y); ctx.rotate(k.angle*Math.PI/180); ctx.scale(k.size,k.size);
+    ctx.setLineDash([8,6]); ctx.lineWidth=3/k.size; ctx.strokeStyle="#4a6bff";
+    ctx.strokeRect(-(k.hw||60),-(k.hh||60),(k.hw||60)*2,(k.hh||60)*2); ctx.restore();
+  }
+}
+// 손글씨 선은 투명한 층에 따로 그려서, 지우개가 사진은 지우지 않게 합니다.
+const layer = document.createElement("canvas");
+function drawStrokes(ctx){
+  if(!state.strokes.length) return;
+  layer.width = base.width; layer.height = base.height;
+  const x = layer.getContext("2d");
+  x.lineCap = x.lineJoin = "round";
+  state.strokes.forEach(t=>{
+    x.globalCompositeOperation = t.mode==="eraser" ? "destination-out" : "source-over";
+    x.globalAlpha = t.mode==="marker" ? .45 : 1;
+    x.strokeStyle = t.c;
+    x.lineWidth = t.mode==="pen" ? t.w : t.w*2.6;
+    const q = t.pts;
+    x.beginPath(); x.moveTo(q[0].x,q[0].y);
+    // 점 사이를 부드러운 곡선으로 연결
+    for(let i=1;i<q.length-1;i++) x.quadraticCurveTo(q[i].x,q[i].y,(q[i].x+q[i+1].x)/2,(q[i].y+q[i+1].y)/2);
+    const end = q[q.length-1];
+    x.lineTo(end.x+.1,end.y); x.stroke();
+  });
+  ctx.drawImage(layer,0,0);
+}
+// 선택 표시를 뺀 완성본
+function finalCanvas(){ paint(false); const c = canvasCopy($("result")); paint(); return c; }
+function canvasCopy(src){
+  const c = document.createElement("canvas"); c.width=src.width; c.height=src.height;
+  c.getContext("2d").drawImage(src,0,0); return c;
+}
+
+/* ---------- 프레임 무늬 ---------- */
+function swatch(f){
+  if(Array.isArray(f.bg)) return `linear-gradient(160deg,${f.bg[0]},${f.bg[1]})`;
+  const c = document.createElement("canvas"); c.width=c.height=84;
+  const x = c.getContext("2d"); x.scale(.5,.5); drawFrame(x,f,168,168);
+  return `url(${c.toDataURL()}) center/cover`;
+}
+// 무늬가 매번 같은 자리에 나오도록 하는 난수
+function random(seed){ return ()=> (seed = (seed*9301+49297)%233280)/233280; }
+function drawFrame(x,F,w,h){
+  if(Array.isArray(F.bg)){
+    const g = x.createLinearGradient(0,0,w*.6,h);
+    g.addColorStop(0,F.bg[0]); g.addColorStop(1,F.bg[1]); x.fillStyle=g;
+  } else x.fillStyle = F.bg;
+  x.fillRect(0,0,w,h);
+  const r = random(7);
+  x.save(); x.fillStyle = F.c; x.strokeStyle = F.c;
+  const tile = (step,fn)=>{ for(let j=0,y=step/2;y<h+step;y+=step,j++) for(let X=(j%2)*step/2;X<w+step;X+=step) fn(X,y); };
+  const each = (n,fn)=>{ for(let i=0;i<n*w*h/1e6;i++) fn(r()*w, r()*h, i); };
+  switch(F.pattern){
+    case "check":
+      for(let X=0;X<w;X+=60) x.fillRect(X,0,30,h);
+      for(let y=0;y<h;y+=60) x.fillRect(0,y,w,30); break;
+    case "dots": tile(56,(X,y)=>{ x.beginPath(); x.arc(X,y,9,0,7); x.fill(); }); break;
+    case "stripe": x.lineWidth=18; for(let X=-h;X<w;X+=44){ x.beginPath(); x.moveTo(X,0); x.lineTo(X+h,h); x.stroke(); } break;
+    case "grid": case "manuscript":
+      x.lineWidth=2;
+      for(let X=15;X<w;X+=F.pattern==="grid"?30:48){ x.beginPath(); x.moveTo(X,0); x.lineTo(X,h); x.stroke(); }
+      for(let y=15;y<h;y+=F.pattern==="grid"?30:48){ x.beginPath(); x.moveTo(0,y); x.lineTo(w,y); x.stroke(); }
+      break;
+    case "film": for(let y=12;y<h;y+=44){ round(x,7,y,16,24,4); x.fill(); round(x,w-23,y,16,24,4); x.fill(); } break;
+    case "stars": each(220,(X,y,i)=>shape(x,i%6?"dot":"sparkle",X,y,i%6?2+r()*3:10+r()*10,F.c)); break;
+    case "hearts": tile(90,(X,y)=>shape(x,"heart",X,y,17,F.c)); break;
+    case "flowers": each(70,(X,y)=>shape(x,"flower",X,y,14+r()*14,F.c)); break;
+    case "confetti": each(260,(X,y,i)=>{
+      x.save(); x.translate(X,y); x.rotate(r()*6);
+      x.fillStyle=["#ff5c7a","#ffd23f","#4fd1c5","#8fa8ff","#b9f27c"][i%5];
+      x.fillRect(-10,-4,20,8); x.restore(); }); break;
+  }
+  x.restore();
+}
+
+/* ---------- 템플릿 그리기 ---------- */
+// 아래쪽: 제목 · 한 줄 소개 · 문구와 날짜
+// 성격유형: 잡지 표지처럼 — 큰 영문, 가는 선, 작은 별명
+function drawMbti(x,F,L,fi){
+  const top = slots(L)[3].y + L.ph, H = L.h-top, k = L.strip?1:1.3, cx = L.w/2;
+  const [head,...rest] = F.title.split("·").map(t=>t.trim()), sub = rest.join(" · ");
+  const n = new Date();
+  const date = CONFIG.showDate ? `${n.getFullYear()}. ${n.getMonth()+1}. ${n.getDate()}.` : "";
+  x.save(); x.textAlign="center"; x.textBaseline="middle"; x.fillStyle=F.text; x.strokeStyle=F.accent; x.lineWidth=1.5;
+  const latin = /^[A-Za-z ]+$/.test(head);
+  x.font = latin ? `600 ${Math.round(78*k)}px "Cormorant Garamond","Nanum Myeongjo",serif` : fnt(54*k);
+  const gap = latin ? 14*k : 0, chars = [...head];
+  const total = chars.reduce((w,c)=>w+x.measureText(c).width,0) + gap*(chars.length-1);
+  const y = top+H*.3;
+  if(latin){ let px = cx-total/2; chars.forEach(c=>{ const w=x.measureText(c).width; x.fillText(c,px+w/2,y); px+=w+gap; }); }
+  else x.fillText(head,cx,y,L.w-160);
+  const half = Math.min(total,L.w-200)/2 + 24;
+  [-1,1].forEach(d=>{ x.beginPath(); x.moveTo(cx+d*half,y); x.lineTo(cx+d*(L.w/2-44),y); x.stroke(); shape(x,"sparkle",cx+d*(L.w/2-36),y,9*k,F.accent); });
+  x.font = fnt(36*k); x.fillText(sub, cx, top+H*.56, L.w-80);
+  x.globalAlpha=.85; x.font = fnt(30*k); x.fillText(F.desc, cx, top+H*.74, L.w-80);
+  x.globalAlpha=.7; x.font = fnt(26*k); x.fillText([$("caption").value,date].filter(Boolean).join("  |  "), cx, top+H*.9, L.w-80);
+  x.restore();
+}
+// 색다른 템플릿마다 다른 아래쪽 글 배치. B = {top,H,k,W,cx,date,cap}
+const BOTTOM = {
+  manu(x,F,B){                              // 제목을 원고지 칸에 한 글자씩
+    const cells=(text,y,size,min)=>{
+      const chars=[...text], n=Math.max(chars.length,min), c=Math.min(size,(B.W-70)/n), left=B.cx-c*n/2;
+      x.strokeStyle=F.accent; x.lineWidth=1.5;
+      for(let i=0;i<n;i++) x.strokeRect(left+i*c,y-c/2,c,c);
+      x.font=fnt(Math.round(c*.95)); const off=Math.floor((n-chars.length)/2);
+      chars.forEach((ch,i)=>x.fillText(ch,left+(i+off+.5)*c,y+1,c));
+    };
+    cells(F.title, B.top+B.H*.27, 52*B.k, 10);
+    cells(F.desc, B.top+B.H*.57, 34*B.k, 15);
+    x.font=fnt(28*B.k); x.fillText([B.cap,B.date].filter(Boolean).join("  ·  "), B.cx, B.top+B.H*.83, B.W-90);
+  },
+  dict(x,F,B){
+    x.textAlign="left"; const L0=40*B.k, max=B.W-L0*2;
+    x.font=fnt(62*B.k); x.fillText(F.title,L0,B.top+B.H*.25,max*.55);
+    const w=Math.min(x.measureText(F.title).width,max*.55);
+    x.fillStyle=F.accent; x.font=fnt(28*B.k); x.fillText("「명사」",L0+w+14,B.top+B.H*.28);
+    x.fillStyle=F.text; x.font=fnt(34*B.k); x.fillText("1. "+F.desc,L0,B.top+B.H*.55,max);
+    x.globalAlpha=.75; x.font=fnt(28*B.k); x.fillText("¶ "+[B.cap||"오늘도 우리는 함께였다.",B.date].filter(Boolean).join("  "),L0,B.top+B.H*.8,max);
+  },
+  chalk(x,F,B){
+    x.font=fnt(56*B.k); x.fillText(F.title,B.cx,B.top+B.H*.28,B.W-90);
+    x.strokeStyle=F.accent; x.lineWidth=3; x.beginPath(); x.moveTo(B.cx-130*B.k,B.top+B.H*.43); x.quadraticCurveTo(B.cx,B.top+B.H*.40,B.cx+130*B.k,B.top+B.H*.44); x.stroke();
+    x.fillStyle=F.accent; x.font=fnt(34*B.k); x.fillText(F.desc,B.cx,B.top+B.H*.56,B.W-90);
+    x.fillStyle=F.text; x.font=fnt(28*B.k); x.fillText([B.date,B.cap].filter(Boolean).join("  ·  "),B.cx,B.top+B.H*.74,B.W-90);
+  },
+  museum(x,F,B){                            // 작품 설명표
+    const w=Math.min(460*B.k,B.W-70), h=B.H-34, y=B.top+16;
+    x.fillStyle="#ffffff"; x.shadowColor="#0003"; x.shadowBlur=10; x.shadowOffsetY=3; x.fillRect(B.cx-w/2,y,w,h); x.shadowColor="transparent";
+    x.fillStyle=F.text; x.font=fnt(44*B.k); x.fillText("〈"+F.title+"〉",B.cx,y+h*.25,w-30);
+    x.font=fnt(28*B.k); x.fillText(F.desc,B.cx,y+h*.55,w-30);
+    x.fillStyle=F.accent; x.font=fnt(25*B.k); x.fillText([B.cap,B.date].filter(Boolean).join("  ·  "),B.cx,y+h*.81,w-30);
+  },
+  library(x,F,B){
+    const l=44*B.k, r=B.W-l;
+    x.font=fnt(46*B.k); x.fillText(F.title,B.cx,B.top+B.H*.18,B.W-90);
+    x.strokeStyle=F.accent; x.lineWidth=2;
+    const ys=[.34,.55,.76,.95].map(t=>B.top+B.H*t), mid=l+(r-l)*.3;
+    ys.forEach(y=>{ x.beginPath(); x.moveTo(l,y); x.lineTo(r,y); x.stroke(); });
+    x.beginPath(); x.moveTo(mid,ys[0]); x.lineTo(mid,ys[3]); x.stroke();
+    x.font=fnt(28*B.k);
+    [["대출일",B.date||"오늘"],["빌린 사람",B.cap||"우리"],["약속",F.desc]].forEach(([a,b],i)=>{
+      const y=(ys[i]+ys[i+1])/2; x.fillText(a,(l+mid)/2,y,mid-l-8); x.fillText(b,(mid+r)/2,y,r-mid-16); });
+    x.save(); x.translate(r-60*B.k,B.top+B.H*.2); x.rotate(-.25); x.strokeStyle=x.fillStyle=F.accent; x.lineWidth=3;
+    x.beginPath(); x.ellipse(0,0,46*B.k,26*B.k,0,0,7); x.stroke(); x.font=fnt(26*B.k); x.fillText("대출 중",0,1); x.restore();
+  },
+  species(x,F,B){
+    x.font=fnt(52*B.k); x.fillText(F.title,B.cx,B.top+B.H*.24,B.W-90);
+    for(let i=0;i<5;i++) shape(x,"star",B.cx+(i-2)*36*B.k,B.top+B.H*.45,13*B.k,F.accent);
+    x.fillStyle=F.text; x.font=fnt(32*B.k); x.fillText(F.desc,B.cx,B.top+B.H*.64,B.W-80);
+    x.globalAlpha=.75; x.font=fnt(26*B.k); x.fillText(["No. 001",B.cap&&"발견 장소: "+B.cap,B.date].filter(Boolean).join("  ·  "),B.cx,B.top+B.H*.84,B.W-70);
+  },
+  weather(x,F,B){
+    x.font=fnt(46*B.k); x.fillText(F.title,B.cx,B.top+B.H*.18,B.W-90);
+    ["아침 80%","점심 100%","저녁 90%"].forEach((t,i)=>{
+      const X=B.cx+(i-1)*170*B.k, Y=B.top+B.H*.43, k=B.k;
+      x.fillStyle="#ffffffcc"; round(x,X-76*k,Y-22*k,152*k,44*k,22*k); x.fill();
+      x.fillStyle=F.accent; x.beginPath(); x.arc(X-50*k,Y,12*k,0,7); x.fill();
+      if(i!==1){ x.fillStyle=i?"#9aa7d6":"#b9c9d8"; [[-44,6,9],[-33,3,11],[-24,8,8]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(X+a*k,Y+b*k,r*k,0,7); x.fill(); }); }
+      x.fillStyle=F.text; x.font=fnt(23*k); x.fillText(t,X+26*k,Y+1,88*k);
+    });
+    x.fillStyle=F.text; x.font=fnt(32*B.k); x.fillText(F.desc,B.cx,B.top+B.H*.69,B.W-80);
+    x.globalAlpha=.75; x.font=fnt(26*B.k); x.fillText([B.cap,B.date].filter(Boolean).join("  ·  "),B.cx,B.top+B.H*.87,B.W-80);
+  },
+  map(x,F,B){
+    const X=B.W-66*B.k, Y=B.top+B.H*.62, r=34*B.k;       // 나침반
+    x.strokeStyle=F.accent; x.lineWidth=2.5; x.beginPath(); x.arc(X,Y,r*.7,0,7); x.stroke();
+    for(let i=0;i<4;i++){ const t=i*Math.PI/2; x.fillStyle=i===3?"#a3261c":F.accent; x.beginPath();
+      x.moveTo(X+Math.cos(t)*r,Y+Math.sin(t)*r); x.lineTo(X+Math.cos(t+1.57)*7,Y+Math.sin(t+1.57)*7); x.lineTo(X+Math.cos(t-1.57)*7,Y+Math.sin(t-1.57)*7); x.fill(); }
+    x.fillStyle=F.text; const cx=B.cx-36*B.k, max=B.W-170*B.k;
+    x.font=fnt(52*B.k); x.fillText(F.title,cx,B.top+B.H*.27,max);
+    x.font=fnt(32*B.k); x.fillText(F.desc,cx,B.top+B.H*.57,max);
+    x.globalAlpha=.75; x.font=fnt(27*B.k); x.fillText([B.cap,B.date].filter(Boolean).join("  ·  "),cx,B.top+B.H*.8,max);
+  },
+  wanted(x,F,B){
+    x.font=fnt(78*B.k); x.fillText(F.title,B.cx,B.top+B.H*.26,B.W-80);
+    x.fillStyle=F.accent; x.fillRect(B.cx-170*B.k,B.top+B.H*.45,340*B.k,3);
+    x.font=fnt(34*B.k); x.fillText(F.desc,B.cx,B.top+B.H*.6,B.W-80);
+    x.fillStyle=F.text; x.font=fnt(27*B.k); x.fillText(["현상금: 폭풍 칭찬",B.cap,B.date].filter(Boolean).join("  ·  "),B.cx,B.top+B.H*.79,B.W-90);
+  },
+  player(x,F,B){
+    const l=40*B.k, r=B.W-l;
+    x.textAlign="left"; x.font=fnt(42*B.k); x.fillText(F.title,l,B.top+B.H*.19,r-l-60);
+    x.globalAlpha=.7; x.font=fnt(27*B.k); x.fillText([F.desc,B.cap].filter(Boolean).join(" · "),l,B.top+B.H*.39,r-l); x.globalAlpha=1;
+    shape(x,"heart",r-20*B.k,B.top+B.H*.19,16*B.k,"#ff5c7a");
+    const y=B.top+B.H*.57;
+    x.fillStyle="#ffffff33"; round(x,l,y-3,r-l,6,3); x.fill(); x.fillStyle=F.accent; round(x,l,y-3,(r-l)*.66,6,3); x.fill();
+    x.beginPath(); x.arc(l+(r-l)*.66,y,9*B.k,0,7); x.fill();
+    x.fillStyle=F.text; x.font=fnt(22*B.k); x.fillText("2:40",l,y+22*B.k); x.textAlign="right"; x.fillText(B.date||"4:00",r,y+22*B.k);
+    const Y=B.top+B.H*.82, k=B.k, tri=(X,d,s)=>{ x.beginPath(); x.moveTo(X-d*s*.7,Y-s); x.lineTo(X+d*s,Y); x.lineTo(X-d*s*.7,Y+s); x.closePath(); x.fill(); };
+    x.fillStyle=F.accent; x.beginPath(); x.arc(B.cx,Y,24*k,0,7); x.fill(); x.fillStyle=F.bg; tri(B.cx+2*k,1,11*k);
+    x.fillStyle=F.text; [-1,1].forEach(d=>{ tri(B.cx+d*80*k,d,10*k); x.fillRect(B.cx+d*92*k-2,Y-10*k,4,20*k); });
+  }
+};
+function drawTitle(x,F,L,fi){
+  if(F.group==="mbti") return drawMbti(x,F,L,fi);
+  if(BOTTOM[F.theme]){
+    const top = slots(L)[3].y + L.ph, n = new Date();
+    const B = { top, H:L.h-top, k:L.strip?1:1.4, W:L.w, cx:L.w/2, cap:$("caption").value,
+                date: CONFIG.showDate ? `${n.getFullYear()}. ${n.getMonth()+1}. ${n.getDate()}.` : "" };
+    if(!L.strip) B.k = 1.25;
+    x.save(); x.textAlign="center"; x.textBaseline="middle"; x.lineJoin="round";
+    if(F.pattern!=="none" && !fi){ x.fillStyle=F.bg; round(x,36,top+8,L.w-72,B.H-20,20); x.fill(); }
+    x.fillStyle=F.text; BOTTOM[F.theme](x,F,B); x.restore(); return;
+  }
+  const top = slots(L)[3].y + L.ph, H = L.h-top, k = L.strip?1:1.25, max = L.w-120;
+  const n = new Date();
+  const foot = [$("caption").value, CONFIG.showDate ? `${n.getFullYear()}. ${n.getMonth()+1}. ${n.getDate()}.` : ""].filter(Boolean).join("  ·  ");
+  x.save(); x.textAlign="center"; x.textBaseline="middle";
+  if(F.pattern!=="none" && !fi){
+    x.fillStyle = F.bg; round(x,52,top+8,L.w-104,H-20,24); x.fill();
+  }
+  x.fillStyle = F.text;
+  [[F.title,64,.27],[F.desc,40,.57],[foot,36,.81]].forEach(([t,size,at])=>{
+    x.font = fnt(Math.round(size*k));
+    x.fillText(t, L.w/2, top+H*at, max);
+  });
+  x.restore();
+}
+// 색다른 템플릿의 테두리 장식 (사진을 가리지 않게 여백에만)
+function drawTheme(x,F,L){
+  if(F.group==="mbti"){                  // 가는 이중 테두리
+    x.save(); x.strokeStyle = F.accent; x.lineWidth = 1.5;
+    x.strokeRect(10,10,L.w-20,L.h-20);
+    slots(L).forEach(p=>x.strokeRect(p.x-5,p.y-5,L.pw+10,L.ph+10));
+    x.restore(); return;
+  }
+  if(!F.theme) return;
+  const a = F.accent, P = slots(L), top = P[3].y+L.ph, m = L.pad;
+  x.save(); x.strokeStyle = a; x.fillStyle = a; x.lineWidth = 3;
+  const line = (x1,y1,x2,y2)=>{ x.beginPath(); x.moveTo(x1,y1); x.lineTo(x2,y2); x.stroke(); };
+  const dot = (X,Y,r,c)=>{ x.beginPath(); x.arc(X,Y,r,0,7); x.fillStyle=c; x.fill(); };
+  const gaps = L.strip ? [1,2,3].map(i=>P[i].y-L.gap/2) : [P[2].y-L.gap/2];
+  if(F.theme==="receipt"){
+    x.setLineDash([10,8]); gaps.concat(top+6).forEach(y=>line(m,y,L.w-m,y)); x.setLineDash([]);
+    for(let X=L.w/2-110,i=0; X<L.w/2+110; X+=[7,11,6,13][i%4], i++) x.fillRect(X, L.h-24, [3,6,2,4][i%4], 18);
+  } else if(F.theme==="game"){
+    P.forEach(p=>{ x.lineWidth=5; x.strokeRect(p.x-3,p.y-3,L.pw+6,L.ph+6); });
+    for(let i=0;i<10;i++){ x.fillStyle = i<8 ? a : "#ffffff44"; x.fillRect(L.w/2-148+i*30, L.h-20, 26, 10); }
+    [30,L.w-30].forEach(X=>shape(x,"heart",X,top+40,18,"#ff5c7a","#fff"));
+  } else if(F.theme==="news"){
+    x.strokeStyle = F.text; x.lineWidth = 6; x.strokeRect(8,8,L.w-16,L.h-16);
+    x.lineWidth = 2; x.strokeRect(17,17,L.w-34,L.h-34);
+    line(m,top+8,L.w-m,top+8); line(m,top+14,L.w-m,top+14);
+  } else if(F.theme==="stamp"){
+    for(let X=0;X<=L.w;X+=34){ dot(X,0,11,"#fff"); dot(X,L.h,11,"#fff"); }
+    for(let y=34;y<L.h;y+=34){ dot(0,y,11,"#fff"); dot(L.w,y,11,"#fff"); }
+    x.strokeStyle = a; P.forEach(p=>x.strokeRect(p.x-6,p.y-6,L.pw+12,L.ph+12));
+  } else if(F.theme==="ticket"){
+    x.setLineDash([4,10]); line(m,top+4,L.w-m,top+4); x.setLineDash([]);
+    [0,L.w].forEach(X=>dot(X,top+4,24,"#ffffff"));
+    x.fillStyle = a; x.fillRect(0,0,L.w,10); x.fillRect(0,L.h-14,L.w,14);
+  } else if(F.theme==="poem"){
+    x.lineWidth=2; x.strokeRect(12,12,L.w-24,L.h-24); x.strokeRect(19,19,L.w-38,L.h-38);
+    [[19,19],[L.w-19,19],[19,L.h-19],[L.w-19,L.h-19]].forEach(([X,Y])=>shape(x,"sparkle",X,Y,16,a));
+  } else if(F.theme==="diary"){
+    for(let y=60;y<L.h-40;y+=70){ dot(14,y,7,"#00000033"); x.strokeStyle="#9a9aa6"; x.lineWidth=5; x.beginPath(); x.arc(5,y-6,13,-.6,2.2); x.stroke(); }
+    x.strokeStyle = a+"88"; x.lineWidth=2; [.43,.70,.94].forEach(t=>line(60,top+(L.h-top)*t,L.w-60,top+(L.h-top)*t));
+  } else if(F.theme==="manu"){               // 원고지: 붉은 테두리와 여백의 작은 칸
+    x.lineWidth=2.5; x.strokeRect(6,6,L.w-12,L.h-12);
+    x.lineWidth=1; x.globalAlpha=.7;
+    for(let y=14;y+22<L.h-12;y+=22){ x.strokeRect(10,y,m-18,22); x.strokeRect(L.w-m+8,y,m-18,22); }
+    x.globalAlpha=1; P.forEach(p=>x.strokeRect(p.x-3,p.y-3,L.pw+6,L.ph+6));
+  } else if(F.theme==="dict"){               // 사전: 옆 색인 탭
+    ["ㄱ","ㄴ","ㄷ","ㅇ"].forEach((t,i)=>{ const p=P[L.strip?i:(i<2?1:3)], y=p.y+(L.strip?40:80+(i%2)*90);
+      x.fillStyle = i===3 ? a : a+"55"; round(x,L.w-22,y,30,58,8); x.fill();
+      x.fillStyle="#fff"; x.font=fnt(22); x.textAlign="center"; x.textBaseline="middle"; x.fillText(t,L.w-11,y+29); });
+    x.lineWidth=1.5; line(m,12,L.w-m,12); line(m,18,L.w-m,18);
+  } else if(F.theme==="chalk"){              // 칠판: 나무틀과 분필선
+    x.strokeStyle="#9a6b3f"; x.lineWidth=18; x.strokeRect(9,9,L.w-18,L.h-18);
+    x.strokeStyle="#ffffffaa"; x.lineWidth=2.5; x.setLineDash([14,5,3,5]); P.forEach(p=>x.strokeRect(p.x-6,p.y-6,L.pw+12,L.ph+12)); x.setLineDash([]);
+    [["#ffffff",0],["#ffe08a",1],["#ff9db0",2]].forEach(([c,i])=>{ x.fillStyle=c; round(x,L.w-190+i*52,L.h-30,40,11,5); x.fill(); });
+    x.fillStyle="#4a4f63"; round(x,44,L.h-36,70,18,5); x.fill();
+  } else if(F.theme==="museum"){             // 전시회: 금빛 액자
+    P.forEach(p=>{ x.strokeStyle=a; x.lineWidth=9; x.strokeRect(p.x-5,p.y-5,L.pw+10,L.ph+10);
+      x.strokeStyle="#f6e7bd"; x.lineWidth=2; x.strokeRect(p.x-5,p.y-5,L.pw+10,L.ph+10);
+      x.strokeStyle="#7a5e2c"; x.lineWidth=1.5; x.strokeRect(p.x-11,p.y-11,L.pw+22,L.ph+22); });
+  } else if(F.theme==="library"){            // 대출 카드: 구멍과 붉은 줄
+    x.lineWidth=2; line(m-12,0,m-12,L.h); line(L.w-m+12,0,L.w-m+12,L.h);
+    for(let y=40;y<L.h;y+=120) dot(10,y,6,"#00000030");
+  } else if(F.theme==="species"){            // 도감: 사진 모서리 붙임
+    x.fillStyle=F.text+"cc";
+    P.forEach(p=>[[p.x,p.y,1,1],[p.x+L.pw,p.y,-1,1],[p.x,p.y+L.ph,1,-1],[p.x+L.pw,p.y+L.ph,-1,-1]].forEach(([X,Y,dx,dy])=>{
+      x.beginPath(); x.moveTo(X-dx*5,Y-dy*5); x.lineTo(X+dx*40,Y-dy*5); x.lineTo(X-dx*5,Y+dy*40); x.closePath(); x.fill(); }));
+  } else if(F.theme==="weather"){            // 일기예보: 해와 구름과 빗방울
+    const sun=(X,Y,r)=>{ x.strokeStyle=a; x.lineWidth=4; for(let i=0;i<8;i++){ const t=i*Math.PI/4; line(X+Math.cos(t)*r*1.35,Y+Math.sin(t)*r*1.35,X+Math.cos(t)*r*1.8,Y+Math.sin(t)*r*1.8); } dot(X,Y,r,a); };
+    sun(L.w-14,14,22);
+    gaps.forEach((y,i)=>{ const X = i%2 ? L.w-m-10 : m+10;
+      [[-14,2,9],[0,-4,13],[15,2,10]].forEach(([dx,dy,r])=>dot(X+dx,y+dy,r,"#ffffff")); });
+    for(let y=90;y<L.h-60;y+=95) [12,L.w-12].forEach((X,i)=>dot(X,y+i*40,5,"#6bb8f0"));
+  } else if(F.theme==="map"){                // 보물 지도: 점선 길과 X 표시
+    x.lineWidth=4; x.setLineDash([12,10]); x.beginPath(); x.moveTo(14,20);
+    for(let y=20;y<L.h-60;y+=160){ x.quadraticCurveTo(34,y+40,14,y+80); x.quadraticCurveTo(-4,y+120,14,y+160); }
+    x.stroke(); x.setLineDash([]);
+    x.lineWidth=7; const X=L.w-15, Y=26; line(X-9,Y-9,X+9,Y+9); line(X+9,Y-9,X-9,Y+9);
+    x.strokeStyle="#7a552a"; x.lineWidth=3; P.forEach(p=>x.strokeRect(p.x-5,p.y-5,L.pw+10,L.ph+10));
+  } else if(F.theme==="wanted"){             // 수배서: 못과 이중선
+    x.strokeStyle=F.text; x.lineWidth=5; x.strokeRect(10,10,L.w-20,L.h-20); x.lineWidth=1.5; x.strokeRect(19,19,L.w-38,L.h-38);
+    [[24,24],[L.w-24,24],[24,L.h-24],[L.w-24,L.h-24]].forEach(([X,Y])=>{ dot(X,Y,9,"#6b4a2f"); dot(X-3,Y-3,3,"#d9bd92"); });
+  } else if(F.theme==="player"){             // 재생 화면: 옆의 음량 막대
+    const r=random(9); for(let y=40;y<L.h-220;y+=16){ const w=4+r()*(m-16); x.fillStyle=a+"99"; x.fillRect(4,y,w,6); x.fillRect(L.w-4-w,y,w,6); }
+  }
+  x.restore();
+}
+// 고른 장식 요소를 사진 모서리와 아래 양옆에 흩뿌리기
+function drawElements(x,F,L){
+  if(!F.elems.length || !F.count) return;
+  const r = (L.strip?26:40)*F.esize/100, e = r*.55, spots = [];
+  const P = slots(L);
+  for(let k=0;k<4;k++) P.forEach((p,i)=>{
+    const [a,b] = [[0,0],[1,1],[1,0],[0,1]][(i+k)%4];
+    spots.push([a ? p.x+L.pw-e : p.x+e, b ? p.y+L.ph-e : p.y+e]);
+  });
+  spots.push([r+10,L.h-r-12],[L.w-r-10,L.h-r-12]);
+  const rand = random(F.seed+11);
+  for(let i=0;i<8;i++) rand();
+  if(F.seed!==3) for(let i=spots.length-1;i>0;i--){ const j=Math.floor(rand()*(i+1)); [spots[i],spots[j]]=[spots[j],spots[i]]; }
+  const color = F.accent || F.c || F.text;
+  spots.slice(0,F.count).forEach(([X,Y],i)=>{
+    x.save(); x.translate(X,Y); x.rotate((i%2?1:-1)*.22);
+    element(x,F.elems[i%F.elems.length],r,color.slice(0,7));
+    x.restore();
+  });
+}
+// 장식 요소 하나 (중심 0,0 / 반지름 r / 색 c)
+function element(x,type,r,c){
+  x.shadowColor="#0005"; x.shadowBlur=6; x.lineJoin=x.lineCap="round";
+  if(type.startsWith("c:")){
+    const it = [...FRUITS,...VEGGIES].find(a=>a[0]===type.slice(2));
+    return drawCuteAt(x,{cute:it[0], c:it[2], face:1},0,0,r*1.1);
+  }
+  if(type.startsWith("s:")) return drawSeason(x,type.slice(2),0,0,r*.95);
+  if(["heart","star","sparkle","dot"].includes(type)) return shape(x,type,0,0,r,c,"#fff");
+  if(type==="flower"||type==="clover") return shape(x,type,0,0,r,c);
+  if(type==="leaf") return leaf(x,0,0,r,c,.3);
+  if(type==="ribbon"||type==="crown"){
+    x.scale(r/62,r/62);
+    return drawSticker(x,{s:{type,c}, x:0, y:0, size:1, angle:0});
+  }
+  x.scale(r/30,r/30); x.fillStyle=c; x.strokeStyle="#fff"; x.lineWidth=4;
+  const paint = ()=>{ x.stroke(); x.fill(); };
+  const oval = (a,b,w,h)=>{ x.beginPath(); x.ellipse(a,b,w,h,0,0,7); paint(); };
+  const poly = pts=>{ x.beginPath(); pts.forEach(([a,b])=>x.lineTo(a,b)); x.closePath(); paint(); };
+  if(type==="balloon"){ oval(0,-8,20,24); poly([[0,15],[-6,23],[6,23]]); x.beginPath(); x.moveTo(0,23); x.quadraticCurveTo(10,30,0,40); x.stroke(); }
+  if(type==="cloud"){
+    x.beginPath(); x.moveTo(-24,14); x.bezierCurveTo(-42,14,-38,-12,-18,-8); x.bezierCurveTo(-16,-30,16,-30,18,-10);
+    x.bezierCurveTo(40,-14,42,14,24,14); x.closePath(); paint();
+  }
+  if(type==="moon"){ x.beginPath(); x.arc(0,0,27,.9,5.1); x.bezierCurveTo(-6,-14,-6,14,17,21); x.closePath(); paint(); }
+  if(type==="bolt") poly([[6,-32],[-18,4],[-2,4],[-8,32],[19,-8],[3,-8]]);
+  if(type==="note"){ x.save(); x.strokeStyle=c; x.lineWidth=6; x.beginPath(); x.moveTo(-6,16); x.lineTo(-6,-22); x.lineTo(20,-28); x.lineTo(20,10); x.stroke(); x.restore(); oval(-15,17,11,9); oval(11,11,11,9); }
+  if(type==="bulb"){ oval(0,-7,20,20); x.fillStyle="#666a73"; poly([[-9,13],[9,13],[7,28],[-7,28]]); x.beginPath(); x.moveTo(-7,-12); x.lineTo(0,-2); x.lineTo(7,-12); x.stroke(); }
+  if(type==="book"){ poly([[-28,-18],[0,-11],[28,-18],[28,18],[0,25],[-28,18]]); x.beginPath(); x.moveTo(0,-11); x.lineTo(0,25); x.stroke(); }
+  if(type==="paw"){ oval(0,10,17,14); [[-20,-8],[-8,-20],[8,-20],[20,-8]].forEach(([a,b])=>oval(a,b,7,9)); }
+}
+
+/* ---------- 캐릭터 ---------- */
+function drawCharacters(x,F,L){
+  if(!F.friend && !F.cast) return;
+  const r = L.strip ? 46 : 66, items = ["heart","star","flower","gift"];
+  slots(L).forEach((p,i)=>{
+    // 칸마다 왼쪽·오른쪽 아래 모서리에 번갈아 앉히기
+    // 세로 한 줄은 오른쪽·왼쪽 번갈아, 2×2는 바깥쪽 모서리
+    const atLeft = L.strip ? i%2===1 : i%2===0;
+    const X = atLeft ? p.x+r*1.15 : p.x+L.pw-r*1.15;
+    const who = F.cast ? F.cast[i] : {t:F.friend, item:items[i]};
+    // 캐릭터와 같은 쪽 위 모서리에 계절 장식
+    if(F.deco) drawDeco(x,F.deco,p,L,atLeft,r,i);
+    if(who.cute) drawCuteAt(x,who,X,p.y+L.ph-r*1.1,r*1.05);
+    else if(who.obj) drawSeason(x,who.obj,X,p.y+L.ph-r*1.05,r);
+    else drawFriend(x,who.t,X,p.y+L.ph-r*.55,r,who.item,who.hat);
+  });
+}
+function friendSwatch(f){
+  const c = document.createElement("canvas"); c.width=c.height=84;
+  const x = c.getContext("2d");
+  x.fillStyle = Array.isArray(f.bg) ? f.bg[1] : f.bg; x.fillRect(0,0,84,84);
+  const who = f.cast ? f.cast[0] : {t:f.friend};
+  if(who.cute) drawCuteAt(x,who,42,44,32);
+  else if(who.obj) drawSeason(x,who.obj,42,42,32);
+  else drawFriend(x,who.t,42,50,27,null,who.hat);
+  return `url(${c.toDataURL()}) center/cover`;
+}
+// 동물·눈사람 한 마리 (중심 X,Y = 얼굴, r = 얼굴 크기, item = 손에 든 것)
+// 계절 장식: 장식은 캐릭터와 같은 쪽 위 모서리에
+function drawDeco(x,kind,p,L,atLeft,r,i){
+  const k = r/46, cx = atLeft ? p.x+34*k : p.x+L.pw-34*k, cy = p.y+30*k;
+  x.save(); x.lineCap = x.lineJoin = "round";
+  const circle = (a,b,R,c)=>{ x.beginPath(); x.arc(a,b,R,0,7); x.fillStyle=c; x.fill(); };
+  if(kind==="lights"||kind==="garland"){        // 사진 위쪽에 늘어진 전구·깃발 줄
+    const n = 7, step = L.pw/n;
+    x.strokeStyle = kind==="lights" ? "#1d3b2a" : "#ffe9a8"; x.lineWidth = 3*k;
+    x.beginPath(); x.moveTo(p.x,p.y);
+    for(let j=0;j<n;j++) x.quadraticCurveTo(p.x+step*(j+.5),p.y+26*k,p.x+step*(j+1),p.y);
+    x.stroke();
+    for(let j=0;j<n;j++){
+      const a = p.x+step*(j+.5), b = p.y+13*k, c = ["#ffd23f","#ff5c6c","#5cc8ff","#7ee08a"][(j+i)%4];
+      if(kind==="lights"){ x.fillStyle="#555"; x.fillRect(a-4*k,b,8*k,6*k); x.shadowColor=c; x.shadowBlur=14; circle(a,b+13*k,8*k,c); x.shadowBlur=0; }
+      else { x.fillStyle=c; x.beginPath(); x.moveTo(a-12*k,b); x.lineTo(a+12*k,b); x.lineTo(a,b+22*k); x.fill(); }
+    }
+  } else if(kind==="tree"){
+    x.fillStyle="#7a4a25"; x.fillRect(cx-5*k,cy+24*k,10*k,12*k);
+    x.fillStyle="#2f9e62"; x.strokeStyle="#fff"; x.lineWidth=3*k;
+    [[-14,22],[2,28],[18,32]].forEach(([y,w])=>{ x.beginPath(); x.moveTo(cx,cy+(y-16)*k); x.lineTo(cx+w*k,cy+(y+10)*k); x.lineTo(cx-w*k,cy+(y+10)*k); x.closePath(); x.stroke(); x.fill(); });
+    [[-6,0],[9,12],[-12,20],[3,24]].forEach(([a,b],j)=>circle(cx+a*k,cy+b*k,4*k,j%2?"#ff5c6c":"#ffd23f"));
+    shape(x,"star",cx,cy-32*k,11*k,"#ffd23f","#fff");
+  } else if(kind==="snow"){
+    x.strokeStyle="#fff"; x.lineWidth=4*k;
+    [[0,0,22],[atLeft?34:-34,22,13]].forEach(([a,b,R])=>{
+      for(let j=0;j<3;j++){ const t=j*Math.PI/3; x.beginPath();
+        x.moveTo(cx+a*k-Math.cos(t)*R*k,cy+b*k-Math.sin(t)*R*k); x.lineTo(cx+a*k+Math.cos(t)*R*k,cy+b*k+Math.sin(t)*R*k); x.stroke(); }
+    });
+  } else if(kind==="lantern"){               // 청사초롱 모양 등
+    x.strokeStyle="#7a4a25"; x.lineWidth=3*k; x.beginPath(); x.moveTo(cx,p.y); x.lineTo(cx,cy-16*k); x.stroke();
+    x.fillStyle="#d6364a"; round(x,cx-18*k,cy-14*k,36*k,22*k,8*k); x.fill();
+    x.fillStyle="#2f5fb3"; round(x,cx-18*k,cy+8*k,36*k,22*k,8*k); x.fill();
+    x.fillStyle="#f2b63c"; x.fillRect(cx-14*k,cy-19*k,28*k,6*k); x.fillRect(cx-14*k,cy+28*k,28*k,6*k); x.fillRect(cx-2*k,cy+34*k,4*k,14*k);
+  } else if(kind==="blossom"){
+    [[0,0,20],[atLeft?28:-28,-10,13],[atLeft?-4:4,30,11]].forEach(([a,b,R])=>shape(x,"flower",cx+a*k,cy+b*k,R*k,"#ff9fbc"));
+  } else if(kind==="summer"){
+    x.strokeStyle="#ffb703"; x.lineWidth=5*k;
+    for(let j=0;j<8;j++){ const t=j*Math.PI/4; x.beginPath(); x.moveTo(cx+Math.cos(t)*23*k,cy+Math.sin(t)*23*k); x.lineTo(cx+Math.cos(t)*31*k,cy+Math.sin(t)*31*k); x.stroke(); }
+    circle(cx,cy,17*k,"#ffd23f");
+  } else if(kind.startsWith("o:")){
+    drawSeason(x,kind.slice(2),cx,cy,22*k);
+  } else if(kind==="rain"){
+    x.strokeStyle="#5b8fd6"; x.lineWidth=4*k;
+    [[-16,-6],[0,6],[16,-8],[-8,20],[10,24]].forEach(([a,b])=>{ x.beginPath(); x.moveTo(cx+a*k+4*k,cy+b*k-6*k); x.lineTo(cx+a*k,cy+b*k+5*k); x.stroke(); });
+  } else if(kind==="moon"){
+    x.shadowColor="#fff3a6"; x.shadowBlur=16; circle(cx,cy,19*k,"#ffe680"); x.shadowBlur=0;
+    shape(x,"sparkle",cx+(atLeft?30:-30)*k,cy+10*k,9*k,"#fff6c2");
+  } else if(kind==="maple"){
+    leaf(x,cx,cy,22*k,"#d9482b",-.3); leaf(x,cx+(atLeft?30:-30)*k,cy+18*k,14*k,"#f0932b",.5);
+  }
+  x.restore();
+}
+// 단풍잎
+function leaf(x,X,Y,r,c,turn){
+  x.save(); x.translate(X,Y); x.rotate(turn); x.beginPath();
+  [[0,-1],[.22,-.5],[.55,-.68],[.45,-.22],[1,-.28],[.7,.1],[.82,.35],[.25,.32],[.08,.55],[-.08,.55],[-.25,.32],[-.82,.35],[-.7,.1],[-1,-.28],[-.45,-.22],[-.55,-.68],[-.22,-.5]]
+    .forEach(([a,b])=>x.lineTo(a*r,b*r));
+  x.closePath(); x.fillStyle=c; x.fill();
+  x.strokeStyle=c; x.lineWidth=r*.12; x.beginPath(); x.moveTo(0,0); x.lineTo(0,r); x.stroke(); x.restore();
+}
+
+function drawFriend(x,type,X,Y,r,item,hat){
+  const body = {bunny:"#ffffff", bear:"#c99a6b", chick:"#ffe25a", penguin:"#3d4a66", snowman:"#ffffff", reindeer:"#b07d52", sheep:"#f3d9bd",
+    cat:"#c9c3d6", dog:"#f0d3a8", fox:"#f58a3c", panda:"#ffffff", frog:"#8ed16f", koala:"#aab6c4", pig:"#ffb8cc",
+    hamster:"#f6c27a", tiger:"#ffb23f", lion:"#ffd36b", dino:"#6fd0b5", owl:"#a9855f"}[type];
+  x.save(); x.translate(X,Y); x.scale(r/50,r/50);
+  x.lineWidth = 4; x.strokeStyle = "#6b5048"; x.lineJoin = x.lineCap = "round";
+  const oval = (a,b,w,h,c,line=true,turn=0)=>{ x.beginPath(); x.ellipse(a,b,w,h,turn,0,7); x.fillStyle=c; x.fill(); if(line) x.stroke(); };
+  // 귀
+  if(type==="bunny") [-1,1].forEach(d=>{ oval(d*22,-60,15,36,body,true,d*.18); oval(d*22,-60,6,23,"#ffc2cf",false,d*.18); });
+  if(type==="bear") [-1,1].forEach(d=>{ oval(d*36,-34,18,18,body); oval(d*36,-34,8,8,"#f3d3b0",false); });
+  if(type==="reindeer"){
+    x.save(); x.strokeStyle="#7a4a25"; x.lineWidth=7;
+    [-1,1].forEach(d=>{ x.beginPath(); x.moveTo(d*20,-36); x.lineTo(d*34,-68); x.moveTo(d*27,-52); x.lineTo(d*46,-60); x.moveTo(d*31,-62); x.lineTo(d*24,-72); x.stroke(); });
+    x.restore(); [-1,1].forEach(d=>oval(d*48,-18,16,9,body,true,d*.4));
+  }
+  if(type==="sheep"){
+    [[-38,-24],[-20,-40],[2,-46],[24,-40],[40,-24],[-48,0],[48,0],[-40,22],[40,22]].forEach(([a,b])=>oval(a,b,18,18,"#fffaf2"));
+    [-1,1].forEach(d=>oval(d*56,-8,15,8,body,true,d*.35));
+  }
+  const tri = (pts,c,line=true)=>{ x.beginPath(); pts.forEach(([a,b])=>x.lineTo(a,b)); x.closePath(); x.fillStyle=c; x.fill(); if(line) x.stroke(); };
+  if(["cat","fox","tiger"].includes(type)) [-1,1].forEach(d=>{
+    if(type==="tiger"){ oval(d*36,-34,17,17,body); oval(d*36,-34,8,8,"#fff1d6",false); return; }
+    tri([[d*48,-10],[d*44,-60],[d*12,-40]],body);
+    tri([[d*41,-22],[d*39,-48],[d*22,-37]], type==="fox"?"#4a332c":"#ffc2cf", false);
+  });
+  if(type==="panda") [-1,1].forEach(d=>oval(d*36,-34,18,18,"#33333d"));
+  if(type==="koala") [-1,1].forEach(d=>{ oval(d*48,-24,24,24,body); oval(d*48,-24,13,13,"#ffd6de",false); });
+  if(type==="pig") [-1,1].forEach(d=>tri([[d*46,-16],[d*42,-52],[d*16,-38]],body));
+  if(type==="hamster") [-1,1].forEach(d=>{ oval(d*34,-36,13,13,body); oval(d*34,-36,6,6,"#ffc2cf",false); });
+  if(type==="frog") [-1,1].forEach(d=>oval(d*25,-34,20,20,body));
+  if(type==="lion") for(let i=0;i<12;i++){ const a=i*Math.PI/6; oval(Math.cos(a)*50,Math.sin(a)*43,17,17,"#d9822b"); }
+  if(type==="dino") [[-28,-34,-.5],[0,-44,0],[28,-34,.5]].forEach(([a,b,t])=>{ x.save(); x.translate(a,b); x.rotate(t); tri([[-12,6],[0,-20],[12,6]],"#ffcf4d"); x.restore(); });
+  if(type==="owl") [-1,1].forEach(d=>tri([[d*46,-14],[d*46,-56],[d*16,-38]],body));
+  // 몸통과 얼굴
+  oval(0,48,36,34,body);
+  oval(0,0,52,44,body);
+  if(type==="penguin"){ oval(0,7,38,32,"#ffffff",false); oval(0,52,22,23,"#ffffff",false); }
+  if(type==="bear") oval(0,13,19,14,"#f3d3b0",false);
+  if(type==="sheep") [[-22,-34],[0,-39],[22,-34]].forEach(([a,b])=>oval(a,b,16,13,"#fffaf2"));
+  if(type==="reindeer") oval(0,14,19,14,"#e9c9a4",false);
+  if(type==="chick"){ x.beginPath(); x.moveTo(-4,-42); x.quadraticCurveTo(-8,-64,8,-60); x.moveTo(-1,-44); x.quadraticCurveTo(10,-58,18,-52); x.stroke(); }
+  if(type==="cat") [-1,1].forEach(d=>{ x.beginPath(); x.moveTo(d*36,8); x.lineTo(d*62,3); x.moveTo(d*36,18); x.lineTo(d*61,21); x.stroke(); });
+  if(type==="dog"){ oval(19,-3,15,17,"#b9793f",false); [-1,1].forEach(d=>oval(d*48,-8,15,31,"#b9793f",true,-d*.35)); oval(0,15,21,15,"#fff6e6",false); }
+  if(type==="fox") [-1,1].forEach(d=>oval(d*25,17,24,18,"#ffffff",false,d*.3));
+  if(type==="panda") [-1,1].forEach(d=>oval(d*19,-1,13,16,"#33333d",false,d*.5));
+  if(type==="hamster"){ [-1,1].forEach(d=>oval(d*23,17,22,18,"#fff6e6",false)); x.fillStyle="#d9954e"; round(x,-7,-43,14,24,7); x.fill(); }
+  if(type==="tiger"){
+    oval(0,16,22,15,"#fff6e6",false);
+    x.save(); x.strokeStyle="#4a332c"; x.lineWidth=6;
+    x.beginPath(); x.moveTo(0,-42); x.lineTo(0,-27); x.moveTo(-14,-40); x.lineTo(-11,-30); x.moveTo(14,-40); x.lineTo(11,-30);
+    [-1,1].forEach(d=>{ x.moveTo(d*50,-8); x.lineTo(d*38,-5); x.moveTo(d*50,20); x.lineTo(d*40,19); }); x.stroke(); x.restore();
+  }
+  if(type==="lion") oval(0,16,20,15,"#fff1cf",false);
+  if(type==="owl") [-1,1].forEach(d=>oval(d*19,-2,18,18,"#fff6e6",false));
+  if(type==="frog") [-1,1].forEach(d=>oval(d*25,-36,12,12,"#ffffff",false));
+  // 눈, 볼, 입
+  const eyeX = type==="frog"?25:18, eyeY = type==="frog"?-35:-2;
+  const eye = type==="panda" ? "#ffffff" : "#4a332c";
+  [-1,1].forEach(d=>{ oval(d*eyeX,eyeY,5,6,eye,false); oval(d*31,12,9,6,"#ff8fa388",false); });
+  if(["chick","penguin","snowman","owl"].includes(type)){
+    x.beginPath(); x.moveTo(-8,8); x.lineTo(8,8); x.lineTo(0,19); x.closePath();
+    x.fillStyle="#ff9f43"; x.fill();
+  } else if(type==="pig"){
+    oval(0,13,17,12,"#ff93b0"); [-1,1].forEach(d=>oval(d*6,13,2.5,4,"#8a3a55",false));
+  } else if(type==="frog"){
+    x.beginPath(); x.moveTo(-18,10); x.quadraticCurveTo(0,28,18,10); x.stroke();
+  } else {
+    if(type==="koala") oval(0,7,11,15,"#4a3f4a",false);
+    else if(["cat","dog","fox","panda","tiger","lion","hamster"].includes(type)) oval(0,7,6,4.5,"#4a332c",false);
+    const m = type==="koala" ? 24 : 12;
+    x.beginPath(); x.moveTo(-8,m); x.quadraticCurveTo(-4,m+6,0,m); x.quadraticCurveTo(4,m+6,8,m); x.stroke();
+  }
+  if(type==="reindeer") oval(0,7,7,6,"#e5484d",false);
+  if(type==="snowman"){
+    x.fillStyle="#ff5c6c";
+    round(x,-38,32,76,16,8); x.fill(); x.stroke(); round(x,12,40,16,32,6); x.fill(); x.stroke();
+    if(!hat){ x.fillStyle="#2b2b33"; round(x,-26,-68,52,30,6); x.fill(); round(x,-38,-42,76,10,5); x.fill(); }
+  }
+  // 모자
+  if(hat==="santa"){
+    x.beginPath(); x.moveTo(-34,-34); x.quadraticCurveTo(-4,-86,40,-58); x.lineTo(34,-34); x.closePath(); x.fillStyle="#e5484d"; x.fill(); x.stroke();
+    round(x,-40,-42,80,17,8); x.fillStyle="#fff"; x.fill(); x.stroke(); oval(42,-55,10,10,"#fff");
+  }
+  if(hat==="grad"){
+    round(x,-25,-48,50,18,5); x.fillStyle="#22222c"; x.fill(); x.stroke();
+    x.beginPath(); x.moveTo(0,-72); x.lineTo(48,-54); x.lineTo(0,-38); x.lineTo(-48,-54); x.closePath(); x.fill(); x.stroke();
+    x.save(); x.strokeStyle="#ffd23f"; x.beginPath(); x.moveTo(0,-54); x.lineTo(34,-48); x.lineTo(34,-28); x.stroke(); x.restore(); oval(34,-26,4,6,"#ffd23f",false);
+  }
+  if(hat==="party"){
+    tri([[-22,-37],[6,-84],[26,-39]],"#6c8cff"); oval(6,-85,8,8,"#ffd23f");
+    [[-4,-50],[10,-62],[13,-47]].forEach(([a,b])=>oval(a,b,4,4,"#fff",false));
+  }
+  if(hat==="band"){ x.fillStyle="#3b6fe0"; round(x,-46,-35,92,13,6); x.fill(); x.stroke(); oval(0,-29,5,5,"#fff",false); }
+  if(hat==="wreath") [[-34,-32],[-18,-42],[0,-45],[18,-42],[34,-32]].forEach(([a,b],i)=>shape(x,"flower",a,b,11,i%2?"#ffffff":"#ff8fb1"));
+  // 손에 든 것과 손
+  if(item==="heart") shape(x,"heart",0,54,21,"#ff6f8d","#6b5048");
+  if(item==="star") shape(x,"star",0,54,23,"#ffd23f","#6b5048");
+  if(item==="flower") shape(x,"flower",0,55,22,"#ff9fbc");
+  if(item==="gift"){ x.fillStyle="#4fbf73"; round(x,-19,42,38,30,4); x.fill(); x.stroke(); x.fillStyle="#ffd23f"; x.fillRect(-4,44,8,26); x.fillRect(-17,52,34,7); }
+  if(item==="melon"){ x.beginPath(); x.moveTo(-25,45); x.lineTo(25,45); x.quadraticCurveTo(0,88,-25,45); x.fillStyle="#ff5c6c"; x.fill(); x.strokeStyle="#3f9b52"; x.stroke(); x.strokeStyle="#6b5048"; [-8,2,10].forEach((a,j)=>oval(a,52+(j%2)*5,2,3,"#222",false)); }
+  if(item==="maple") leaf(x,0,54,24,"#d9482b",0);
+  if(item==="ball"){ oval(0,56,20,20,"#ff6b57"); x.beginPath(); x.moveTo(-19,52); x.quadraticCurveTo(0,62,19,52); x.moveTo(0,36); x.quadraticCurveTo(10,56,0,76); x.stroke(); }
+  if(item==="note"){ x.beginPath(); x.moveTo(-5,64); x.lineTo(-5,36); x.lineTo(17,31); x.lineTo(17,58); x.stroke(); oval(-13,65,10,8,"#6c5ce7"); oval(9,59,10,8,"#6c5ce7"); }
+  if(item==="balloon"){ x.beginPath(); x.moveTo(27,52); x.quadraticCurveTo(48,30,48,10); x.stroke(); oval(50,-8,16,20,"#ff6f8d"); }
+  if(item==="book"){ x.fillStyle="#8fc4e8"; round(x,-24,40,48,30,4); x.fill(); x.stroke(); x.beginPath(); x.moveTo(0,40); x.lineTo(0,70); x.stroke(); }
+  [-1,1].forEach(d=>oval(d*27,52,10,9,body));
+  [-1,1].forEach(d=>oval(d*18,81,13,7,type==="chick"||type==="penguin"?"#ff9f43":body));
+  x.restore();
+}
+
+/* ---------- 귀여운 장식 (흰 테두리 + 통통한 색 + 광택) ---------- */
+// 도형 만들기: 타원, 둥근 네모, 선 경로
+function Oval(a,b,w,h,t=0){ const p=new Path2D(); p.ellipse(a,b,w,h,t,0,7); return p; }
+function Box(a,b,w,h,r){ const p=new Path2D(); p.moveTo(a+r,b); p.arcTo(a+w,b,a+w,b+h,r); p.arcTo(a+w,b+h,a,b+h,r); p.arcTo(a,b+h,a,b,r); p.arcTo(a,b,a+w,b,r); p.closePath(); return p; }
+function Line(d){ return new Path2D(d); }
+function HEART(a,b,r){ return Line(`M${a} ${b+r}C${a-r*1.7} ${b} ${a-r} ${b-r*1.3} ${a} ${b-r*.45}C${a+r} ${b-r*1.3} ${a+r*1.7} ${b} ${a} ${b+r}Z`); }
+function STAR(a,b,R,q=.55){ const p=new Path2D(); for(let i=0;i<10;i++){ const t=i*Math.PI/5-Math.PI/2, d=i%2?R*q:R; p.lineTo(a+Math.cos(t)*d,b+Math.sin(t)*d); } p.closePath(); return p; }
+// 색을 밝게(+)·어둡게(-)
+function mix(c,v){
+  const n=parseInt(c.slice(1,7),16), to=v>0?255:0, q=Math.abs(v);
+  return "#"+[16,8,0].map(z=>Math.round(((n>>z)&255)*(1-q)+to*q).toString(16).padStart(2,"0")).join("");
+}
+
+function cuteParts(kind,c){
+  const light=mix(c,.55), dark=mix(c,-.25), green="#7ccf7a", white="#fffdfb", gold="#ffd54a", pink="#ff9fbc";
+  // [도형, 색] 순서대로 쌓습니다. 색 뒤에 true 를 붙이면 선으로만 그립니다.
+  switch(kind){
+    case "heart": return [[HEART(0,4,44),c]];
+    case "hearts": return [[HEART(-14,6,32),c],[HEART(26,-18,20),light]];
+    case "star": return [[STAR(0,4,54,.6),c]];
+    case "cloud": return [[Line("M-34 28C-66 28-60-14-30-10C-28-48 26-48 30-14C62-22 68 28 34 28Z"),c]];
+    case "sun": return [...[0,1,2,3,4,5,6,7].map(i=>[Oval(Math.cos(i*.785)*43,Math.sin(i*.785)*43,11,7,i*.785),mix(c,.25)]),[Oval(0,0,35,35),c]];
+    case "moon": return [[Line("M12-48C-40-52-64 8-30 36C-4 58 34 50 46 26C14 36-14 18-14-8C-14-26-2-42 12-48Z"),c],[STAR(30,-22,13),light]];
+    case "drop": return [[Line("M0-50C16-26 38-4 38 16C38 62-38 62-38 16C-38-4-16-26 0-50Z"),c]];
+    case "daisy": return [...[0,1,2,3,4,5,6,7].map(i=>[Oval(Math.cos(i*.785)*31,Math.sin(i*.785)*31,19,13,i*.785),c]),[Oval(0,0,26,26),gold]];
+    case "clover": return [[Line("M4 8Q10 36 30 52"),"#4f9a55",true],...[0,1,2,3].map(i=>{ const t=i*1.5708+.785; return [Oval(Math.cos(t)*24,Math.sin(t)*24-4,25,22,t),c]; })];
+    case "rainbow": return [[Line("M-48 22C-48-42 48-42 48 22L32 22C32-20-32-20-32 22Z"),"#ff8fab"],[Line("M-32 22C-32-20 32-20 32 22L18 22C18-4-18-4-18 22Z"),"#ffd54a"],[Line("M-18 22C-18-4 18-4 18 22Z"),"#8fd0ff"],[Oval(-42,26,20,13),white],[Oval(42,26,20,13),white]];
+    case "cherry": return [[Line("M-22 6Q-10-28 14-42Q18-14 24 10"),"#6b8f45",true],[Oval(30,-40,17,9,-.3),green],[Oval(-24,24,25,24),c],[Oval(26,28,24,23),c]];
+    case "peach": return [[Line("M0-24C-60-44-58 46 0 46C58 46 60-44 0-24Z"),c],[Oval(14,-35,19,10,-.45),green]];
+    case "strawberry": return [[Line("M0 50C-58 14-46-36 0-24C46-36 58 14 0 50Z"),c],[Line("M0-20L-28-30L-9-30L-6-48L4-33L22-44L12-28L30-26Z"),green]];
+    case "lemon": return [[Line("M-52 4C-36-44 34-44 50-4C58 0 56 8 48 10C32 46-34 46-48 14C-58 14-58 6-52 4Z"),c],[Oval(26,-34,16,8,-.4),green]];
+    case "toast": return [[Line("M-38-10C-60-26-38-46 0-40C38-46 60-26 38-10L38 38Q38 46 28 46L-28 46Q-38 46-38 38Z"),dark],[Line("M-30-10C-46-22-28-36 0-32C28-36 46-22 30-10L30 36L-30 36Z"),c]];
+    case "pudding": return [[Oval(0,36,54,12),white],[Line("M-30-24L30-24L42 34Q0 46-42 34Z"),c],[Line("M-30-24L30-24L34-6Q24 6 16-6Q6 10-4-4Q-14 10-22-4Q-30 4-34-6Z"),"#b9733a"],[Oval(0,-32,11,10),"#ff5468"]];
+    case "cupcake": return [[Line("M-34 10L34 10L24 50L-24 50Z"),"#8fd0ff"],[Line("M-42 14C-56-4-34-20-24-14C-30-36 8-48 16-24C38-32 56 0 40 14Z"),c],[Oval(2,-38,10,10),"#ff5468"]];
+    case "donut": return [[Oval(0,4,48,44),"#eeb46a"],[Line("M-44 0C-44-52 44-52 44 0C44 16 34 8 28 20C20 30 14 14 4 22C-6 32-12 16-22 22C-32 30-32 10-40 14Z"),c],[Oval(0,0,14,12),"#fff6ea"]];
+    case "macaron": return [[Box(-46,2,92,30,15),c],[Box(-42,-2,84,12,6),white],[Box(-46,-34,92,36,18),c]];
+    case "boba": return [[Line("M6-28L18-54"),"#ff7f9d",true],[Line("M-32-20L32-20L24 48Q0 56-24 48Z"),c],[Box(-38,-32,76,14,7),white],...[[-13,34],[2,40],[15,32],[-3,27]].map(([a,b])=>[Oval(a,b,6,6),"#5a3a2a"])];
+    case "milk": return [[Line("M-28-22L0-46L28-22Z"),light],[Box(-10,-52,20,12,3),c],[Box(-28,-22,56,70,8),white],[Box(-28,24,56,24,6),c]];
+    case "icecream": return [[Line("M-26 6L26 6L0 54Z"),"#e8b066"],[Oval(0,-14,33,30),c],[Box(-34,0,68,14,7),c],[Oval(8,-44,9,9),"#ff5468"]];
+    case "lolli": return [[Box(-4,8,8,46,3),white],[Oval(0,-12,37,37),c],[Line("M0-12C10-14 10 2-2 0C-18-4-10-30 8-30C32-28 30 12 2 16C-24 18-32-8-24-24"),white,true],[Line("M-16 28L0 34L16 28L10 40L0 34L-10 40Z"),gold]];
+    case "candy": return [[Line("M-28 0L-56-22Q-50 0-56 22Z"),light],[Line("M28 0L56-22Q50 0 56 22Z"),light],[Oval(0,0,34,29),c]];
+    case "bear": return [[Oval(-32,-30,18,18),c],[Oval(32,-30,18,18),c],[Oval(0,4,46,42),c],[Oval(-32,-30,8,8),light],[Oval(32,-30,8,8),light],[Oval(0,20,19,14),light]];
+    case "bunny": return [[Oval(-18,-36,13,30,-.15),c],[Oval(18,-36,13,30,.15),c],[Oval(0,12,42,36),c],[Oval(-18,-38,5,18,-.15),pink],[Oval(18,-38,5,18,.15),pink]];
+    case "cat": return [[Line("M-44-4L-40-46L-10-28Z"),c],[Line("M44-4L40-46L10-28Z"),c],[Oval(0,8,46,38),c],[Line("M-35-16L-34-34L-20-27Z"),pink],[Line("M35-16L34-34L20-27Z"),pink]];
+    case "chick": return [[Line("M-4-36Q-10-56 6-52Q10-50 2-38"),c],[Oval(0,8,44,42),c],[Oval(-40,20,12,18,.5),mix(c,-.08)],[Oval(40,20,12,18,-.5),mix(c,-.08)]];
+    case "paw": return [[Line("M-30 30C-36 4-14-6 0-4C14-6 36 4 30 30C24 48 10 36 0 36C-10 36-24 48-30 30Z"),c],...[[-36,-10,-.4],[-14,-30,-.1],[14,-30,.1],[36,-10,.4]].map(([a,b,t])=>[Oval(a,b,11,14,t),c])];
+    case "bow": return [[Line("M-6 6L-34 48L-20 42L-14 52L4 10Z"),mix(c,-.12)],[Line("M6 6L34 48L20 42L14 52L-4 10Z"),mix(c,-.12)],[Line("M-6-4C-26-38-62-34-56-6C-60 24-28 28-6 6Z"),c],[Line("M6-4C26-38 62-34 56-6C60 24 28 28 6 6Z"),c],[Box(-13,-14,26,28,11),c]];
+    case "crown": return [[Line("M-48 30L-56-24L-25-2L0-40L25-2L56-24L48 30Z"),c],[Box(-50,26,100,16,7),mix(c,-.12)],[Oval(-56,-26,8,8),white],[Oval(0,-42,9,9),white],[Oval(56,-26,8,8),white],[HEART(0,10,11),"#ff6f8d"],[Oval(-28,16,6,6),"#8fd0ff"],[Oval(28,16,6,6),"#8fd0ff"]];
+    case "tiara": return [[Line("M-58 26Q-40 4-26 8Q-18-4-12-4L0-38L12-4Q18-4 26 8Q40 4 58 26Q0 12-58 26Z"),c],[HEART(0,-4,11),"#ff8fab"],[Oval(-32,11,6,6),"#8fe0ee"],[Oval(32,11,6,6),"#8fe0ee"],[Oval(0,-42,6,6),white]];
+    case "hglasses": return [[Line("M-10-6Q0-16 10-6M-52-4L-66-14M52-4L66-14"),c,true],[HEART(-31,2,26),c],[HEART(31,2,26),c],[HEART(-31,2,16),"#ffd6e0"],[HEART(31,2,16),"#ffd6e0"]];
+    case "sglasses": return [[Line("M-10 0Q0-10 10 0M-52-2L-66-12M52-2L66-12"),c,true],[STAR(-31,2,32,.62),c],[STAR(31,2,32,.62),c],[STAR(-31,2,18,.62),"#fff3c4"],[STAR(31,2,18,.62),"#fff3c4"]];
+    case "rglasses": return [[Line("M-8-4Q0-14 8-4M-54-4L-66-14M54-4L66-14"),c,true],[Oval(-31,2,24,24),c],[Oval(31,2,24,24),c],[Oval(-31,2,17,17),"#dff3ff"],[Oval(31,2,17,17),"#dff3ff"]];
+    case "shades": return [[Line("M-8-12Q0-18 8-12M-56-14L-68-20M56-14L68-20"),c,true],[Line("M-58-18L-6-18Q-6 22-30 22Q-56 20-58-18Z"),c],[Line("M58-18L6-18Q6 22 30 22Q56 20 58-18Z"),c],[Line("M-46-10L-34-10L-48 6Z"),white],[Line("M18-10L30-10L16 6Z"),white]];
+    case "blush": return [[Oval(-42,0,24,15),light],[Oval(42,0,24,15),light],...[-42,42].flatMap(a=>[-10,1,12].map(d=>[Line(`M${a+d} -6L${a+d-7} 7`),c,true]))];
+    case "hblush": return [[HEART(-44,0,20),c],[HEART(44,0,20),c]];
+    case "bunnyband": return [[Oval(-24,-12,13,36,-.22),c],[Oval(24,-12,13,36,.22),c],[Oval(-24,-14,5,23,-.22),pink],[Oval(24,-14,5,23,.22),pink],[Line("M-56 46C-40 12 40 12 56 46L44 46C30 26-30 26-44 46Z"),pink]];
+    case "catband": return [[Line("M-52 22L-44-32L-10 8Z"),c],[Line("M52 22L44-32L10 8Z"),c],[Line("M-40 8L-37-16L-22 4Z"),pink],[Line("M40 8L37-16L22 4Z"),pink],[Line("M-58 40C-40 0 40 0 58 40L48 40C34 14-34 14-48 40Z"),c]];
+    case "wreath": return [[Line("M-58 24Q0-24 58 24"),"#6fbf6a",true],...[[-52,18],[-28,1],[0,-5],[28,1],[52,18]].flatMap(([a,b],i)=>[...[0,1,2,3,4].map(j=>[Oval(a+Math.cos(j*1.257)*9,b+Math.sin(j*1.257)*9,8,8),i%2?white:c]),[Oval(a,b,6,6),gold]])];
+    case "partyhat": return [[Line("M0-44L34 40Q0 54-34 40Z"),c],...[[-6,-8],[10,14],[-14,26],[4,36]].map(([a,b])=>[Oval(a,b,5,5),white]),[Oval(0,-46,11,11),pink]];
+    case "wand": return [[Line("M-44 46L4-4L14 6L-34 56Z"),"#ff8fab"],[STAR(18,-18,36,.6),c],[STAR(-32,-26,11,.5),light],[STAR(46,26,9,.5),light]];
+    case "camera": return [[Box(-24,-38,34,18,5),dark],[Box(-52,-26,104,70,16),c],[Oval(0,10,27,27),white],[Oval(0,10,18,18),"#4a4a66"],[Oval(-7,3,6,6),white],[HEART(36,-10,8),white]];
+    case "gem": return [[Line("M-30-34L30-34L52-10L0 46L-52-10Z"),c],[Line("M-30-34L-18-10L0-34L18-10L30-34"),white,true],[Line("M-52-10L52-10M-18-10L0 46L18-10"),white,true]];
+    case "note": return [[Line("M-14 24L-14-28L32-40L32 14L24 14L24-24L-6-16L-6 24Z"),c],[Oval(-23,28,17,13,-.3),c],[Oval(22,18,17,13,-.3),c]];
+    case "balloon": return [[Line("M0 24Q14 38 0 56"),"#8a7a72",true],[HEART(0,-12,40),c],[Line("M0 26L-8 34L8 34Z"),c]];
+    case "gift": return [[Box(-40,-10,80,56,9),c],[Box(-46,-24,92,20,8),light],[Box(-8,-24,16,70,2),"#ff7f9d"],[Line("M0-24C-10-50-40-44-30-28Z"),"#ff7f9d"],[Line("M0-24C10-50 40-44 30-28Z"),"#ff7f9d"]];
+    case "apple": return [[Line("M0-18C-22-38-54-22-50 10C-46 40-20 52 0 40C20 52 46 40 50 10C54-22 22-38 0-18Z"),c],[Line("M0-20Q-2-38 8-46"),"#7a5230",true],[Oval(22,-36,16,8,-.45),green]];
+    case "tangerine": return [[Oval(0,8,46,40),c],[Oval(12,-32,18,9,-.4),green],[Oval(-4,-30,7,6),"#6b8f45"]];
+    case "watermelon": return [[Line("M0-48L52 30Q0 56-52 30Z"),"#4fae5a"],[Line("M0-40L43 26Q0 46-43 26Z"),white],[Line("M0-35L37 22Q0 39-37 22Z"),c],...[[-22,17],[22,17],[0,-18]].map(([a,b])=>[Oval(a,b,2.5,4),"#3a2a2a"])];
+    case "grape": return [[Line("M0-30Q0-44 12-50"),"#7a5230",true],[Oval(-19,-36,17,10,.3),green],...[[-27,-12],[0,-16],[27,-12],[-15,10],[15,10],[0,32]].map(([a,b])=>[Oval(a,b,18,18),c])];
+    case "banana": return [[Line("M-44-30L-32-36Q-26 14 46 8Q56 12 50 24Q6 56-28 30Q-50 10-44-30Z"),c],[Line("M-44-30L-46-42L-34-44L-32-36Z"),"#8a6a3a"]];
+    case "pineapple": return [...[[-18,-.6],[0,0],[18,.6]].map(([a,t])=>[Oval(a*.8,-36,8,19,t),green]),[Oval(0,14,34,39),c],[Line("M-28-8L22 40M-32 16L4 50M-10-22L32 22M28-8L-22 40M32 16L-4 50M10-22L-32 22"),mix(c,-.22),true]];
+    case "kiwi": return [[Oval(0,4,48,45),"#8a6a3a"],[Oval(0,4,40,37),c],[Oval(0,4,21,20),"#fbfbe0"],...[0,1,2,3,4,5,6,7,8,9].map(i=>[Oval(Math.cos(i*.628)*27,4+Math.sin(i*.628)*25,2.2,3.5,i*.628+1.57),"#2f2a1a"])];
+    case "blueberry": return [...[[-22,10,27],[24,16,23],[8,-20,22]].map(([a,b,q])=>[Oval(a,b,q,q),c]),[STAR(8,-28,8,.5),mix(c,-.3)],[STAR(24,6,8,.5),mix(c,-.3)],[Oval(-24,-22,15,8,-.6),green]];
+    case "pear": return [[Line("M0-32C22-32 14-6 34 8C58 26 40 50 0 48C-40 50-58 26-34 8C-14-6-22-32 0-32Z"),c],[Line("M0-32Q0-44 9-50"),"#7a5230",true],[Oval(20,-40,13,7,-.4),green]];
+    case "chamoe": return [[Oval(0,4,44,48),c],...[-26,-9,9,26].map(a=>[Line(`M${a*.3}-40Q${a*1.6} 4 ${a*.3} 48`),"#fffdfb",true]),[Oval(0,-46,8,7),"#6b8f45"]];
+    case "persimmon": return [[Oval(0,8,48,40),c],...[0,1,2,3].map(i=>[Oval(Math.cos(i*1.571+.785)*14,-30+Math.sin(i*1.571+.785)*6,15,8,i*1.571+.785),"#5b8f3a"]),[Box(-4,-46,8,14,3),"#7a5230"]];
+    case "avocado": return [[Line("M0-48C24-48 24-18 36-2C58 30 34 50 0 50C-34 50-58 30-36-2C-24-18-24-48 0-48Z"),c],[Line("M0-37C16-37 17-13 27 2C43 26 26 40 0 40C-26 40-43 26-27 2C-17-13-16-37 0-37Z"),"#e8efa0"],[Oval(0,17,17,17),"#9a623a"]];
+    case "carrot": return [...[[-14,-.6],[0,0],[14,.6]].map(([a,t])=>[Oval(a,-37,7,17,t),green]),[Line("M-30-20Q0-34 30-20Q22 20 4 50Q0 55-4 50Q-22 20-30-20Z"),c],[Line("M12 18L24 14M-22 24L-12 27"),mix(c,-.3),true]];
+    case "tomato": return [[Oval(0,8,48,41),c],[STAR(0,-31,23,.38),"#4f9a45"],[Box(-4,-50,8,16,3),"#4f9a45"]];
+    case "eggplant": return [[Line("M10-30C40-20 52 26 22 42C-8 58-48 40-42 14C-36-4-14 4-4-14Q2-28 10-30Z"),c],[Line("M-6-18L2-36L18-40L34-30L30-12L20-24L10-12L6-24Z"),"#5b8f3a"],[Line("M18-38Q22-50 34-50"),"#5b8f3a",true]];
+    case "corn": return [[Oval(0,-4,27,46),c],[Line("M-14-40L-14 30M0-48L0 30M14-40L14 30M-24-24L24-24M-27-6L27-6M-26 12L26 12"),mix(c,-.18),true],[Line("M-6 50C-44 36-46 0-32-18C-28 14-12 28 6 38Z"),green],[Line("M6 50C44 36 46 0 32-18C28 14 12 28-6 38Z"),"#6fbf5f"]];
+    case "broccoli": return [[Line("M-16 8L16 8L20 46Q0 54-20 46Z"),"#b9dc8a"],...[[-30,4,22],[30,4,22],[-17,-22,24],[18,-22,24],[0,0,29]].map(([a,b,q])=>[Oval(a,b,q,q),c])];
+    case "pumpkin": return [[Box(-6,-46,12,22,4),"#5b8f3a"],...[[-26,23],[26,23],[0,28]].map(([a,w])=>[Oval(a,10,w,36),c])];
+    case "cabbage": return [[Oval(0,6,48,44),mix(c,-.12)],[Line("M0 48C-40 36-46-8-28-28C-12-10 4 6 0 48Z"),mix(c,.2)],[Line("M0 48C40 36 46-8 28-28C12-10-4 6 0 48Z"),mix(c,.2)],[Oval(0,8,29,32),mix(c,.4)]];
+    case "chili": return [[Line("M-30-24C-10-36 8-26 6-4C10 20 26 36 48 40C20 58-22 44-32 8C-36-6-38-18-30-24Z"),c],[Line("M-34-22Q-24-40-6-30Q-18-28-22-18Z"),"#4f9a45"],[Line("M-24-32Q-28-46-42-48"),"#4f9a45",true]];
+    case "paprika": return [[Box(-5,-48,10,22,4),"#4f9a45"],[Line("M-40-16C-30-34-10-30 0-22C10-30 30-34 40-16C50 8 36 46 18 46Q8 48 0 40Q-8 48-18 46C-36 46-50 8-40-16Z"),c],[Line("M-12-16Q-20 12-10 36M12-16Q20 12 10 36"),mix(c,-.2),true]];
+    case "radish": return [...[[-20,-.6],[0,0],[20,.6]].map(([a,t])=>[Oval(a,-34,10,22,t),green]),[Line("M-28-14Q0-28 28-14C36 16 18 40 4 46L0 54L-4 46C-18 40-36 16-28-14Z"),c],[Line("M-28-14Q0-28 28-14Q29-4 30-1Q0-14-30-1Q-29-4-28-14Z"),"#cdeaa8"]];
+    case "onion": return [[Line("M0-42C8-22 48-14 46 14C44 40 22 46 0 46C-22 46-44 40-46 14C-48-14-8-22 0-42Z"),c],[Line("M0-38Q-30-4-14 44M0-38Q30-4 14 44"),mix(c,-.22),true],[Line("M-8-40L-4-52L0-44L6-54L8-40Z"),"#9a7a4a"]];
+    case "potato": return [[Line("M-44 2C-46-30-12-44 16-36C46-28 54 6 38 28C20 52-42 40-44 2Z"),c],...[[-26,-14],[24,-18],[30,20],[-18,26]].map(([a,b])=>[Oval(a,b,3.5,2.5),mix(c,-.3)])];
+    case "sweetpotato": return [[Line("M-52 16C-40-14-10-34 22-32Q48-28 54-18Q40-12 38 8C28 38-22 42-52 16Z"),c],[Line("M-30-2L-20-6M22-16L32-12M-8 24L4 24"),mix(c,.4),true]];
+    case "mushroom": return [[Box(-20,-4,40,52,16),"#fbe9cf"],[Line("M-50 4C-46-58 46-58 50 4Q0 16-50 4Z"),c],[Oval(-24,-18,8,7),white],[Oval(6,-32,9,8),white],[Oval(30,-12,7,6),white]];
+    case "peas": return [[Line("M-54-8Q0 2 54-12Q36 44-6 40Q-42 36-54-8Z"),mix(c,-.15)],...[-27,0,27].map(a=>[Oval(a,3,16,16),mix(c,.2)]),[Line("M52-10Q56-26 44-34"),"#4f9a45",true]];
+    case "cucumber": return [[Line("M-42 26C-52 8 14-52 36-42C58-28 0 40-24 46Q-36 46-42 26Z"),c],[Line("M-30 22Q-6-10 28-30"),mix(c,.45),true],...[[-14,26],[4,10],[20,-4],[-2,-10],[-22,8]].map(([a,b])=>[Oval(a,b,2.2,2.2),mix(c,-.3)]),[STAR(37,-41,9,.5),"#ffd54a"]];
+  }
+  return [];
+}
+// 얼굴 위치 [가로, 세로, 크기]
+// 중심(X,Y)과 크기 r 로 귀여운 그림 그리기
+function drawCuteAt(x,who,X,Y,r){
+  x.save(); x.translate(X,Y); x.scale(r/52,r/52);
+  drawCute(x,{ s:{kind:who.cute, c:who.c, face:who.face} });
+  x.restore();
+}
+// 바탕에 옅게 흩뿌리는 과일·채소 무늬
+function drawTile(x,F,L){
+  if(!F.tile) return;
+  x.save(); x.globalAlpha = .3;
+  const step = 112;
+  for(let j=0,y=20;y<L.h+40;y+=step,j++) for(let X=(j%2)*step/2+10;X<L.w+40;X+=step){
+    if(y > slots(L)[3].y+L.ph && Math.abs(X-L.w/2) < 230) continue;   // 글자 자리는 비움
+    x.save(); x.translate(X,y); x.rotate((j%2?1:-1)*.3); drawCuteAt(x,{cute:F.tile, c:F.tileColor},0,0,22); x.restore();
+  }
+  x.restore();
+}
+function drawCute(x,k){
+  const {kind,c,face} = k.s, parts = cuteParts(kind,c);
+  x.lineJoin = x.lineCap = "round";
+  // 1) 스티커처럼 두꺼운 흰 테두리와 그림자
+  x.strokeStyle = x.fillStyle = "#fff"; x.lineWidth = 14;
+  parts.forEach(([p,,open])=>{ x.lineWidth = open?17:14; x.stroke(p); if(!open) x.fill(p); });
+  x.shadowColor = "transparent";
+  parts.forEach(([p,,open])=>{ x.lineWidth = open?17:12; x.stroke(p); if(!open) x.fill(p); });
+  // 2) 색 채우기 + 위쪽 광택 + 가는 외곽선
+  parts.forEach(([p,col,open])=>{
+    if(open){ x.strokeStyle = col==="#fffdfb" ? "#ffffff" : col; x.lineWidth = 5; x.stroke(p); return; }
+    x.fillStyle = col; x.fill(p);
+    const g = x.createLinearGradient(-20,-52,20,48);
+    g.addColorStop(0,"#ffffff88"); g.addColorStop(.45,"#ffffff00"); g.addColorStop(1,"#00000014");
+    x.fillStyle = g; x.fill(p);
+    x.strokeStyle = mix(col,-.38)+"99"; x.lineWidth = 2; x.stroke(p);
+  });
+  // 3) 얼굴
+  const f = face && FACES[kind];
+  if(f){
+    x.save(); x.translate(f[0],f[1]); x.scale(f[2],f[2]); x.fillStyle = x.strokeStyle = "#4a2f2a"; x.lineWidth = 3;
+    [-1,1].forEach(d=>{
+      if(kind==="moon"){ x.stroke(Line(`M${d*13-6} -1Q${d*13} 5 ${d*13+6} -1`)); }
+      else { x.fill(Oval(d*13,-2,4,5)); x.fillStyle="#fff"; x.fill(Oval(d*13+1.5,-4,1.6,1.8)); x.fillStyle="#4a2f2a"; }
+      x.fillStyle="#ff7f9d77"; x.fill(Oval(d*22,8,7,4.5)); x.fillStyle="#4a2f2a";
+    });
+    if(kind==="chick"){ x.fillStyle="#ff9f43"; x.fill(Line("M-7 5L7 5L0 13Z")); }
+    else x.stroke(Line("M-7 6Q-3.5 12 0 6Q3.5 12 7 6"));
+    x.restore();
+  }
+  k.hw = 62; k.hh = 58;
+}
+// 여러 모양 말풍선
+function drawTalk(x,k){
+  const {shape:kind,c,text} = k.s;
+  x.font = fnt(38);
+  const tw = x.measureText(text).width, w = Math.max(64,tw/2+28);
+  let body;
+  if(kind==="oval") body = Oval(0,0,w+4,40);
+  if(kind==="square") body = Box(-w,-36,w*2,72,20);
+  if(kind==="heart") body = Line(`M0 56C${-w*1.9} 4 ${-w} -72 0 -34C${w} -72 ${w*1.9} 4 0 56Z`);
+  if(kind==="cloud" || kind==="spiky"){
+    body = new Path2D(); const n = 14;
+    body.moveTo(w,0);
+    for(let i=1;i<=n;i++){
+      const a=i*6.2832/n, m=(i-.5)*6.2832/n, q = kind==="cloud" ? 1.28 : 1.36;
+      if(kind==="cloud") body.quadraticCurveTo(Math.cos(m)*w*q,Math.sin(m)*42*q,Math.cos(a)*w,Math.sin(a)*42);
+      else { body.lineTo(Math.cos(m)*w*q,Math.sin(m)*42*q); body.lineTo(Math.cos(a)*w*.96,Math.sin(a)*40); }
+    }
+    body.closePath();
+  }
+  const tail = Line("M-30 28L-44 60L-6 34Z"), withTail = kind==="oval"||kind==="square";
+  x.lineJoin="round"; x.strokeStyle="#fff"; x.lineWidth=14; x.stroke(body); if(withTail) x.stroke(tail);
+  x.shadowColor="transparent";
+  x.strokeStyle="#4a3a3a"; x.lineWidth=5; x.stroke(body); if(withTail) x.stroke(tail);
+  x.fillStyle=c; x.fill(body); if(withTail) x.fill(tail);
+  x.fillStyle = ["#141414","#3b82f6","#9b6cf0"].includes(c) ? "#fff" : "#3a2a2a"; x.fillText(text,0,kind==="heart"?-6:2);
+  k.hw = w*1.3; k.hh = 58;
+}
+
+/* ---------- 감성 스티커 ---------- */
+function drawFancy(x,k){
+  const {type,c,text,kind} = k.s;
+  const box = (w,h)=>{ k.hw=w; k.hh=h; };
+  const path = d=>x.stroke(new Path2D(d));
+  const fill = (d,col)=>{ x.fillStyle=col; x.fill(new Path2D(d)); };
+  const light = ["#ffffff","#ffd23f","#fff3a8"].includes(c);
+  const noShadow = ()=>x.shadowColor="transparent";
+  if(type==="doodle"){                 // 펜으로 그린 듯한 선 그림
+    const D = {
+      flower:"M0-12C-12-46 26-46 12-10C46-24 46 18 12 8C28 40-14 46-6 14C-32 40-52 2-14 0C-48-20-18-46 0-12ZM0-5A5 5 0 1 0 1-5",
+      star:"M0-44L11-13L44-14L18 7L28 40L0 21L-28 40L-18 7L-44-14L-11-13Z",
+      smile:"M0-42C56-44 56 44 0 42C-56 44-56-44 4-42M-15-14L-15-6M15-14L15-6M-21 11Q0 32 21 11",
+      bolt:"M10-46L-22 4L-1 4L-10 46L24-10L2-10Z",
+      bang:"M-14-36L-10 8M-9 28L-9 30M16-40L14 8M13 28L13 30",
+      zzz:"M-44 14L-20 14L-44 40L-20 40M-8-10L10-10L-8 10L10 10M22-38L40-38L22-18L40-18",
+      loveline:"M-62 18C-40 30-18 22-6 6C-24-10-22-30-8-28C0-27 2-18 2-14C6-28 26-32 26-16C26-2 8 8-6 6C14 26 40 22 62 8",
+      sun:"M0-18C24-18 24 20 0 19C-24 20-24-18 0-18M0-30L0-46M0 31L0 46M-30 0L-46 0M30 0L46 0M-22-22L-33-33M22-22L33-33M-22 22L-33 33M22 22L33 33",
+      note:"M-18 26C-40 14-42 44-22 40C-16 38-16 32-18 26L-12-32L32-42L28 18C6 6 4 36 24 32C30 30 30 24 28 18",
+      leaf:"M-44 40C-30 20-10 4 40-38M-20 17C-44 4-30-16-18-10C-10-6-12 8-20 17M4-4C-8-32 16-38 20-28C24-18 16-8 4-4M-6 6C18-4 34 12 24 18C14 24 2 16-6 6",
+      heart:"M0 36C-58 2-52-42-22-40C-8-39-1-28 0-18C3-32 14-42 30-38C58-28 46 8 4 40",
+      hearts:"M-14 30C-56 6-50-28-30-28C-20-28-15-20-14-12C-10-24 0-30 10-26C32-14 16 14-10 33M28-12C8-24 14-46 26-44C32-43 34-38 33-33C38-44 50-46 54-36C58-22 44-14 29-9",
+      crown:"M-46 26L-54-24L-24 0L-2-36L22 0L52-26L44 24C14 30-18 30-46 26M-42 40C-12 45 16 44 42 39",
+      halo:"M-48 0C-46-22 46-24 48-2C50 18-44 22-48 2C-48-8-34-14-18-16",
+      ears:"M-24 40C-48 6-56-44-34-46C-14-46-10 2-8 36M12 36C12 0 22-48 42-44C62-36 40 14 24 40",
+      catears:"M-58 24C-52-6-44-22-38-28C-28-18-18-8-12 4M12 4C20-10 28-20 40-28C48-14 54 4 58 24",
+      whisker:"M-20-8L-58-18M-20 4L-60 5M-20 15L-56 28M20-8L58-18M20 4L60 5M20 15L56 28M-8-4Q0-10 8-4Q0 6-8-4",
+      circle:"M22-36C-30-52-62-14-48 14C-32 46 40 46 52 8C62-24 26-46-18-38",
+      arrow:"M-52 30C-34-22 10-34 48-8M48-8L24-10M48-8L42-32",
+      shine:"M-30 24L-48 10M-14 4L-22-22M8-2L12-30",
+      sparkles:"M-18-30Q-15-6 8-3Q-15 0-18 24Q-21 0-44-3Q-21-6-18-30ZM28-42Q30-28 42-26Q30-24 28-10Q26-24 14-26Q26-28 28-42ZM30 8Q32 22 46 24Q32 26 30 40Q28 26 14 24Q28 22 30 8Z",
+      underline:"M-60 2C-24-8 24-10 60-4M-44 14C-12 7 18 6 46 10",
+      swirl:"M-52 20C-30 30-4 14-12-4C-22-22-40-2-24 12C0 32 34 8 26-14C18-30 4-10 20 0C32 8 46 0 54-14",
+      wings:"M-10 4C-24-34-52-34-62-26C-48-22-52-16-56-12C-44-10-46-2-48 2C-38 2-38 10-38 14C-28 10-18 14-10 4M10 4C24-34 52-34 62-26C48-22 52-16 56-12C44-10 46-2 48 2C38 2 38 10 38 14C28 10 18 14 10 4"
+    };
+    x.shadowColor = light ? "#0008" : "#fff"; x.shadowBlur = light ? 7 : 5; x.shadowOffsetY = light ? 2 : 0;
+    x.strokeStyle = c; x.lineWidth = 6; path(D[kind]); box(64,48);
+  } else if(type==="word"){            // 붓글씨 느낌 문구와 밑줄
+    x.font = fnt(56);
+    const w = x.measureText(text).width;
+    x.shadowColor = light ? "#0009" : "#fff"; x.shadowBlur = 8; x.shadowOffsetY = 0;
+    x.fillStyle = c; x.fillText(text,0,-4); x.fillText(text,0,-4);
+    x.strokeStyle = c; x.lineWidth = 3.5; path(`M${-w/2+4} 30Q0 20 ${w/2-4} 27`);
+    shape(x,"sparkle",w/2+12,-24,11,c); box(w/2+24,38);
+  } else if(type==="washi"){           // 끝이 찢어진 마스킹테이프
+    x.shadowColor="#0003"; x.shadowBlur=4; x.shadowOffsetY=2;
+    const edge = new Path2D("M-84-22L84-22L78-13L85-5L77 4L84 13L79 22L-84 22L-78 13L-85 4L-77-5L-84-13Z");
+    x.globalAlpha=.88; x.fillStyle=c; x.fill(edge); noShadow(); x.save(); x.clip(edge);
+    x.fillStyle=x.strokeStyle="#ffffff99"; x.lineWidth=7;
+    for(let i=-6;i<=6;i++){
+      if(kind==="stripe") path(`M${i*22-18} 30L${i*22+18}-30`);
+      if(kind==="dots"){ shape(x,"dot",i*18,i%2?-9:9,5,"#ffffffcc"); }
+      if(kind==="check"){ x.fillStyle="#ffffff66"; x.fillRect(i*22,-22,11,44); if(i===0){ x.fillRect(-90,-11,180,11); x.fillRect(-90,11,180,11); } }
+      if(kind==="flower") shape(x,"flower",i*30,i%2?-7:7,11,"#ffffffdd");
+      if(kind==="plain" && i%2===0){ x.fillStyle="#ffffff22"; x.fillRect(i*20,-22,9,44); }
+    }
+    x.restore(); box(86,26);
+  } else if(type==="memo"){            // 테이프로 붙인 메모지
+    x.fillStyle=c; x.shadowColor="#0004"; x.shadowBlur=10; x.shadowOffsetY=5;
+    fill("M-70-42L70-42L70 30L54 46L-70 46Z",c); noShadow();
+    fill("M54 46L57 31L70 30Z","#00000022"); fill("M-28-54L30-52L28-34L-30-36Z","#d9c7a7cc");
+    x.strokeStyle="#00000018"; x.lineWidth=1.5; path("M-56 24L48 24");
+    x.fillStyle = c==="#141414"||c==="#3b82f6" ? "#fff" : "#2c2a28"; x.font=fnt(36); x.fillText(text,0,6,126); box(74,54);
+  } else if(type==="seal"){            // 녹여 찍은 실링 왁스
+    const g = x.createRadialGradient(-14,-16,4,0,0,52); g.addColorStop(0,"#ffffff66"); g.addColorStop(.35,"#ffffff00"); g.addColorStop(1,"#00000055");
+    const blob = new Path2D(); for(let i=0;i<=40;i++){ const a=i*Math.PI/20, R=46+Math.sin(a*5)*3+Math.sin(a*3+1)*3; blob.lineTo(Math.cos(a)*R,Math.sin(a)*R); }
+    x.shadowColor="#0006"; x.fillStyle=c; x.fill(blob); noShadow(); x.fillStyle=g; x.fill(blob);
+    x.strokeStyle="#00000044"; x.lineWidth=4; x.beginPath(); x.arc(0,0,31,0,7); x.stroke();
+    x.strokeStyle="#ffffff44"; x.lineWidth=2; x.beginPath(); x.arc(0,0,27,0,7); x.stroke();
+    x.fillStyle="#ffffffcc"; x.font=`400 38px serif`; x.fillText(text,0,2); box(52,52);
+  } else if(type==="tag"){             // 라벨기로 뽑은 글자 띠
+    x.font = '700 30px "Gowun Batang",serif';
+    const w = [...text].reduce((n,ch)=>n+x.measureText(ch).width+5,0)+30;
+    x.fillStyle=c; x.fillRect(-w/2,-23,w,46); noShadow();
+    x.fillStyle="#ffffff22"; x.fillRect(-w/2,-23,w,9);
+    x.fillStyle = c==="#ffffff"||c==="#ffd23f" ? "#141414" : "#fff";
+    let px=-w/2+18; for(const ch of text){ const cw=x.measureText(ch).width; x.fillText(ch,px+cw/2,2); px+=cw+5; }
+    box(w/2+4,27);
+  } else if(type==="date"){            // 오늘 날짜가 찍히는 원형 도장
+    const n = new Date();
+    x.fillStyle="#fffdf8dd"; x.beginPath(); x.arc(0,0,54,0,7); x.fill(); noShadow();
+    x.strokeStyle=x.fillStyle=c; x.lineWidth=4; x.beginPath(); x.arc(0,0,52,0,7); x.stroke(); x.lineWidth=1.5; x.beginPath(); x.arc(0,0,44,0,7); x.stroke();
+    path("M-42-13L42-13M-42 15L42 15");
+    x.font=fnt(30); x.fillText(`${n.getMonth()+1}.${n.getDate()}`,0,2);
+    x.font=fnt(19); x.fillText(String(n.getFullYear()),0,-27); x.fillText("우리",0,29); box(56,56);
+  } else if(type==="post"){            // 톱니 모양 우표
+    x.fillStyle="#fffaf0"; x.fillRect(-44,-54,88,108); noShadow();
+    x.globalCompositeOperation="source-over";
+    x.fillStyle=c; x.fillRect(-35,-45,70,90);
+    x.fillStyle="#00000030"; for(let i=-44;i<=44;i+=11){ [[i,-54],[i,54]].forEach(([a,b])=>{ x.beginPath(); x.arc(a,b,3.5,0,7); x.fill(); }); }
+    for(let i=-43;i<=43;i+=12){ [[-44,i],[44,i]].forEach(([a,b])=>{ x.beginPath(); x.arc(a,b,3.5,0,7); x.fill(); }); }
+    fill("M-35 45L-8 0L8 22L20 8L35 45Z","#ffffff55"); shape(x,"dot",14,-18,11,"#ffe9a8");
+    x.fillStyle="#fff"; x.font=fnt(19); x.fillText("오늘 우표",0,35); box(48,58);
+  } else if(type==="sprig"){           // 가는 선의 나뭇가지
+    x.shadowColor="#fff"; x.shadowBlur=4; x.shadowOffsetY=0;
+    x.strokeStyle=c; x.lineWidth=3; path("M-50 40C-20 24 10 0 48-42");
+    [[-34,31,-1.5],[-24,24,.3],[-8,13,-1.6],[4,3,.2],[18,-10,-1.7],[28,-21,.1],[48,-42,-.8]].forEach(([a,b,t])=>{
+      x.save(); x.translate(a,b); x.rotate(t); fill("M0 0C8-11 22-10 28 0C22 10 8 11 0 0Z",c); x.restore(); });
+    box(66,56);
+  } else if(type==="holo"){            // 빛에 따라 색이 변하는 홀로그램
+    const D = {
+      heart:"M0 44C-80-6-46-62 0-28C46-62 80-6 0 44Z",
+      star:"M0-52L14-17L51-15L22 9L32 46L0 25L-32 46L-22 9L-51-15L-14-17Z",
+      sparkle:"M0-54Q8-8 54 0Q8 8 0 54Q-8 8-54 0Q-8-8 0-54Z",
+      flower:"M0-16C-16-62 38-58 15-10C60-32 66 26 17 8C50 46 0 74 0 18C-4 72-52 44-17 8C-68 26-58-32-15-10C-38-58 16-62 0-16Z",
+      moon:"M14-48C-40-52-64 10-30 38C-4 60 34 50 46 24C14 36-14 18-14-8C-14-26-2-42 14-48Z",
+      butterfly:"M0-8C12-52 62-52 54-18C50 0 30 4 12 4C40 8 52 24 40 40C24 54 6 36 0 14C-6 36-24 54-40 40C-52 24-40 8-12 4C-30 4-50 0-54-18C-62-52-12-52 0-8Z"
+    };
+    Object.assign(D,{
+      cloud:"M-34 26C-66 26-60-16-30-12C-28-50 26-50 30-16C62-24 68 26 34 26Z",
+      ribbon:"M0-6C-20-40-62-34-56-6C-60 22-26 24-6 8L-34 48L-12 40L-6 54L0 12L6 54L12 40L34 48L6 8C26 24 60 22 56-6C62-34 20-40 0-6Z",
+      crown:"M-50 34L-58-30L-26-4L0-46L26-4L58-30L50 34Z",
+      bolt:"M12-56L-32 6L-4 6L-14 56L32-12L4-12Z",
+      drop:"M0-54C16-28 40-4 40 18C40 68-40 68-40 18C-40-4-16-28 0-54Z",
+      clover:"M0 0C-52-14-30-62 0-30C30-62 52-14 0 0C52 14 30 62 0 30C-30 62-52 14 0 0Z"
+    });
+    const shapeP = new Path2D(D[kind]);
+    const g = x.createLinearGradient(-50,-50,50,50);
+    ["#ffb3e6","#c5b3ff","#a9e4ff","#c9ffd8","#fff3b0","#ffc2d9"].forEach((col,i)=>g.addColorStop(i/5,col));
+    x.strokeStyle="#fff"; x.lineWidth=11; x.stroke(shapeP); noShadow(); x.fillStyle=g; x.fill(shapeP);
+    x.save(); x.clip(shapeP); x.strokeStyle="#ffffff99"; x.lineWidth=11; path("M-60 16L16-60"); x.lineWidth=4; path("M-40 40L40-40"); x.restore();
+    shape(x,"sparkle",-20,-18,10,"#fff"); box(60,58);
+  }
+}
+
+/* ---------- 계절 소품 (중심 X,Y / 크기 r) ---------- */
+function drawSeason(x,type,X,Y,r){
+  if(type==="snowman") return drawFriend(x,"snowman",X,Y-r*.05,r*.92,null);
+  x.save(); x.translate(X,Y); x.scale(r*1.2/50,r*1.2/50);     // -50~50 좌표에 그립니다
+  x.lineWidth=3.5; x.strokeStyle="#5a4038"; x.lineJoin=x.lineCap="round";
+  const fs = (c,line=true)=>{ x.fillStyle=c; x.fill(); if(line) x.stroke(); };
+  const oval = (a,b,w,h,c,line=true,turn=0)=>{ x.beginPath(); x.ellipse(a,b,w,h,turn,0,7); fs(c,line); };
+  const poly = (pts,c,line=true)=>{ x.beginPath(); pts.forEach(([a,b])=>x.lineTo(a,b)); x.closePath(); fs(c,line); };
+  const box = (a,b,w,h,c,R=4,line=true)=>{ round(x,a,b,w,h,R); fs(c,line); };
+  const line = (pts,c="#5a4038",w=3.5)=>{ x.save(); x.strokeStyle=c; x.lineWidth=w; x.beginPath(); pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b)); x.stroke(); x.restore(); };
+  const bow = (a,b,c)=>{ [-1,1].forEach(d=>oval(a+d*9,b,9,6,c,true,d*.4)); oval(a,b,4,4,c); };
+  switch(type){
+    case "gift": box(-30,-12,60,50,"#4fbf73"); box(-35,-24,70,16,"#66d18a"); box(-6,-24,12,62,"#ffd23f",1,false); bow(0,-30,"#ffd23f"); break;
+    case "stocking":
+      x.beginPath(); x.moveTo(-18,-28); x.lineTo(16,-28); x.lineTo(16,10); x.quadraticCurveTo(14,42,-18,40); x.quadraticCurveTo(-40,32,-28,18); x.lineTo(-18,10); x.closePath(); fs("#e5484d");
+      box(-23,-42,44,17,"#fff",7); shape(x,"star",0,0,11,"#ffd23f","#fff"); break;
+    case "bell":
+      x.beginPath(); x.moveTo(-32,24); x.quadraticCurveTo(-18,14,-20,-10); x.bezierCurveTo(-20,-40,20,-40,20,-10); x.quadraticCurveTo(18,14,32,24); x.closePath(); fs("#ffc933");
+      oval(0,32,9,8,"#e0a018"); bow(0,-36,"#e5484d"); break;
+    case "candy":
+      x.save(); x.lineWidth=22; x.strokeStyle="#5a4038"; const cane=()=>{ x.beginPath(); x.moveTo(14,40); x.lineTo(14,-14); x.arc(-4,-14,18,0,Math.PI,true); x.stroke(); };
+      cane(); x.lineWidth=16; x.strokeStyle="#fff"; cane(); x.setLineDash([10,11]); x.lineCap="butt"; x.strokeStyle="#e5484d"; cane(); x.restore(); bow(14,12,"#4fbf73"); break;
+    case "tree":
+      box(-7,28,14,16,"#8a5a30",2);
+      [[-2,34],[-20,30],[-38,23]].forEach(([y,w])=>poly([[0,y-10],[w,y+32],[-w,y+32]],"#2f9e62"));
+      [[-10,6,"#ff5c6c"],[12,18,"#ffd23f"],[-16,24,"#5cc8ff"],[4,-10,"#ffd23f"]].forEach(([a,b,c])=>oval(a,b,4.5,4.5,c,false)); shape(x,"star",0,-42,11,"#ffd23f","#fff"); break;
+    case "ornament": line([[0,-46],[0,-30]],"#e0a018"); box(-9,-30,18,11,"#e0a018",2); oval(0,6,30,30,"#e5484d"); line([[-28,0],[-14,10],[0,0],[14,10],[28,0]],"#ffe9a8",5); oval(-12,-11,7,5,"#ffffff99",false,-.6); break;
+    case "mitten":
+      [-1,1].forEach(d=>{ x.save(); x.translate(d*20,0); x.rotate(d*.2); x.scale(d,1);
+        oval(14,2,9,14,"#e5484d",true,.6); box(-15,-28,28,50,"#e5484d",14); box(-17,16,32,14,"#fff",5); shape(x,"sparkle",-1,-6,9,"#fff"); x.restore(); }); break;
+    case "cocoa":
+      x.save(); x.lineWidth=7; x.beginPath(); x.arc(23,10,13,-1.4,1.4); x.stroke(); x.restore();
+      box(-28,-10,52,48,"#5cb8ff",10); oval(-2,-10,26,8,"#8a5a3a"); oval(-10,-13,8,6,"#fff"); oval(5,-11,8,6,"#fff");
+      [-10,8].forEach(a=>{ x.beginPath(); x.moveTo(a,-24); x.quadraticCurveTo(a+8,-32,a,-44); x.stroke(); }); shape(x,"heart",-2,16,10,"#fff"); break;
+    case "bungeo":
+      poly([[18,4],[44,-20],[38,4],[44,28]],"#d9953f"); oval(-6,4,34,23,"#eeb45a"); oval(-24,-2,3.5,4,"#4a332c",false);
+      x.beginPath(); x.arc(-26,4,17,-1,1); x.stroke(); [[0,-4],[12,-2],[2,12],[14,13]].forEach(([a,b])=>{ x.beginPath(); x.arc(a,b,7,-1.3,1.3); x.stroke(); }); break;
+    case "sunrise":
+      for(let i=0;i<7;i++){ const t=Math.PI+i*Math.PI/6; line([[Math.cos(t)*34,14+Math.sin(t)*34],[Math.cos(t)*46,14+Math.sin(t)*46]],"#ff9f43",6); }
+      x.beginPath(); x.arc(0,14,27,Math.PI,0); x.closePath(); fs("#ff6b4a");
+      x.beginPath(); x.moveTo(-46,40); x.quadraticCurveTo(-24,0,0,26); x.quadraticCurveTo(22,4,46,40); x.closePath(); fs("#3f7f5f"); break;
+    case "pouch":
+      x.beginPath(); x.moveTo(-12,-16); x.bezierCurveTo(-52,2,-38,42,0,40); x.bezierCurveTo(38,42,52,2,12,-16); x.closePath(); fs("#d6364a");
+      poly([[-12,-16],[-22,-36],[-8,-30],[0,-40],[8,-30],[22,-36],[12,-16]],"#d6364a"); box(-15,-22,30,9,"#f2b63c",4);
+      oval(0,12,15,15,"#f2b63c"); shape(x,"flower",0,12,11,"#fff"); break;
+    case "kite":
+      x.save(); x.rotate(-.18); box(-28,-42,56,64,"#fffaf0",2); box(-28,-42,56,13,"#2f5fb3",1); oval(0,-6,12,12,"#d6364a");
+      line([[-28,22],[0,-6],[28,22]]); line([[0,22],[6,34],[-4,40],[4,48]]); x.restore(); break;
+    case "soup":
+      oval(0,0,42,13,"#f7efd8"); [[-18,-2],[0,3],[17,-3],[-4,-6]].forEach(([a,b])=>oval(a,b,9,5,"#fff",true,.4));
+      x.beginPath(); x.moveTo(-42,0); x.quadraticCurveTo(-36,38,0,38); x.quadraticCurveTo(36,38,42,0); x.quadraticCurveTo(0,20,-42,0); fs("#5c8fd6");
+      box(8,-8,12,5,"#ffd23f",2,false); box(-16,-10,10,4,"#3f9b52",2,false); break;
+    case "gradcap": box(-22,-6,44,28,"#2b2b38",6); poly([[0,-34],[48,-14],[0,4],[-48,-14]],"#3a3a4c"); line([[0,-14],[32,-6],[32,18]],"#ffd23f",4); oval(32,24,5,9,"#ffd23f"); break;
+    case "bouquet":
+      [[-18,-20,"#ff8fb1"],[18,-20,"#ffd23f"],[0,-30,"#ff6b6b"],[-8,-6,"#fff"],[11,-5,"#b9a4ff"]].forEach(([a,b,c])=>{ line([[a,b],[0,30]],"#3f9b52",4); shape(x,"flower",a,b,15,c); });
+      poly([[-27,0],[27,0],[5,44],[-5,44]],"#f3dcc0"); bow(0,24,"#e5484d"); break;
+    case "diploma": x.save(); x.rotate(-.35); box(-40,-14,80,28,"#fffaf0",6); oval(-40,0,6,14,"#efe2c4"); box(-7,-16,14,32,"#d6364a",2); poly([[-4,14],[-12,36],[-3,31],[2,37],[4,14]],"#d6364a"); x.restore(); break;
+    case "balloons": [[-19,-8,"#ff6f8d"],[18,-12,"#5cb8ff"],[0,-24,"#ffd23f"]].forEach(([a,b,c])=>{ line([[a,b+21],[0,44]],"#8a7a72",2.5); oval(a,b,17,21,c); oval(a-6,b-8,4,6,"#ffffffaa",false,.5); }); break;
+    case "branch":
+      line([[-42,34],[-10,8],[14,-4],[40,-30]],"#8a5a44",8); line([[-10,8],[-14,-18]],"#8a5a44",5); line([[14,-4],[34,8]],"#8a5a44",5);
+      [[-16,-24,17],[38,-32,15],[34,12,13],[6,-2,18],[-34,24,11]].forEach(([a,b,R])=>shape(x,"flower",a,b,R,"#ffb3c9")); break;
+    case "tulip":
+      [[-22,-6,"#ff6b6b"],[22,-2,"#ffb03a"],[0,-20,"#ff8fc0"]].forEach(([a,b,c])=>{ line([[a,b],[a*.6,42]],"#3f9b52",5);
+        x.beginPath(); x.moveTo(a-13,b-16); x.lineTo(a-6,b-8); x.lineTo(a,b-19); x.lineTo(a+6,b-8); x.lineTo(a+13,b-16); x.bezierCurveTo(a+18,b+14,a-18,b+14,a-13,b-16); fs(c); });
+      [-1,1].forEach(d=>oval(d*14,28,6,17,"#5cb86a",true,d*.7)); break;
+    case "picnic":
+      x.beginPath(); x.arc(0,0,28,Math.PI,0); x.stroke(); poly([[-38,0],[38,0],[28,40],[-28,40]],"#d9a05b");
+      line([[-34,13],[34,13]]); line([[-31,26],[31,26]]); [-18,0,18].forEach(a=>line([[a,0],[a*.8,40]]));
+      box(-42,-6,84,11,"#ff8f8f",5); break;
+    case "sprout":
+      [-1,1].forEach(d=>oval(d*17,-20,19,11,"#7ed06a",true,d*-.45)); line([[0,-14],[0,14]],"#3f9b52",6);
+      poly([[-24,14],[24,14],[18,42],[-18,42]],"#d9774a"); box(-28,8,56,12,"#e58c5f",4); break;
+    case "umbrella":
+      line([[0,-10],[0,32]],"#5a4038",5); x.beginPath(); x.arc(-8,32,8,0,Math.PI); x.stroke();
+      x.beginPath(); x.moveTo(-42,0); x.bezierCurveTo(-42,-52,42,-52,42,0); [28,14,0,-14,-28,-42].reduce((from,to)=>{ x.quadraticCurveTo((from+to)/2,-11,to,0); return to; },42); x.closePath(); fs("#ffd23f");
+      line([[0,-40],[0,-46]]); break;
+    case "boots": [-18,18].forEach(a=>{ x.beginPath(); x.moveTo(a-12,-30); x.lineTo(a+10,-30); x.lineTo(a+10,8); x.quadraticCurveTo(a+28,14,a+24,32); x.lineTo(a-12,32); x.closePath(); fs("#ff7a59"); box(a-14,-36,26,10,"#ffb199",4); }); break;
+    case "raincloud":
+      [-20,2,22].forEach((a,i)=>oval(a,26+(i%2)*10,5,8,"#5b8fd6"));
+      x.beginPath(); x.moveTo(-28,8); x.bezierCurveTo(-52,8,-46,-24,-22,-18); x.bezierCurveTo(-20,-46,22,-44,22,-20); x.bezierCurveTo(48,-26,52,8,28,8); x.closePath(); fs("#fff");
+      [-12,12].forEach(a=>oval(a,-8,3.5,4,"#4a332c",false)); x.beginPath(); x.arc(0,-4,6,.3,2.8); x.stroke(); break;
+    case "hydrangea":
+      [-1,1].forEach(d=>oval(d*25,24,22,12,"#4fa866",true,d*.5));
+      [[-20,-6],[0,-22],[20,-6],[-11,12],[12,12],[0,-3]].forEach(([a,b],i)=>shape(x,"flower",a,b,17,["#8fa8ff","#b9a4ff","#7fc4f0"][i%3])); break;
+    case "melon":
+      x.beginPath(); x.moveTo(-42,-12); x.lineTo(42,-12); x.bezierCurveTo(38,50,-38,50,-42,-12); fs("#3f9b52");
+      x.beginPath(); x.moveTo(-33,-12); x.lineTo(33,-12); x.bezierCurveTo(30,36,-30,36,-33,-12); fs("#ff5c6c",false);
+      [[-16,0],[0,6],[16,0],[-7,17],[9,18]].forEach(([a,b])=>oval(a,b,2.5,4,"#3a2a2a",false)); break;
+    case "parasol":
+      line([[0,-20],[10,42]],"#8a5a30",5); x.beginPath(); x.moveTo(-44,-4); x.bezierCurveTo(-40,-52,36,-56,42,-14); x.closePath(); fs("#ff6b6b");
+      poly([[-2,-42],[-22,-6],[14,-12]],"#fff"); oval(6,42,36,7,"#f6d99a"); break;
+    case "popsicle":
+      x.save(); x.rotate(.2); box(-6,18,12,28,"#e2b97f",5); box(-22,-42,44,66,"#7fd6e8",20); box(-22,-4,44,28,"#ffd1e0",8,false); round(x,-22,-42,44,66,20); x.stroke(); line([[-11,-28],[-11,-12]],"#fff",5); x.restore(); break;
+    case "tube":
+      x.save(); const ring=(c,dash)=>{ x.strokeStyle=c; x.lineWidth=22; x.setLineDash(dash); x.lineCap="butt"; x.beginPath(); x.arc(0,4,28,0,7); x.stroke(); };
+      ring("#fff",[]); ring("#ff6b57",[22,22]); x.restore(); [17,39].forEach(R=>{ x.beginPath(); x.arc(0,4,R,0,7); x.stroke(); }); break;
+    case "moon":
+      x.save(); x.shadowColor="#fff3a6"; x.shadowBlur=18; oval(0,-2,36,36,"#ffe680",false); x.restore(); x.stroke();
+      [[-13,-12,8],[14,6,6],[-6,16,4]].forEach(([a,b,R])=>oval(a,b,R,R,"#f3d05a",false));
+      [[-30,26,16],[4,36,20],[34,24,13]].forEach(([a,b,R])=>oval(a,b,R,R*.5,"#e8e6f5")); break;
+    case "songpyeon":
+      oval(0,26,46,14,"#c99a6b"); [[-22,14,"#fffaf0",-.25],[22,14,"#a8d99a",.25],[0,2,"#ffc2d4",0]].forEach(([a,b,c,t])=>{
+        x.save(); x.translate(a,b); x.rotate(t); x.beginPath(); x.moveTo(-22,6); x.bezierCurveTo(-20,-24,20,-24,22,6); x.quadraticCurveTo(0,18,-22,6); fs(c); x.restore(); });
+      line([[-26,34],[-12,38]],"#3f7f4f",4); line([[12,38],[28,33]],"#3f7f4f",4); break;
+    case "persimmon":
+      [[-17,12,24],[20,16,21]].forEach(([a,b,R])=>{ oval(a,b,R,R*.88,"#ff8c32"); for(let i=0;i<4;i++) oval(a+Math.cos(i*Math.PI/2)*7,b-R*.8+Math.sin(i*Math.PI/2)*3,8,4,"#5b8f3a",false,i*Math.PI/2); oval(a-8,b-4,4,6,"#ffffff66",false,.5); });
+      line([[-17,-10],[-8,-30],[14,-34]],"#8a5a30",5); oval(4,-34,13,7,"#5b8f3a",true,-.3); break;
+    case "rice":
+      [-22,0,22].forEach((a,j)=>{ x.beginPath(); x.moveTo(a*.3,42); x.quadraticCurveTo(a*.6,-18,a+14,-34+j*4); x.strokeStyle="#a98a2e"; x.stroke(); x.strokeStyle="#5a4038";
+        [0,1,2,3].forEach(i=>oval(a+14-i*7+(i%2)*6,-34+j*4+i*8+(i%2)*3,4.5,8,"#f2c94c",true,.6)); });
+      box(-13,18,26,9,"#d6364a",3); break;
+    case "maple": leaf(x,-6,-6,36,"#d9482b",-.3); leaf(x,22,22,22,"#f0932b",.55); break;
+    case "acorn": [[-18,4],[20,14]].forEach(([a,b])=>{ oval(a,b+8,17,21,"#c98a4b"); x.beginPath(); x.moveTo(a-21,b); x.bezierCurveTo(a-18,b-28,a+18,b-28,a+21,b); x.closePath(); fs("#8a5a30"); line([[a,b-21],[a+4,b-31]]); }); break;
+    case "strawberry":
+      x.beginPath(); x.moveTo(0,42); x.bezierCurveTo(-50,8,-36,-34,0,-20); x.bezierCurveTo(36,-34,50,8,0,42); fs("#ff5468");
+      [[-16,-4],[2,-8],[18,-2],[-8,12],[10,12],[1,26]].forEach(([a,b])=>oval(a,b,2,3,"#ffe9a8",false));
+      poly([[0,-18],[-24,-28],[-8,-26],[-6,-42],[2,-28],[18,-38],[11,-25],[25,-22]],"#4fa866"); break;
+    case "rainbow":
+      x.save(); x.lineCap="butt"; ["#ff6b6b","#ffd23f","#6fcf7f","#5cb8ff"].forEach((c,i)=>{ x.strokeStyle=c; x.lineWidth=8; x.beginPath(); x.arc(0,18,40-i*8,Math.PI,0); x.stroke(); }); x.restore();
+      [-30,30].forEach(a=>{ oval(a,22,16,9,"#fff"); }); break;
+    case "watering":
+      x.beginPath(); x.arc(-2,-8,20,Math.PI,0); x.stroke(); poly([[18,8],[42,-14],[46,-6],[20,24]],"#7fc4e8"); box(-28,-8,48,42,"#7fc4e8",8); oval(44,-11,6,9,"#5aa6d0",true,.8); shape(x,"flower",-4,13,11,"#fff"); break;
+    case "sunflower":
+      line([[0,8],[0,44]],"#3f9b52",6); oval(14,30,13,7,"#5cb86a",true,-.5);
+      for(let i=0;i<12;i++){ const t=i*Math.PI/6; oval(Math.cos(t)*23,-10+Math.sin(t)*23,12,7,"#ffcf2e",true,t); }
+      oval(0,-10,18,18,"#8a5a30"); [[-6,-15],[6,-13],[-2,-5],[8,-3]].forEach(([a,b])=>oval(a,b,2,2,"#5a3a1e",false)); break;
+    case "bingsu":
+      x.beginPath(); x.moveTo(-32,6); x.bezierCurveTo(-36,-40,36,-40,32,6); x.closePath(); fs("#fff");
+      [[-14,-10,"#ff6b6b"],[10,-16,"#ffd23f"],[18,-2,"#6fcf7f"],[-4,0,"#8a3a3a"]].forEach(([a,b,c])=>oval(a,b,6,6,c));
+      x.beginPath(); x.moveTo(-40,6); x.lineTo(40,6); x.quadraticCurveTo(32,34,10,36); x.lineTo(14,44); x.lineTo(-14,44); x.lineTo(-10,36); x.quadraticCurveTo(-32,34,-40,6); fs("#8fd0ee");
+      oval(0,-30,7,7,"#e5484d"); break;
+    case "beachball":
+      oval(0,0,36,36,"#fff"); ["#ff6b6b","#ffd23f","#5cb8ff"].forEach((c,i)=>{ x.beginPath(); x.moveTo(0,0); x.arc(0,0,36,i*2.094,i*2.094+1.047); x.closePath(); fs(c); }); oval(0,0,7,7,"#fff"); break;
+    case "fan":
+      box(-5,18,10,28,"#c98a4b",4); oval(0,-10,33,32,"#fff4dc"); [-.9,-.45,0,.45,.9].forEach(t=>line([[0,20],[Math.sin(t)*29,-10-Math.cos(t)*27]],"#c98a4b",2.5)); shape(x,"flower",10,-18,10,"#ff8fb1"); break;
+    case "shell":
+      x.beginPath(); x.moveTo(-10,30); x.bezierCurveTo(-58,4,-32,-38,0,-32); x.bezierCurveTo(32,-38,58,4,10,30); x.closePath(); fs("#ffc1b0");
+      [-28,-14,0,14,28].forEach(a=>line([[a*.2,28],[a,-22]],"#d98a7a",3)); box(-15,27,30,10,"#ffad99",4); break;
+    case "pumpkin":
+      box(-5,-36,10,16,"#5b8f3a",3); [[-22,19],[22,19],[0,22]].forEach(([a,w])=>oval(a,8,w,29,"#ff922e"));
+      [-13,13].forEach(a=>poly([[a-7,5],[a,-7],[a+7,5]],"#5a2e0a",false)); x.beginPath(); x.moveTo(-17,16); x.quadraticCurveTo(0,32,17,16); x.stroke(); break;
+    case "ghost":
+      x.beginPath(); x.moveTo(-30,38); x.lineTo(-30,-6); x.bezierCurveTo(-30,-50,30,-50,30,-6); x.lineTo(30,38); x.lineTo(20,28); x.lineTo(10,38); x.lineTo(0,28); x.lineTo(-10,38); x.lineTo(-20,28); x.closePath(); fs("#fff");
+      [-11,11].forEach(a=>oval(a,-10,4,6,"#3a2a2a",false)); oval(0,6,5,6,"#ff8fa3",false); break;
+    case "mushroom":
+      box(-14,0,28,40,"#fbe9cf",10); x.beginPath(); x.moveTo(-40,6); x.bezierCurveTo(-36,-44,36,-44,40,6); x.closePath(); fs("#e5594d");
+      [[-18,-10,7],[6,-22,6],[20,-5,5]].forEach(([a,b,R])=>oval(a,b,R,R,"#fff",false)); break;
+    case "ginkgo":
+      line([[0,8],[8,42]],"#c9921e",5); x.beginPath(); x.moveTo(0,12); x.bezierCurveTo(-52,8,-44,-34,-16,-34); x.lineTo(0,-16); x.lineTo(16,-34); x.bezierCurveTo(44,-34,52,8,0,12); fs("#ffcf2e");
+      [-22,-10,10,22].forEach(a=>line([[0,8],[a,-18]],"#c9921e",2)); break;
+    case "tangerine":
+      oval(0,6,34,30,"#ff9f2e"); oval(-13,-4,8,6,"#ffffff66",false,-.5); oval(12,-25,15,8,"#4f9a45",true,-.4); line([[0,-23],[-2,-33]],"#5a4038",4); break;
+    case "beanie":
+      x.beginPath(); x.moveTo(-32,20); x.bezierCurveTo(-34,-36,34,-36,32,20); x.closePath(); fs("#5c8fd6");
+      line([[-24,-2],[-12,-10],[0,-2],[12,-10],[24,-2]],"#fff",5); box(-38,16,76,20,"#fff",8); oval(0,-27,12,12,"#fff"); break;
+    case "snowflake":
+      [["#5a8fc8",9],["#fff",5]].forEach(([c,w])=>{ for(let i=0;i<6;i++){ x.save(); x.rotate(i*Math.PI/3); line([[0,0],[0,-40]],c,w); line([[-10,-35],[0,-25],[10,-35]],c,w); x.restore(); } }); break;
+    case "hotteok":
+      oval(0,6,36,28,"#e8a752"); oval(-4,2,24,17,"#d38a36",false); [[-12,-2],[6,4],[12,-6]].forEach(([a,b])=>oval(a,b,4,3,"#7a4a1e",false)); poly([[-38,14],[38,14],[24,40],[-24,40]],"#fffaf0"); line([[-22,27],[22,27]],"#d6364a",4); break;
+    case "cake":
+      box(-36,4,72,36,"#ffd9a8",6); box(-36,-8,72,20,"#ff8fb1",8); [-24,-8,8,24].forEach(a=>oval(a,12,6,6,"#ff8fb1",false));
+      [-18,0,18].forEach(a=>{ box(a-3,-30,6,22,"#7fc4f0",2); oval(a,-37,4,7,"#ffcf2e"); }); break;
+    case "carnation":
+      line([[0,0],[0,44]],"#3f9b52",5); [-1,1].forEach(d=>oval(d*12,26,6,16,"#5cb86a",true,d*.7)); poly([[-13,-2],[13,-2],[6,12],[-6,12]],"#3f9b52");
+      x.beginPath(); x.moveTo(-13,-2); [[-32,-14],[-22,-18],[-26,-32],[-12,-28],[-8,-42],[2,-30],[14,-42],[15,-28],[30,-30],[22,-17],[32,-12],[13,-2]].forEach(([a,b])=>x.lineTo(a,b)); x.closePath(); fs("#ff5468"); break;
+    case "letter": box(-40,-24,80,52,"#fffaf0",5); line([[-38,-22],[0,8],[38,-22]]); shape(x,"heart",0,8,13,"#ff5c7a","#fff"); break;
+    case "pencil":
+      x.save(); x.rotate(.7); box(-12,-32,24,56,"#ffcf2e",2); poly([[-12,24],[12,24],[0,46]],"#f3d3a0"); poly([[-4,38],[4,38],[0,46]],"#3a2a2a",false); box(-12,-44,24,13,"#ff8fa3",5); box(-12,-32,24,7,"#c9ced8",1); x.restore(); break;
+    case "backpack":
+      x.beginPath(); x.arc(0,-26,13,Math.PI,0); x.stroke(); box(-32,-28,64,68,"#ff6b57",20); box(-22,6,44,26,"#ffb03a",8); line([[-20,-8],[20,-8]],"#fff",4); oval(0,6,4,5,"#fff"); break;
+    case "medal":
+      poly([[-24,-42],[-8,-42],[6,-6],[-10,-6]],"#3b6fe0"); poly([[24,-42],[8,-42],[-6,-6],[10,-6]],"#e5484d"); oval(0,16,27,27,"#ffc933"); shape(x,"star",0,16,16,"#fff6c2"); break;
+    case "pinwheel":
+      line([[0,0],[0,46]],"#8a5a30",5); ["#ff6b6b","#ffd23f","#5cb8ff","#6fcf7f"].forEach((c,i)=>{ x.save(); x.translate(0,-8); x.rotate(i*Math.PI/2); poly([[0,0],[0,-36],[28,-28]],c); x.restore(); }); oval(0,-8,5,5,"#fff"); break;
+    case "brush":
+      x.save(); x.rotate(.65); box(-6,-44,12,56,"#b9773f",4); box(-8,10,16,10,"#5a4038",2); x.beginPath(); x.moveTo(-10,19); x.quadraticCurveTo(-13,34,0,47); x.quadraticCurveTo(13,34,10,19); x.closePath(); fs("#33333d"); x.restore(); break;
+    case "hangul":
+      box(-32,-32,64,64,"#fffaf0",12); x.fillStyle="#8a2f1f"; x.textAlign="center"; x.textBaseline="middle"; x.font=fnt(62); x.fillText("한",0,4); break;
+    case "ricecake":
+      poly([[-42,26],[42,26],[32,42],[-32,42]],"#d6364a"); [[-18,14],[18,14],[0,-8]].forEach(([a,b])=>{ oval(a,b,20,16,"#fffaf0"); oval(a-6,b-5,5,3,"#e9e2d6",false); }); break;
+    case "books":
+      [["#d9774a",-36,20,70],["#5c8fd6",-30,2,66],["#5b9f6a",-34,-16,62]].forEach(([c,a,b,w])=>{ box(a,b,w,18,c,4); box(a+w-14,b+4,12,10,"#fffaf0",1,false); });
+      leaf(x,0,-30,15,"#d9482b",.3); break;
+  }
+  x.restore();
+}
+
+/* ---------- 스티커 그리기 ---------- */
+function round(x,X,Y,w,h,r){
+  x.beginPath(); x.moveTo(X+r,Y);
+  x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r);
+  x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath();
+}
+// 기본 도형 (중심 X,Y / 반지름 r / 색 c)
+function shape(x,type,X,Y,r,c,edge){
+  x.save(); x.translate(X,Y); x.fillStyle=c;
+  const fill = ()=>{ if(edge){ x.strokeStyle=edge; x.lineWidth=r*.22; x.lineJoin="round"; x.stroke(); } x.fill(); };
+  const circle = (a,b,R,col=x.fillStyle)=>{ x.beginPath(); x.arc(a,b,R,0,7); x.fillStyle=col; x.fill(); };
+  x.beginPath();
+  if(type==="dot"){ x.arc(0,0,r,0,7); fill(); }
+  else if(type==="heart"){
+    x.moveTo(0,r*.9);
+    x.bezierCurveTo(-r*1.6,-r*.1,-r*.8,-r*1.25,0,-r*.45);
+    x.bezierCurveTo(r*.8,-r*1.25,r*1.6,-r*.1,0,r*.9); fill();
+  } else if(type==="star"){
+    for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, R=i%2?r*.48:r; x.lineTo(Math.cos(a)*R,Math.sin(a)*R); }
+    x.closePath(); fill();
+  } else if(type==="sparkle"){
+    x.moveTo(0,-r);
+    [[r,0],[0,r],[-r,0],[0,-r]].forEach(([a,b])=>x.quadraticCurveTo(0,0,a,b)); fill();
+  } else if(type==="flower"){
+    for(let i=0;i<5;i++){ const a=i*Math.PI*.4-Math.PI/2; circle(Math.cos(a)*r*.55,Math.sin(a)*r*.55,r*.46,c); }
+    circle(0,0,r*.32,"#ffcf3f");
+  } else if(type==="clover"){
+    for(let i=0;i<4;i++){ x.save(); x.rotate(i*Math.PI/2+Math.PI/4); shape(x,"heart",0,-r*.52,r*.46,c); x.restore(); }
+  }
+  x.restore();
+}
+const SERIF = '"Cormorant Garamond","Gowun Batang",serif';
+// 색을 바꿨을 때도 읽히도록 바탕 밝기에 맞춰 글자색을 고릅니다
+function inkOn(bg){ const n=parseInt(bg.slice(1),16); return ((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11) > 165 ? "#24262c" : "#fbf6ec"; }
+// 자간을 벌려 가운데 정렬
+function spaced(x,text,y,gap){
+  const chars=[...text], w=chars.map(c=>x.measureText(c).width);
+  let px = -(w.reduce((a,b)=>a+b,0)+gap*(chars.length-1))/2;
+  chars.forEach((c,i)=>{ x.fillText(c,px+w[i]/2,y); px+=w[i]+gap; });
+}
+// 16유형 배지: NF=아치, NT=팔각, SJ=티켓, SP=타원
+function drawBadge(x,s){
+  const t=s.text, shapeOf = t[1]==="N" ? (t[2]==="F"?"arch":"oct") : (t[3]==="J"?"ticket":"oval");
+  const tinted = s.orig!==undefined && s.c!==s.orig, ink = tinted?inkOn(s.c):s.ink, line = tinted?ink:s.line;
+  const path = (w,h)=>{
+    const a=-w/2, b=-h/2; x.beginPath();
+    if(shapeOf==="oval") x.ellipse(0,0,w/2,h/2,0,0,7);
+    else if(shapeOf==="arch"){ x.moveTo(a,h/2); x.lineTo(a,b+w*.34); x.bezierCurveTo(a,b-h*.08,-a,b-h*.08,-a,b+w*.34); x.lineTo(-a,h/2); x.closePath(); }
+    else if(shapeOf==="oct"){ const c=24; x.moveTo(a+c,b); x.lineTo(-a-c,b); x.lineTo(-a,b+c); x.lineTo(-a,-b-c); x.lineTo(-a-c,-b); x.lineTo(a+c,-b); x.lineTo(a,-b-c); x.lineTo(a,b+c); x.closePath(); }
+    else { const c=11; x.moveTo(a,b); x.lineTo(-a,b); x.lineTo(-a,-c); x.arc(-a,0,c,-Math.PI/2,Math.PI/2,true); x.lineTo(-a,-b); x.lineTo(a,-b); x.lineTo(a,c); x.arc(a,0,c,Math.PI/2,-Math.PI/2,true); x.closePath(); }
+  };
+  const [w,h] = shapeOf==="arch" ? [136,152] : shapeOf==="oval" ? [180,124] : [172,116];
+  const dy = shapeOf==="arch" ? 14 : 0;
+  path(w,h); x.strokeStyle="#fff"; x.lineWidth=10; x.stroke(); x.fillStyle="#fff"; x.fill(); x.shadowColor="transparent";
+  x.fillStyle=s.c; x.fill();
+  path(w-16,h-16); x.strokeStyle=line; x.lineWidth=1.6; x.stroke();
+  x.fillStyle=ink; x.font=`600 ${shapeOf==="arch"?40:48}px ${SERIF}`; spaced(x,t,dy-10,4);
+  x.beginPath(); x.moveTo(-34,dy+16); x.lineTo(-9,dy+16); x.moveTo(9,dy+16); x.lineTo(34,dy+16); x.lineWidth=1.4; x.stroke();
+  shape(x,"sparkle",0,dy+16,6,line);
+  x.fillStyle=ink; x.font='700 15px "Gowun Batang",serif'; x.fillText(s.nick,0,dy+34);
+  if(shapeOf==="arch") shape(x,"sparkle",0,-h/2+32,11,line);
+}
+// 한 글자: 인장처럼 둥근 테두리와 영어 낱말
+function drawLetter(x,s){
+  const ink = inkOn(s.c);
+  x.fillStyle="#fff"; x.beginPath(); x.arc(0,0,64,0,7); x.fill(); x.shadowColor="transparent";
+  x.fillStyle=s.c; x.beginPath(); x.arc(0,0,58,0,7); x.fill();
+  x.strokeStyle=ink; x.lineWidth=1.4; x.beginPath(); x.arc(0,0,51,0,7); x.stroke();
+  x.fillStyle=ink; x.font=`600 56px ${SERIF}`; x.fillText(s.text,0,-9);
+  x.font=`600 ${s.word.length>8?9:10.5}px ${SERIF}`; spaced(x,s.word,25,.7);
+}
+function drawSticker(x,k){
+  const {type,c,text} = k.s;
+  x.save(); x.translate(k.x,k.y); x.rotate(k.angle*Math.PI/180); x.scale(k.size,k.size);
+  x.shadowColor="#0004"; x.shadowBlur=8; x.shadowOffsetY=4;
+  x.textAlign="center"; x.textBaseline="middle"; x.lineJoin=x.lineCap="round";
+  const font = n=>fnt(Math.round(n*1.3));
+  if(["heart","star","sparkle"].includes(type)){
+    shape(x,type,0,0,52,c,"#fff"); x.shadowColor="transparent";
+    if(type!=="sparkle") shape(x,"dot",-20,-18,7,"#ffffffcc");
+  } else if(type==="flower"||type==="clover") shape(x,type,0,0,54,c);
+  else if(type==="ribbon"){
+    x.fillStyle=c;
+    [-1,1].forEach(d=>{
+      x.beginPath(); x.moveTo(0,0); x.bezierCurveTo(d*30,-45,d*75,-38,d*62,0);
+      x.bezierCurveTo(d*70,32,d*28,30,0,0); x.fill();
+      x.beginPath(); x.moveTo(d*4,6); x.lineTo(d*40,55); x.lineTo(d*24,48); x.lineTo(d*16,62); x.lineTo(d*0,10); x.fill();
+    });
+    round(x,-12,-14,24,28,9); x.fill(); x.strokeStyle="#ffffff88"; x.lineWidth=3; x.stroke();
+  } else if(type==="crown"){
+    x.fillStyle=c; x.strokeStyle="#fff"; x.lineWidth=8;
+    x.beginPath(); x.moveTo(-55,30); x.lineTo(-60,-28); x.lineTo(-26,-2); x.lineTo(0,-42); x.lineTo(26,-2);
+    x.lineTo(60,-28); x.lineTo(55,30); x.closePath(); x.stroke(); x.fill();
+    x.shadowColor="transparent";
+    [-28,0,28].forEach((a,i)=>shape(x,"dot",a,14,7,i===1?"#ff5c7a":"#5cb8ff"));
+  } else if(type==="glasses"){
+    x.strokeStyle=c; x.lineWidth=9; x.fillStyle="#9fd8ff55";
+    [-34,34].forEach(a=>{ x.beginPath(); x.arc(a,0,27,0,7); x.fill(); x.stroke(); });
+    x.beginPath(); x.moveTo(-8,-6); x.quadraticCurveTo(0,-16,8,-6);
+    x.moveTo(-61,-4); x.lineTo(-72,-12); x.moveTo(61,-4); x.lineTo(72,-12); x.stroke();
+  } else if(type==="blush"){
+    x.shadowColor="transparent";
+    [-45,45].forEach(a=>{
+      x.fillStyle=c+"66"; x.beginPath(); x.ellipse(a,0,27,17,0,0,7); x.fill();
+      x.strokeStyle=c; x.lineWidth=4;
+      [-10,2,14].forEach(d=>{ x.beginPath(); x.moveTo(a+d,-7); x.lineTo(a+d-8,7); x.stroke(); });
+    });
+  } else if(type==="tape"){
+    x.globalAlpha=.82; x.fillStyle=c; x.shadowColor="#0002";
+    x.beginPath(); x.moveTo(-75,-22); x.lineTo(75,-22);
+    for(let i=1;i<=6;i++) x.lineTo(i%2?68:75,-22+i*44/6);
+    x.lineTo(-75,22);
+    for(let i=1;i<=6;i++) x.lineTo(i%2?-68:-75,22-i*44/6);
+    x.fill();
+  } else if(type==="text"){
+    x.font = `400 ${Math.round(52*FONTS[k.s.font??0][2])}px ${family(k.s.font??0)}`;
+    k.hw = x.measureText(text).width/2+14; k.hh = 36;
+    x.shadowColor="transparent";
+    x.strokeStyle = c==="#ffffff"||c==="#ffd23f" ? "#000a" : "#fff"; x.lineWidth=7;
+    x.strokeText(text,0,0); x.fillStyle=c; x.fillText(text,0,0);
+  } else if(["doodle","word","washi","memo","seal","tag","date","post","sprig","holo"].includes(type)){
+    drawFancy(x,k);
+  } else if(type==="cute"){
+    drawCute(x,k);
+  } else if(type==="talk"){
+    drawTalk(x,k);
+  } else if(type==="obj"){
+    drawSeason(x,k.s.obj,0,0,50);
+  } else if(type==="letter"){
+    drawLetter(x,k.s);
+  } else if(type==="mbti"){
+    drawBadge(x,k.s);
+  } else if(type==="bubble"){
+    x.font=font(36); const w=Math.max(120,x.measureText(text).width+50);
+    x.fillStyle=c; x.strokeStyle="#222"; x.lineWidth=5;
+    round(x,-w/2,-42,w,70,35); x.stroke(); x.fill(); x.shadowColor="transparent";
+    x.beginPath(); x.moveTo(-24,26); x.lineTo(-34,52); x.lineTo(4,27); x.stroke(); x.fill();
+    x.fillStyle="#222"; x.fillText(text,0,-6);
+  } else if(type==="label"){
+    x.font=font(30); const w=x.measureText(text).width+48;
+    x.fillStyle="#fff"; round(x,-w/2-5,-34,w+10,68,34); x.fill(); x.shadowColor="transparent";
+    x.fillStyle=c; round(x,-w/2,-29,w,58,29); x.fill();
+    x.fillStyle="#fff"; x.fillText(text,0,2);
+  } else if(type==="stamp"){
+    x.font=font(30); const w=x.measureText(text).width+40;
+    x.fillStyle="#ffffffee"; round(x,-w/2,-32,w,64,12); x.fill(); x.shadowColor="transparent";
+    x.strokeStyle=c; x.lineWidth=5; x.stroke(); x.lineWidth=2; round(x,-w/2+8,-24,w-16,48,7); x.stroke();
+    x.fillStyle=c; x.fillText(text,0,2);
+  }
+  x.restore();
+}
+options("tabs", TOOLS, 0, i=>setTool(TOOLS[i].v));
+stickerList(0);
+options("optCat", CATS, 0, stickerList);
+
+// 글꼴을 늦게 내려받아도 사진 속 글자가 손글씨로 바뀌도록 다시 그리기
+function loadFont(text){
+  return document.fonts.load(`40px "${FONTS[fontNo][1]}"`, text).catch(()=>{});
+}
+function redraw(){ if(state.photos.length) draw(); }
+loadFont(STICKERS.map(k=>k.text||"").join("")+"0123456789. ").then(()=>{
+  [...$("optCat").children].find(b=>b.classList.contains("sel"))?.click();
+});
+document.fonts.addEventListener("loadingdone", redraw);
+
+/* ---------- 저장·인쇄 ---------- */
+$("btnSave").onclick = ()=> save(canvasBlob(finalCanvas()), `네컷_${Date.now()}.png`);
+
+$("btnPrint").onclick = async ()=>{
+  const url = finalCanvas().toDataURL("image/png");
+  const count = LAYOUTS[state.layout].strip ? 2 : 1;  // 세로 한 줄은 두 장 나란히
+  $("printArea").innerHTML = "";
+  for(let i=0;i<count;i++){
+    const img = new Image();
+    img.src = url; img.style.width = (100/count)+"mm";
+    $("printArea").appendChild(img);
+    await img.decode();
+  }
+  window.print();
+};
+
+$("btnRetry").onclick = ()=>{ state.photos=[]; setVideo(); show("s0"); };
+
+/* ---------- 프레임 이미지 ---------- */
+// 넣은 이미지가 어떻게 쓰이고 있는지 알려 주기
+function frameStatus(){
+  const f = state.frameImg && state.frameImg.layout===state.layout ? state.frameImg : null;
+  $("frameStatus").textContent = !f ? "" : f.back
+    ? "사진 칸이 채워진 이미지라 사진 뒤에 깔았어요. 장식이 사진 위에 보이게 하려면 아래 버튼을 누르세요."
+    : "사진 칸이 투명해서 사진 위에 덮었어요.";
+  $("btnPunch").hidden = !(f && f.back);
+}
+// 각 칸의 가운데 색과 이어진 부분만 투명하게 바꾸기 (테두리선이 있는 그림은 남습니다)
+function punchSlots(){
+  const f = state.frameImg, L = LAYOUTS[f.layout];
+  const x = f.img.getContext("2d");
+  slots(L).forEach(p=>{
+    const w = L.pw, h = L.ph, data = x.getImageData(p.x,p.y,w,h), d = data.data;
+    const c = (Math.floor(h/2)*w + Math.floor(w/2))*4, ref = [d[c],d[c+1],d[c+2]];
+    const near = i => Math.abs(d[i*4]-ref[0])+Math.abs(d[i*4+1]-ref[1])+Math.abs(d[i*4+2]-ref[2]) < 45;
+    const seen = new Uint8Array(w*h), stack = [];
+    const push = i=>{ if(!seen[i] && near(i)){ seen[i]=1; stack.push(i); } };
+    // 가운데와 네 방향 1/4 지점에서 시작
+    [[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75]].forEach(([a,b])=>push(Math.floor(h*b)*w+Math.floor(w*a)));
+    while(stack.length){
+      const i = stack.pop(); d[i*4+3] = 0;
+      if(i%w>0) push(i-1);
+      if(i%w<w-1) push(i+1);
+      if(i>=w) push(i-w);
+      if(i<w*(h-1)) push(i+w);
+    }
+    x.putImageData(data,p.x,p.y);
+  });
+  f.back = false; draw(); frameStatus();
+}
+$("btnPunch").onclick = punchSlots;
+
+// 사진 4칸의 위치 계산
+function slots(L){
+  return [0,1,2,3].map(i=>({ x:L.pad+(i%L.cols)*(L.pw+L.gap), y:L.pad+Math.floor(i/L.cols)*(L.ph+L.gap) }));
+}
+$("frameFile").onchange = e=>{
+  const file = e.target.files[0]; e.target.value = "";
+  if(!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = ()=>{
+    const L = LAYOUTS[state.layout];
+    const c = document.createElement("canvas"); c.width=L.w; c.height=L.h;
+    const x = c.getContext("2d",{willReadFrequently:true});
+    cover(x,img,0,0,L.w,L.h);
+    // 사진 칸 가운데가 모두 불투명하면 '배경 그림'으로, 뚫려 있으면 '위에 덮는 프레임'으로 사용
+    const opaque = slots(L).every(p=>x.getImageData(p.x+L.pw/2, p.y+L.ph/2,1,1).data[3]>250);
+    state.frameImg = { img:c, back:opaque, layout:state.layout };
+    URL.revokeObjectURL(url); draw(); frameStatus();
+  };
+  img.onerror = ()=>alert("열 수 없는 이미지입니다. PNG나 JPG를 사용해 주세요.");
+  img.src = url;
+};
+$("btnNoFrame").onclick = ()=>{ state.frameImg=null; draw(); frameStatus(); };
+$("btnTemplate").onclick = ()=>{
+  const L = LAYOUTS[state.layout];
+  const c = document.createElement("canvas"); c.width=L.w; c.height=L.h;
+  const x = c.getContext("2d");
+  const F = curFrame();
+  drawFrame(x,F,L.w,L.h); drawTile(x,F,L);
+  slots(L).forEach(p=>x.clearRect(p.x,p.y,L.pw,L.ph));
+  drawCharacters(x,F,L); drawTheme(x,F,L); drawElements(x,F,L);
+  save(canvasBlob(c), `프레임도안_${L.w}x${L.h}.png`);
+};
+</script>
+<script>
+/* ---------- 설치형 웹앱: 앱 설치 · 인터넷 없이 쓰기 ---------- */
+(()=>{
+  if(!("serviceWorker" in navigator) || !window.caches) return;
+  const state = document.getElementById("offlineState"), install = document.getElementById("btnInstall");
+  let ask = null;
+  addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); ask = e; install.hidden = false; });
+  install.onclick = ()=>{ install.hidden = true; if(ask) ask.prompt(); ask = null; };
+  // 글꼴을 모두 기기에 받아 두어야 인터넷 없이도 같은 모양으로 나옵니다
+  async function keepFonts(){
+    const box = await caches.open("nekut-fonts"), list = [];
+    const get = async url=>{
+      let res = await box.match(url);
+      if(!res){ res = await fetch(url,{mode:"cors"}); if(!res.ok) throw new Error(url); await box.put(url,res.clone()); }
+      return res;
+    };
+    for(const link of document.querySelectorAll('link[href*="cdn.jsdelivr.net"]')){
+      const css = await (await get(link.href)).text();
+      for(const m of css.matchAll(/url\((\.\/files\/[^)]+?\.woff2)\)/g)) list.push(new URL(m[1], link.href).href);
+    }
+    let done = 0, next = 0;
+    await Promise.all([...Array(6)].map(async()=>{
+      while(next < list.length){ await get(list[next++]); state.textContent = `인터넷 없이 쓸 준비 중… ${Math.round(++done/list.length*100)}%`; }
+    }));
+    state.textContent = "✓ 이제 인터넷 없이도 쓸 수 있어요";
+  }
+  async function start(){
+    try{
+      await navigator.serviceWorker.register("sw.js");
+      await navigator.serviceWorker.ready;
+      await keepFonts();
+    }catch(e){
+      state.textContent = "글꼴을 다 받지 못했어요. 인터넷에 연결한 뒤 다시 열어 주세요.";
+    }
+  }
+  addEventListener("online", start);
+  start();
+})();
+</script>
+</body>
+</html>
