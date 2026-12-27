@@ -230,7 +230,7 @@
 <body>
 <main>
   <h1 id="appTitle">나만의 네컷</h1>
-  <p class="sub">사진은 이 기기 안에서만 처리되며 어디에도 전송·저장되지 않습니다. <small>(버전 12.27-19)</small></p>
+  <p class="sub">사진은 이 기기 안에서만 처리되며 어디에도 전송·저장되지 않습니다. <small>(버전 12.27-20)</small></p>
 
   <!-- 0. 시작 화면 -->
   <section class="screen on" id="s0">
@@ -239,7 +239,7 @@
       <h1>나만의 <em>네컷</em></h1>
       <p>지나가면 그리워질 오늘을<br>네 장에 담아요</p>
       <button class="main" id="btnHome">시작하기</button>
-      <small style="opacity:.5">버전 12.27-19</small>
+      <small style="opacity:.5">버전 12.27-20</small>
       <button id="btnInstall" hidden>앱으로 설치하기</button>
       <p class="help" id="offlineState"></p>
     </div>
@@ -372,6 +372,10 @@
             <div class="center">
               <button class="main" id="btnSave">저장하기</button>
               <button id="btnPrint">인쇄하기</button>
+            </div>
+            <div id="printHelp" hidden>
+              <p class="help" id="printMsg"></p>
+              <div class="center"><button id="btnSheet">인쇄용 사진 저장</button></div>
             </div>
           </div>
         <div class="card" id="videoCard" style="text-align:center" hidden>
@@ -1359,6 +1363,7 @@ function goEdit(n){
   const list = document.querySelectorAll(".estep");
   list.forEach((el,i)=>el.classList.toggle("on",i===n));
   $("edots").innerHTML = [...list].map((_,i)=>`<span class="${i===n?"on":""}"></span>`).join("");
+  $("printHelp").hidden = true;
   $("btnEPrev").hidden = n===0;
   $("btnENext").hidden = n===list.length-1;
   $("btnRetry").hidden = !(n===0 || n===list.length-1);
@@ -3381,17 +3386,32 @@ document.fonts.addEventListener("loadingdone", redraw);
 /* ---------- 저장·인쇄 ---------- */
 $("btnSave").onclick = ()=> save(canvasBlob(finalCanvas()), `네컷_${Date.now()}.png`);
 
+// 4×6(100×148mm) 인화지에 맞춘 인쇄용 사진. 세로 한 줄은 두 장을 나란히 놓습니다.
+function printSheet(){
+  const src = finalCanvas(), n = LAYOUTS[state.layout].strip ? 2 : 1;
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 1776;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height);
+  const cw = c.width/n, k = Math.min(cw/src.width, c.height/src.height);
+  const w = src.width*k, h = src.height*k;
+  for(let i=0;i<n;i++) x.drawImage(src, cw*i+(cw-w)/2, (c.height-h)/2, w, h);
+  return c;
+}
+const saveSheet = ()=> save(canvasBlob(printSheet()), `네컷_인쇄용_${Date.now()}.png`);
+$("btnSheet").onclick = saveSheet;
+
 $("btnPrint").onclick = async ()=>{
-  const url = finalCanvas().toDataURL("image/png");
-  const count = LAYOUTS[state.layout].strip ? 2 : 1;  // 세로 한 줄은 두 장 나란히
-  $("printArea").innerHTML = "";
-  for(let i=0;i<count;i++){
-    const img = new Image();
-    img.src = url; img.style.width = (100/count)+"mm";
-    $("printArea").appendChild(img);
-    await img.decode();
+  $("printHelp").hidden = false;
+  // 아이폰·아이패드(특히 홈 화면에 설치한 앱)는 바로 인쇄가 안 되므로 공유 창의 '프린트'를 사용
+  if(isIOS){
+    $("printMsg").textContent = "공유 창이 열리면 '프린트'를 눌러 주세요.";
+    await saveSheet(); return;
   }
-  window.print();
+  $("printMsg").textContent = "인쇄 창이 안 열리면 아래 버튼으로 사진을 저장한 뒤, 갤러리에서 열어 인쇄해 주세요.";
+  const img = new Image();
+  img.src = printSheet().toDataURL("image/png"); img.style.width = "100mm";
+  $("printArea").replaceChildren(img);
+  await img.decode();
+  try{ window.print(); }catch(e){}
 };
 
 $("btnRetry").onclick = ()=>{ state.photos=[]; setVideo(); show("s0"); };
