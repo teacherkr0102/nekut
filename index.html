@@ -94,10 +94,11 @@
   .swatch.sel{outline:3px solid #141414;outline-offset:2px}
   #printArea{display:none}
   @media print{
-    body{background:#fff;padding:0}
+    /* 어떤 용지를 골라도 한 장에 들어가게 */
+    html,body{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;background:#fff!important}
     main{display:none}
-    #printArea{display:flex;width:100mm;height:148mm;overflow:hidden}
-    #printArea img{height:148mm;object-fit:contain;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printArea{display:block}
+    #printArea img{display:block;margin:0 auto;width:100%;max-width:100mm;height:auto;max-height:98vh;object-fit:contain;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
   @page{size:100mm 148mm;margin:0}
   /* 세련된 흑백 스타일 */
@@ -230,7 +231,7 @@
 <body>
 <main>
   <h1 id="appTitle">나만의 네컷</h1>
-  <p class="sub">사진은 이 기기 안에서만 처리되며 어디에도 전송·저장되지 않습니다. <small>(버전 12.27-20)</small></p>
+  <p class="sub">사진은 이 기기 안에서만 처리되며 어디에도 전송·저장되지 않습니다. <small>(버전 12.28-1)</small></p>
 
   <!-- 0. 시작 화면 -->
   <section class="screen on" id="s0">
@@ -239,7 +240,7 @@
       <h1>나만의 <em>네컷</em></h1>
       <p>지나가면 그리워질 오늘을<br>네 장에 담아요</p>
       <button class="main" id="btnHome">시작하기</button>
-      <small style="opacity:.5">버전 12.27-20</small>
+      <small style="opacity:.5">버전 12.28-1</small>
       <button id="btnInstall" hidden>앱으로 설치하기</button>
       <p class="help" id="offlineState"></p>
     </div>
@@ -3408,7 +3409,7 @@ $("btnPrint").onclick = async ()=>{
   }
   $("printMsg").textContent = "인쇄 창이 안 열리면 아래 버튼으로 사진을 저장한 뒤, 갤러리에서 열어 인쇄해 주세요.";
   const img = new Image();
-  img.src = printSheet().toDataURL("image/png"); img.style.width = "100mm";
+  img.src = printSheet().toDataURL("image/jpeg",0.95);
   $("printArea").replaceChildren(img);
   await img.decode();
   try{ window.print(); }catch(e){}
